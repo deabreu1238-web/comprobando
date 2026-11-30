@@ -1,4 +1,5 @@
 // Lo único que tenés que tocar. Guardá el archivo y volvé a subir la carpeta a Netlify.
+// Las secciones que dejes vacías (mentor, casos, cupos) no aparecen en la página.
 window.MESA = {
   // Link del video largo: YouTube (puede ser "no listado"), Vimeo o un archivo .mp4.
   // Ejemplo: "https://youtu.be/abc123XYZ"
@@ -12,5 +13,23 @@ window.MESA = {
   whatsapp: "",
 
   // ID de tu píxel de Meta (solo números). Marca "Lead" cuando alguien envía la aplicación.
-  pixel: ""
+  pixel: "",
+
+  // Lugares que tomás este mes. Si ponés un número, arriba de todo aparece "Este mes: X lugares".
+  // Poné solo un número real. Con 0 no se muestra.
+  cupos: 0,
+
+  // Quién enseña. Subí tu foto a la carpeta (ej. "mentor.jpg") y poné el nombre del archivo.
+  mentor: {
+    nombre: "",
+    foto: "",
+    rol: "Fundador y mentor de La Mesa Chica",
+    historia: "",
+    // Hasta 3 datos tuyos, reales. Ejemplo: [["+4 años", "manejando pauta"], ["+USD 500.000", "invertidos en pauta para clientes"]]
+    datos: []
+  },
+
+  // Casos reales de alumnos, con su permiso. Subí cada captura a la carpeta "casos" y poné la ruta.
+  // Ejemplo: { nombre: "Juan", panel: "@panelnorte", texto: "Ordené mis líneas en dos semanas...", foto: "casos/juan.jpg" }
+  testimonios: []
 };

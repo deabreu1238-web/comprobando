@@ -7,6 +7,10 @@ No necesita servidor ni base de datos: las aplicaciones quedan guardadas en Netl
    - formato: "16:9" (horizontal) o "9:16" (vertical)
    - whatsapp: tu número con código de país, sin + ni espacios (ej. 5491122334455)
    - pixel: el ID de tu píxel de Meta (marca "Lead" cuando alguien aplica)
+   - cupos: cuántos lugares tomás este mes (solo si es real; 0 = no se muestra)
+   - mentor: tu nombre, tu foto (subila a esta carpeta), tu historia y hasta 3 datos reales
+   - testimonios: casos de alumnos con su permiso (capturas en la carpeta "casos")
+   Lo que dejes vacío no aparece en la página.
 
 2) Subilo a Netlify: app.netlify.com > Add new site > Deploy manually,
    y arrastrá la carpeta (o el .zip) entero.

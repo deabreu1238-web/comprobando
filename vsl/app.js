@@ -45,6 +45,41 @@
     }
   }
 
+  // ---------- cupos, casos y mentor (salen de config.js; lo vacío no se muestra)
+  var el = function (tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+  var PREV = !!M.preview;
+  var cupos = parseInt(M.cupos, 10);
+  if (cupos > 0) { $('cuposN').textContent = cupos; $('cupos').hidden = false; }
+
+  var casos = Array.isArray(M.testimonios) ? M.testimonios.filter(function (t) { return t && (t.texto || t.foto); }) : [];
+  var grid = $('casesGrid');
+  if (grid && (casos.length || PREV)) {
+    if (casos.length) casos.forEach(function (t) {
+      var c = el('article', 'case');
+      if (t.foto) { var im = el('img'); im.src = t.foto; im.alt = 'Caso de ' + (t.nombre || 'un alumno'); im.loading = 'lazy'; c.appendChild(im); }
+      var ct = el('div', 'ct'); ct.appendChild(el('span', 'stars', '★★★★★'));
+      if (t.texto) ct.appendChild(el('q', '', t.texto));
+      var who = el('div', 'who'); who.appendChild(el('b', '', t.nombre || 'Alumno')); if (t.panel) who.appendChild(el('span', '', t.panel)); ct.appendChild(who);
+      c.appendChild(ct); grid.appendChild(c);
+    });
+    else { for (var i = 0; i < 3; i++) { var p = el('div', 'case ph'); p.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="#e3b25a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 9"/></svg>'; p.appendChild(el('b', '', 'Caso real de un alumno')); p.appendChild(el('span', '', 'Captura de resultados + lo que dice, con su permiso.')); grid.appendChild(p); } $('casesNote').hidden = false; }
+    $('casos').hidden = false;
+  }
+
+  var mt = M.mentor || {};
+  if ($('mentor') && (mt.nombre || PREV)) {
+    var ph = $('mPhoto');
+    if (mt.foto) { var mi = el('img'); mi.src = mt.foto; mi.alt = mt.nombre || 'Mentor'; mi.loading = 'lazy'; ph.appendChild(mi); }
+    else { var pp = el('div', 'ph'); pp.innerHTML = '<svg viewBox="0 0 40 40"><use href="#mark"/></svg>'; pp.appendChild(el('span', '', PREV ? 'Tu foto va acá' : '')); ph.appendChild(pp); }
+    ph.appendChild(el('span', 'tagm', 'Tu mentor'));
+    $('mRole').textContent = mt.rol || 'Fundador y mentor de La Mesa Chica';
+    $('mName').textContent = mt.nombre || 'Tu nombre';
+    $('mStory').textContent = mt.historia || (PREV ? 'Acá va tu historia en 3 o 4 líneas: cómo empezaste, qué manejaste en pauta y por qué armaste La Mesa Chica. La cargás en config.js.' : '');
+    var datos = Array.isArray(mt.datos) && mt.datos.length ? mt.datos : (PREV ? [['+X años', 'manejando pauta'], ['+USD X', 'invertidos para clientes'], ['+30', 'dueños en la mesa']] : []);
+    datos.slice(0, 3).forEach(function (d) { var b = el('div'); b.appendChild(el('b', '', d[0])); b.appendChild(el('span', '', d[1] || '')); $('mData').appendChild(b); });
+    $('mentor').hidden = false;
+  }
+
   // ---------- antes y después
   var D = {
     before: { st: ['bad', '3 alertas'], k: [['Líneas activas', '2 de 5', '3 caídas', 'bad-t'], ['Campañas', '14', 'sin orden', 'bad-t'], ['Creativos', '9', 'sin ganador', 'bad-t'], ['Decisiones', 'A ojo', 'sin datos', 'bad-t']],
