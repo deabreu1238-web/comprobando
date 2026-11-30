@@ -1,0 +1,20 @@
+LANDING DEL VSL · La Mesa Chica
+Página con el video largo + formulario de aplicación + página de gracias.
+No necesita servidor ni base de datos: las aplicaciones quedan guardadas en Netlify.
+
+1) Abrí config.js y completá:
+   - video: el link de YouTube (puede ser "no listado"), Vimeo o .mp4
+   - formato: "16:9" (horizontal) o "9:16" (vertical)
+   - whatsapp: tu número con código de país, sin + ni espacios (ej. 5491122334455)
+   - pixel: el ID de tu píxel de Meta (marca "Lead" cuando alguien aplica)
+
+2) Subilo a Netlify: app.netlify.com > Add new site > Deploy manually,
+   y arrastrá la carpeta (o el .zip) entero.
+
+3) Activá los formularios UNA sola vez: en el sitio > Forms > "Enable form detection".
+   Después volvé a arrastrar la carpeta para que Netlify detecte el formulario.
+
+4) Para que te llegue un mail con cada aplicación:
+   Site configuration > Notifications > Emails and webhooks > Form submission notifications.
+
+Las aplicaciones las ves en Netlify > Forms > aplicacion (podés bajarlas en CSV).
