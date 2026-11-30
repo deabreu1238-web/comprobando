@@ -1,4 +1,4 @@
-// La Mesa Chica · landing del VSL: video, píxel de Meta, comparación antes/después, formulario por pasos y envío a Netlify.
+// La Mesa Chica · landing del VSL y página de gracias: video, píxel de Meta, casos, antes/después, formulario por pasos y envío a Netlify.
 (function () {
   'use strict';
   var M = window.MESA || {};
@@ -14,57 +14,74 @@
   }
   var track = function (ev, data) { try { if (window.fbq) fbq('track', ev, data || {}); } catch (e) {} };
 
-  // ---------- página de gracias
-  if (document.body.dataset.page === 'gracias') {
-    track('Lead');
-    var q = new URLSearchParams(location.search), full = (q.get('n') || '').trim(), nombre = full.split(/\s+/)[0];
-    if (nombre) $('hola').textContent = '¡Listo, ' + nombre + '!';
-    var wa = String(M.whatsapp || '').replace(/\D/g, '');
-    if (wa) {
-      $('wa').href = 'https://wa.me/' + wa + '?text=' + encodeURIComponent('Hola! ' + (full ? 'Soy ' + full + ', r' : 'R') + 'ecién apliqué a La Mesa Chica desde la web.');
-      $('waBox').hidden = false;
-    }
-    return;
-  }
-
-  // ---------- video
-  var box = $('player'), url = String(M.video || '').trim();
-  if (box) {
-    var vert = M.formato === '9:16';
-    box.className = 'player ' + (vert ? 'v' : 'h'); if (vert) $('stage').classList.add('v');
+  // ---------- video (sirve para la landing y para la página de gracias)
+  var embed = function (box, stage, url, formato) {
+    if (!box) return false;
+    url = String(url || '').trim();
+    var vert = formato === '9:16';
+    box.className = 'player ' + (vert ? 'v' : 'h'); if (vert && stage) stage.classList.add('v');
     var yt = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/))([\w-]{11})/), vm = url.match(/vimeo\.com\/(?:video\/)?(\d+)/);
     var src = yt ? 'https://www.youtube-nocookie.com/embed/' + yt[1] + '?rel=0&modestbranding=1&playsinline=1'
       : vm ? 'https://player.vimeo.com/video/' + vm[1] + '?title=0&byline=0&portrait=0' : '';
     if (src) {
       var f = document.createElement('iframe'); f.src = src; f.title = 'Video de La Mesa Chica'; f.allow = 'autoplay; fullscreen; picture-in-picture; encrypted-media'; f.allowFullscreen = true;
-      box.innerHTML = ''; box.appendChild(f);
-    } else if (/\.(mp4|webm|mov)(\?|$)/i.test(url)) {
+      box.innerHTML = ''; box.appendChild(f); return true;
+    }
+    if (/\.(mp4|webm|mov)(\?|$)/i.test(url)) {
       var v = document.createElement('video'); v.src = url; v.controls = true; v.playsInline = true; v.preload = 'metadata';
       v.addEventListener('play', function () { track('ViewContent'); }, { once: true });
-      box.innerHTML = ''; box.appendChild(v);
+      box.innerHTML = ''; box.appendChild(v); return true;
     }
+    return false;
+  };
+
+  // ---------- piezas compartidas
+  var el = function (tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+  var PREV = !!M.preview;
+  var renderCasos = function () {
+    var casos = Array.isArray(M.testimonios) ? M.testimonios.filter(function (t) { return t && (t.texto || t.foto); }) : [];
+    var grid = $('casesGrid');
+    if (grid && (casos.length || PREV)) {
+      if (casos.length) casos.forEach(function (t) {
+        var c = el('article', 'case');
+        if (t.foto) { var im = el('img'); im.src = t.foto; im.alt = 'Caso de ' + (t.nombre || 'un alumno'); im.loading = 'lazy'; c.appendChild(im); }
+        var ct = el('div', 'ct'); ct.appendChild(el('span', 'stars', '★★★★★'));
+        if (t.texto) ct.appendChild(el('q', '', t.texto));
+        var who = el('div', 'who'); who.appendChild(el('b', '', t.nombre || 'Alumno')); if (t.panel) who.appendChild(el('span', '', t.panel)); ct.appendChild(who);
+        c.appendChild(ct); grid.appendChild(c);
+      });
+      else { for (var i = 0; i < 3; i++) { var p = el('div', 'case ph'); p.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="#d8b878" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 9"/></svg>'; p.appendChild(el('b', '', 'Caso real de un alumno')); p.appendChild(el('span', '', 'Captura de resultados + lo que dice, con su permiso.')); grid.appendChild(p); } $('casesNote').hidden = false; }
+      $('casos').hidden = false;
+    }
+  };
+
+  // ---------- página de gracias
+  if (document.body.dataset.page === 'gracias') {
+    track('Lead');
+    var q = new URLSearchParams(location.search), full = (q.get('n') || '').trim(), nombre = full.split(/\s+/)[0];
+    var wa = String(M.whatsapp || '').replace(/\D/g, '');
+    if (nombre) $('hola').textContent = '¡Listo, ' + nombre + '!';
+    if (wa || PREV) {
+      var link = wa ? 'https://wa.me/' + wa + '?text=' + encodeURIComponent('Hola! ' + (full ? 'Soy ' + full + ', r' : 'R') + 'ecién apliqué a La Mesa Chica desde la web. Quiero confirmar mi aplicación.') : '#';
+      $('wa').href = link; $('wa2').href = link;
+      document.body.classList.add('has-wa');
+      if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { $('stickWa').classList.toggle('on', !e[0].isIntersecting && e[0].boundingClientRect.top < 0); }).observe($('wa'));
+    } else {
+      $('step2t').textContent = 'Te escribimos';
+      $('h2wa').textContent = 'Recibimos tu aplicación.';
+      $('leadwa').textContent = 'La revisamos a mano y, si tu panel encaja, te escribimos por WhatsApp para coordinar la llamada. Tené el celular a mano.';
+    }
+    var gv = String(M.videoGracias || '').trim();
+    if (embed($('gplayer'), $('gstage'), gv, M.formatoGracias) || PREV) $('gvideo').hidden = false;
+    renderCasos();
+    return;
   }
 
   // ---------- cupos, casos y mentor (salen de config.js; lo vacío no se muestra)
-  var el = function (tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
-  var PREV = !!M.preview;
+  embed($('player'), $('stage'), M.video, M.formato);
+  renderCasos();
   var cupos = parseInt(M.cupos, 10);
   if (cupos > 0) { $('cuposN').textContent = cupos; $('cupos').hidden = false; }
-
-  var casos = Array.isArray(M.testimonios) ? M.testimonios.filter(function (t) { return t && (t.texto || t.foto); }) : [];
-  var grid = $('casesGrid');
-  if (grid && (casos.length || PREV)) {
-    if (casos.length) casos.forEach(function (t) {
-      var c = el('article', 'case');
-      if (t.foto) { var im = el('img'); im.src = t.foto; im.alt = 'Caso de ' + (t.nombre || 'un alumno'); im.loading = 'lazy'; c.appendChild(im); }
-      var ct = el('div', 'ct'); ct.appendChild(el('span', 'stars', '★★★★★'));
-      if (t.texto) ct.appendChild(el('q', '', t.texto));
-      var who = el('div', 'who'); who.appendChild(el('b', '', t.nombre || 'Alumno')); if (t.panel) who.appendChild(el('span', '', t.panel)); ct.appendChild(who);
-      c.appendChild(ct); grid.appendChild(c);
-    });
-    else { for (var i = 0; i < 3; i++) { var p = el('div', 'case ph'); p.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="#d8b878" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 9"/></svg>'; p.appendChild(el('b', '', 'Caso real de un alumno')); p.appendChild(el('span', '', 'Captura de resultados + lo que dice, con su permiso.')); grid.appendChild(p); } $('casesNote').hidden = false; }
-    $('casos').hidden = false;
-  }
 
   var mt = M.mentor || {};
   if ($('mentor') && (mt.nombre || PREV)) {

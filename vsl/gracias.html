@@ -3,33 +3,115 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>La Mesa Chica · Recibimos tu aplicación</title>
+<title>La Mesa Chica · Aplicación recibida</title>
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#050608">
+<meta name="theme-color" content="#060606">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23060606'/%3E%3Ccircle cx='20' cy='20' r='8' fill='none' stroke='%23d8b878' stroke-width='2.4'/%3E%3Cg fill='%23d8b878'%3E%3Ccircle cx='20' cy='6.5' r='2.4'/%3E%3Ccircle cx='33.5' cy='20' r='2.4'/%3E%3Ccircle cx='20' cy='33.5' r='2.4'/%3E%3Ccircle cx='6.5' cy='20' r='2.4'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="estilos.css">
 <script src="config.js"></script>
 </head>
 <body data-page="gracias">
-<main class="hero" style="padding:0">
-  <div class="halo" aria-hidden="true" style="top:50%"><svg viewBox="0 0 1000 1000"><circle cx="500" cy="500" r="440" fill="none" stroke="#e8b85a" stroke-opacity=".22" stroke-width="12" stroke-dasharray="1.5 21"/><circle cx="500" cy="500" r="300" fill="none" stroke="#e8b85a" stroke-opacity=".25" stroke-width="2"/></svg></div>
-  <div class="wrap narrow thanks">
-    <div class="check"><svg width="40" height="40" viewBox="0 0 24 24"><path d="M6 12.5l4 4L18.5 8" fill="none" stroke="#34e3a0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-    <h1 id="hola">¡Listo, recibimos tu aplicación!</h1>
-    <p class="lead">Ya estás un paso más cerca de sentarte en la mesa. La revisamos a mano y, si tu panel encaja, te escribimos por WhatsApp.</p>
-    <div class="next">
-      <div><b>1</b><span>Revisamos tu aplicación y los números de tu panel.</span></div>
-      <div><b>2</b><span>Si encajás, te escribimos para coordinar la llamada.</span></div>
-      <div><b>3</b><span>En la llamada vemos dónde estás y te pasamos la propuesta.</span></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark" viewBox="0 0 40 40"><circle cx="20" cy="20" r="9" fill="none" stroke="#d8b878" stroke-width="2.6"/><g fill="#d8b878"><circle cx="20" cy="5" r="2.6"/><circle cx="35" cy="20" r="2.4"/><circle cx="20" cy="35" r="2.4"/><circle cx="5" cy="20" r="2.4"/><circle cx="30.6" cy="9.4" r="2.1" opacity=".7"/><circle cx="30.6" cy="30.6" r="2.1" opacity=".7"/><circle cx="9.4" cy="30.6" r="2.1" opacity=".7"/><circle cx="9.4" cy="9.4" r="2.1" opacity=".7"/></g></symbol>
+  <symbol id="table" viewBox="0 0 1000 1000">
+    <circle cx="500" cy="500" r="440" fill="none" stroke="#d8b878" stroke-opacity=".2" stroke-width="10" stroke-dasharray="1.5 21"/>
+    <circle cx="500" cy="500" r="400" fill="none" stroke="#d8b878" stroke-opacity=".1"/>
+    <circle cx="500" cy="500" r="300" fill="none" stroke="#d8b878" stroke-opacity=".3" stroke-width="2"/>
+    <g fill="#d8b878" fill-opacity=".8"><circle cx="500" cy="100" r="9"/><circle cx="783" cy="217" r="7"/><circle cx="900" cy="500" r="7"/><circle cx="783" cy="783" r="7"/><circle cx="500" cy="900" r="7"/><circle cx="217" cy="783" r="7"/><circle cx="100" cy="500" r="7"/><circle cx="217" cy="217" r="7"/></g>
+  </symbol>
+  <symbol id="ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="rgba(52,211,153,.14)"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#34d399" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="wa-i" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.6-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.2z"/></symbol>
+</svg>
+
+<header class="nav">
+  <div class="wrap"><span class="brand"><svg><use href="#mark"/></svg>LA MESA CHICA</span></div>
+</header>
+
+<main>
+  <section class="hero ty">
+    <div class="halo" aria-hidden="true"><svg><use href="#table"/></svg></div>
+    <div class="wrap narrow">
+      <ol class="track" aria-label="Tu avance">
+        <li class="done"><b><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4L18.5 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></b><span>Aplicación enviada</span></li>
+        <li class="cur"><b>2</b><span id="step2t">Confirmá por WhatsApp</span></li>
+        <li><b>3</b><span>Llamada</span></li>
+      </ol>
+      <h1><span id="hola">¡Listo!</span><span class="l2" id="h2wa">Te falta un solo paso.</span></h1>
+      <p class="lead" id="leadwa">Escribinos por WhatsApp para confirmar tu aplicación. Así tenemos tu contacto confirmado y coordinamos la llamada más rápido.</p>
+      <div class="wa-only">
+        <a class="btn wa big" id="wa" href="#"><svg><use href="#wa-i"/></svg>Confirmar por WhatsApp</a>
+        <p class="note">Se abre WhatsApp con el mensaje listo. Solo tocá enviar.</p>
+      </div>
     </div>
-    <div id="waBox" hidden>
-      <a class="btn wa" id="wa" href="#"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.6-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.2z"/></svg>Escribinos ahora por WhatsApp</a>
-      <p class="note" style="margin-top:12px">Así te atendemos más rápido.</p>
+  </section>
+
+  <section class="band ty-video" id="gvideo" hidden>
+    <div class="wrap">
+      <div class="sh center"><h2>Mirá esto antes de la llamada</h2><p>Te cuento cómo va a ser y qué tenés que tener listo.</p></div>
+      <div class="stage" id="gstage">
+        <div class="player h" id="gplayer">
+          <div class="poster">
+            <svg class="pm" viewBox="0 0 1000 1000" aria-hidden="true"><use href="#table"/></svg>
+            <div class="pp"><div class="pbtn"></div><b>Cómo es la llamada</b><small>Video corto. Activá el sonido.</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" style="padding-top:clamp(48px,6vw,80px)">
+    <div class="wrap">
+      <div class="sh"><h2>Qué pasa ahora</h2></div>
+      <ol class="timeline">
+        <li><span class="when">Hoy</span><h3>Revisamos tu aplicación</h3><p>La leemos a mano, con los números de tu panel. No es un formulario automático.</p></li>
+        <li><span class="when">Después</span><h3>Te escribimos por WhatsApp</h3><p>Si tu panel encaja, coordinamos día y horario para la llamada.</p></li>
+        <li><span class="when">En la llamada</span><h3>Diagnóstico de tu panel</h3><p>Vemos dónde estás, qué te frena y si la mentoría es para vos. Si encaja, te pasamos la propuesta.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band" style="padding-top:0">
+    <div class="wrap">
+      <div class="prep">
+        <div>
+          <h2>Cómo llegar preparado a la llamada</h2>
+          <p>Las llamadas que mejor salen son las de los dueños que llegan con esto listo.</p>
+        </div>
+        <ul class="ticks">
+          <li><svg><use href="#ok"/></svg><span><b>Tus números a mano.</b> Facturación, inversión en pauta y cantidad de líneas.</span></li>
+          <li><svg><use href="#ok"/></svg><span><b>Tu objetivo claro.</b> Dónde querés que esté tu panel en 6 meses.</span></li>
+          <li><svg><use href="#ok"/></svg><span><b>Tu socio presente.</b> Si decidís con alguien más, que esté en la llamada.</span></li>
+          <li><svg><use href="#ok"/></svg><span><b>Un lugar tranquilo.</b> Con buena señal y sin apuro: son unos minutos que valen.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="casos" hidden style="padding-top:0">
+    <div class="wrap">
+      <div class="sh center"><h2>Mientras tanto, mirá lo que dicen los dueños de la mesa</h2></div>
+      <div class="cases" id="casesGrid"></div>
+      <p class="prev-note" id="casesNote" hidden>Vista previa: acá aparecen los mismos casos reales que cargues para la landing.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="brand"><svg><use href="#mark"/></svg>LA MESA CHICA</span>
+    <div>
+      <p>Este sitio no forma parte de Meta ni está respaldado por Meta Platforms, Inc. La Mesa Chica es una mentoría: los resultados dependen de cada negocio y de cómo aplique lo que aprende.</p>
+      <p>© <span id="y">2026</span> La Mesa Chica</p>
     </div>
   </div>
-</main>
+</footer>
+
+<div class="stick wa-only" id="stickWa"><a class="btn wa" id="wa2" href="#"><svg><use href="#wa-i"/></svg>Confirmar por WhatsApp</a></div>
+
 <script src="app.js"></script>
 </body>
 </html>

@@ -15,6 +15,11 @@ window.MESA = {
   // ID de tu píxel de Meta (solo números). Marca "Lead" cuando alguien envía la aplicación.
   pixel: "",
 
+  // Video corto para la página de gracias (opcional): qué va a pasar en la llamada y cómo prepararse.
+  // Mismo formato que el de arriba. Si lo dejás vacío, la sección no aparece.
+  videoGracias: "",
+  formatoGracias: "16:9",
+
   // Lugares que tomás este mes. Si ponés un número, arriba de todo aparece "Este mes: X lugares".
   // Poné solo un número real. Con 0 no se muestra.
   cupos: 0,
