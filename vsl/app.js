@@ -1,8 +1,9 @@
-// La Mesa Chica · landing del VSL: video, píxel de Meta, barra fija y envío del formulario a Netlify.
+// La Mesa Chica · landing del VSL: video, píxel de Meta, comparación antes/después, formulario por pasos y envío a Netlify.
 (function () {
   'use strict';
   var M = window.MESA || {};
   var $ = function (id) { return document.getElementById(id); };
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var y = $('y'); if (y) y.textContent = new Date().getFullYear();
 
   // ---------- píxel de Meta (solo si cargaste el ID en config.js)
@@ -16,12 +17,11 @@
   // ---------- página de gracias
   if (document.body.dataset.page === 'gracias') {
     track('Lead');
-    var q = new URLSearchParams(location.search), nombre = (q.get('n') || '').trim().split(/\s+/)[0];
+    var q = new URLSearchParams(location.search), full = (q.get('n') || '').trim(), nombre = full.split(/\s+/)[0];
     if (nombre) $('hola').textContent = '¡Listo, ' + nombre + '!';
     var wa = String(M.whatsapp || '').replace(/\D/g, '');
     if (wa) {
-      var msg = 'Hola! Soy ' + (q.get('n') || '') + ', recién apliqué a La Mesa Chica desde la web.';
-      $('wa').href = 'https://wa.me/' + wa + '?text=' + encodeURIComponent(msg.replace('Soy , ', ''));
+      $('wa').href = 'https://wa.me/' + wa + '?text=' + encodeURIComponent('Hola! ' + (full ? 'Soy ' + full + ', r' : 'R') + 'ecién apliqué a La Mesa Chica desde la web.');
       $('waBox').hidden = false;
     }
     return;
@@ -30,12 +30,13 @@
   // ---------- video
   var box = $('player'), url = String(M.video || '').trim();
   if (box) {
-    box.className = 'player ' + (M.formato === '9:16' ? 'v' : 'h');
+    var vert = M.formato === '9:16';
+    box.className = 'player ' + (vert ? 'v' : 'h'); if (vert) $('stage').classList.add('v');
     var yt = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/))([\w-]{11})/), vm = url.match(/vimeo\.com\/(?:video\/)?(\d+)/);
     var src = yt ? 'https://www.youtube-nocookie.com/embed/' + yt[1] + '?rel=0&modestbranding=1&playsinline=1'
       : vm ? 'https://player.vimeo.com/video/' + vm[1] + '?title=0&byline=0&portrait=0' : '';
     if (src) {
-      var f = document.createElement('iframe'); f.src = src; f.title = 'Video de La Mesa Chica'; f.allow = 'autoplay; fullscreen; picture-in-picture; encrypted-media'; f.allowFullscreen = true; f.loading = 'eager';
+      var f = document.createElement('iframe'); f.src = src; f.title = 'Video de La Mesa Chica'; f.allow = 'autoplay; fullscreen; picture-in-picture; encrypted-media'; f.allowFullscreen = true;
       box.innerHTML = ''; box.appendChild(f);
     } else if (/\.(mp4|webm|mov)(\?|$)/i.test(url)) {
       var v = document.createElement('video'); v.src = url; v.controls = true; v.playsInline = true; v.preload = 'metadata';
@@ -44,33 +45,96 @@
     }
   }
 
-  // ---------- barra fija en el celular: aparece después del video y se esconde en el formulario
+  // ---------- barra de navegación y aparición al hacer scroll
+  var nav = $('nav');
+  var onScroll = function () { nav.classList.toggle('scrolled', scrollY > 10); };
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  var rvs = document.querySelectorAll('.rv');
+  if ('IntersectionObserver' in window && !reduce) {
+    var ro = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); ro.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
+    rvs.forEach(function (el) { ro.observe(el); });
+  } else rvs.forEach(function (el) { el.classList.add('in'); });
+
+  // ---------- antes y después
+  var D = {
+    before: { st: ['bad', '3 alertas'], k: [['Líneas activas', '2 de 5', '3 caídas', 'bad-t'], ['Campañas', '14', 'sin orden', 'bad-t'], ['Creativos', '9', 'sin ganador', 'bad-t'], ['Decisiones', 'A ojo', 'sin datos', 'bad-t']],
+      line: 'M0 120 L36 112 L72 126 L108 104 L144 122 L180 110 L216 128 L252 106 L288 124 L324 112 L360 126 L400 116', col: '#ff5a54',
+      ln: [['Línea 1', 'Sin conexión', 0], ['Línea 2', 'En línea', 1], ['Línea 3', 'Sin conexión', 0], ['Línea 4', 'En línea', 1], ['Línea 5', 'Sin conexión', 0]] },
+    after: { st: ['good', 'Todo en orden'], k: [['Líneas activas', '5 de 5', 'operando', 'good-t'], ['Campañas', '3', 'por objetivo', 'good-t'], ['Creativos', '1 ganador', 'escalando', 'good-t'], ['Decisiones', 'Con datos', 'todos los días', 'good-t']],
+      line: 'M0 132 L36 126 L72 128 L108 114 L144 108 L180 96 L216 90 L252 74 L288 66 L324 50 L360 38 L400 22', col: '#34e3a0',
+      ln: [['Línea 1', 'En línea', 1], ['Línea 2', 'En línea', 1], ['Línea 3', 'En línea', 1], ['Línea 4', 'En línea', 1], ['Línea 5', 'Respaldo', 1]] }
+  };
+  var dash = function (d, id) {
+    var grid = [40, 80, 120].map(function (g) { return '<path d="M0 ' + g + 'H400" stroke="rgba(255,255,255,.06)" vector-effect="non-scaling-stroke"/>'; }).join('');
+    return '<div class="dtop"><b>Tu panel · hoy</b><span class="st ' + d.st[0] + '"><i></i>' + d.st[1] + '</span></div>' +
+      '<div class="kpis">' + d.k.map(function (k) { return '<div class="k"><small>' + k[0] + '</small><b>' + k[1] + '</b><span class="' + k[3] + '">' + k[2] + '</span></div>'; }).join('') + '</div>' +
+      '<div class="drow"><div class="chart"><small>Conversaciones por día</small><svg viewBox="0 0 400 150" preserveAspectRatio="none"><defs><linearGradient id="f' + id + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + d.col + '" stop-opacity=".28"/><stop offset="1" stop-color="' + d.col + '" stop-opacity="0"/></linearGradient></defs>' + grid +
+      '<path d="' + d.line + ' V150 H0Z" fill="url(#f' + id + ')"/><path d="' + d.line + '" fill="none" stroke="' + d.col + '" stroke-width="3" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg></div>' +
+      '<div class="lines"><small>Líneas de WhatsApp</small>' + d.ln.map(function (l) { var c = l[2] ? 'var(--green)' : 'var(--red)'; return '<div class="ln"><i style="background:' + c + '"></i>' + l[0] + '<em style="color:' + c + '">' + l[1] + '</em></div>'; }).join('') + '</div></div>';
+  };
+  var ba = $('ba');
+  if (ba) {
+    $('dB').innerHTML = dash(D.before, 'b'); $('dA').innerHTML = dash(D.after, 'a');
+    var range = $('baR'), touched = false;
+    var setP = function (p) { p = Math.max(0, Math.min(100, p)); ba.style.setProperty('--p', p + '%'); range.value = Math.round(p); };
+    var fromX = function (x) { var r = ba.getBoundingClientRect(); setP((x - r.left) / r.width * 100); };
+    var drag = false, sx = 0, sy = 0, decided = false;
+    ba.addEventListener('pointerdown', function (e) { touched = true; drag = true; decided = e.pointerType === 'mouse'; sx = e.clientX; sy = e.clientY; if (decided) fromX(e.clientX); });
+    ba.addEventListener('pointermove', function (e) {
+      if (!drag) return;
+      if (!decided) { if (Math.abs(e.clientX - sx) > 6 && Math.abs(e.clientX - sx) > Math.abs(e.clientY - sy)) decided = true; else if (Math.abs(e.clientY - sy) > 8) { drag = false; return; } }
+      if (decided) fromX(e.clientX);
+    });
+    addEventListener('pointerup', function () { drag = false; });
+    ba.addEventListener('click', function (e) { fromX(e.clientX); });
+    range.addEventListener('input', function () { touched = true; setP(+range.value); });
+    ba.tabIndex = 0; ba.addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); touched = true; setP(+range.value + (e.key === 'ArrowLeft' ? -5 : 5)); } });
+    // una pasada sola para mostrar que se puede arrastrar
+    if ('IntersectionObserver' in window && !reduce) {
+      var bo = new IntersectionObserver(function (es) {
+        if (!es[0].isIntersecting) return; bo.disconnect();
+        var t0 = performance.now(), keys = [50, 82, 22, 58];
+        (function step(t) { if (touched) return; var k = Math.min(1, (t - t0) / 2600), seg = Math.min(2, Math.floor(k * 3)), f = k * 3 - seg, e = f < .5 ? 2 * f * f : 1 - Math.pow(-2 * f + 2, 2) / 2; setP(keys[seg] + (keys[seg + 1] - keys[seg]) * e); if (k < 1) requestAnimationFrame(step); })(t0);
+      }, { threshold: .6 });
+      setTimeout(function () { bo.observe(ba); }, 300);
+    }
+  }
+
+  // ---------- barra fija en el celular
   var stick = $('stick'), formSec = $('aplicar'), under = document.querySelector('.under');
   if (stick && 'IntersectionObserver' in window) {
     var pastHero = false, inForm = false, upd = function () { stick.classList.toggle('on', pastHero && !inForm); };
-    var oh = new IntersectionObserver(function (e) { pastHero = !e[0].isIntersecting && e[0].boundingClientRect.top < 0; upd(); }); oh.observe(under);
-    var of = new IntersectionObserver(function (e) { inForm = e[0].isIntersecting; upd(); }, { rootMargin: '0px 0px -30% 0px' }); of.observe(formSec);
+    new IntersectionObserver(function (e) { pastHero = !e[0].isIntersecting && e[0].boundingClientRect.top < 0; upd(); }).observe(under);
+    new IntersectionObserver(function (e) { inForm = e[0].isIntersecting; upd(); }, { rootMargin: '0px 0px -25% 0px' }).observe(formSec);
   }
 
-  // ---------- formulario
-  var form = $('form'), err = $('err'), send = $('send');
-  if (!form) return;
-  form.addEventListener('input', function (e) { if (e.target.classList) e.target.classList.add('touched'); if (form.checkValidity()) err.hidden = true; });
+  // ---------- formulario por pasos
+  var form = $('form'); if (!form) return;
+  var steps = form.querySelectorAll('.fs'), prog = $('prog').children, send = $('send'), back = $('back'), err = $('err'), cur = 0, LAST = steps.length - 1;
+  var label = function () { send.innerHTML = cur === LAST ? 'Enviar mi aplicación' : 'Siguiente <svg><use href="#arrow"/></svg>'; };
+  var show = function (i) {
+    cur = i; steps.forEach(function (s, j) { s.classList.toggle('cur', j === i); });
+    Array.prototype.forEach.call(prog, function (p, j) { p.classList.toggle('on', j <= i); });
+    back.hidden = i === 0; err.hidden = true; label();
+    var top = form.getBoundingClientRect().top; if (top < 70) form.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+  };
+  var check = function (s) {
+    var ok = true, first = null;
+    s.querySelectorAll('input[type=text][required],input[type=tel][required]').forEach(function (el) { el.classList.add('touched'); if (!el.value.trim() || (el.type === 'tel' && el.value.replace(/\D/g, '').length < 8)) { ok = false; el.classList.add('miss'); first = first || el; } else el.classList.remove('miss'); });
+    s.querySelectorAll('[role=radiogroup]').forEach(function (g) { var has = g.querySelector('input:checked'); g.classList.toggle('miss', !has); if (!has) { ok = false; first = first || g.querySelector('input'); } });
+    if (!ok) { err.textContent = 'Completá lo marcado para seguir.'; err.hidden = false; if (first) first.focus({ preventScroll: true }); }
+    return ok;
+  };
+  form.addEventListener('input', function (e) { var g = e.target.closest('[role=radiogroup]'); if (g) g.classList.remove('miss'); if (e.target.classList) e.target.classList.remove('miss'); });
+  back.addEventListener('click', function () { if (cur > 0) show(cur - 1); });
   form.addEventListener('submit', function (e) {
     e.preventDefault();
-    if (!form.checkValidity()) {
-      Array.prototype.forEach.call(form.elements, function (el) { if (el.classList) el.classList.add('touched'); });
-      err.textContent = 'Completá los campos marcados para poder enviarla.'; err.hidden = false;
-      var bad = form.querySelector(':invalid'); if (bad) { bad.focus(); bad.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
-      return;
-    }
+    if (!check(steps[cur])) return;
+    if (cur < LAST) { show(cur + 1); return; }
     send.disabled = true; send.textContent = 'Enviando…';
-    var body = new URLSearchParams(new FormData(form)).toString();
-    fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body })
+    fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(form)).toString() })
       .then(function (r) { if (!r.ok) throw new Error(r.status); location.href = 'gracias.html?n=' + encodeURIComponent($('nombre').value.trim()); })
-      .catch(function () {
-        send.disabled = false; send.textContent = 'Enviar mi aplicación';
-        err.textContent = 'No se pudo enviar. Revisá tu conexión y probá de nuevo.'; err.hidden = false;
-      });
+      .catch(function () { send.disabled = false; label(); err.textContent = 'No se pudo enviar. Revisá tu conexión y probá de nuevo.'; err.hidden = false; });
   });
+  label();
 })();
