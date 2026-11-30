@@ -45,16 +45,6 @@
     }
   }
 
-  // ---------- barra de navegación y aparición al hacer scroll
-  var nav = $('nav');
-  var onScroll = function () { nav.classList.toggle('scrolled', scrollY > 10); };
-  addEventListener('scroll', onScroll, { passive: true }); onScroll();
-  var rvs = document.querySelectorAll('.rv');
-  if ('IntersectionObserver' in window && !reduce) {
-    var ro = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); ro.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
-    rvs.forEach(function (el) { ro.observe(el); });
-  } else rvs.forEach(function (el) { el.classList.add('in'); });
-
   // ---------- antes y después
   var D = {
     before: { st: ['bad', '3 alertas'], k: [['Líneas activas', '2 de 5', '3 caídas', 'bad-t'], ['Campañas', '14', 'sin orden', 'bad-t'], ['Creativos', '9', 'sin ganador', 'bad-t'], ['Decisiones', 'A ojo', 'sin datos', 'bad-t']],
