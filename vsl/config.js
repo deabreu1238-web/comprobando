@@ -21,9 +21,12 @@ window.MESA = {
   formatoGracias: "16:9",
   videoGraciasPortada: "llamada-portada.jpg",
 
-  // Lugares que tomás este mes. Si ponés un número, arriba de todo aparece "Este mes: X lugares".
+  // Lugares por mes. Aparece arriba de todo, en "Qué incluye" y arriba del formulario.
   // Poné solo un número real. Con 0 no se muestra.
-  cupos: 0,
+  cupos: 5,
+
+  // Mail de contacto para la política de privacidad (para pedir ver o borrar datos). Si lo dejás vacío, se usa el WhatsApp.
+  email: "",
 
   // Quién enseña. Subí tu foto a la carpeta (ej. "mentor.jpg") y poné el nombre del archivo.
   mentor: {

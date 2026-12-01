@@ -31,7 +31,7 @@
   <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
 
-<div class="announce" id="announce"><b>Mentoría 1 a 1</b><span class="sep">·</span>Aplicaciones abiertas<span id="cupos" hidden><span class="sep">·</span>Este mes: <b id="cuposN"></b> lugares</span></div>
+<div class="announce" id="announce"><b>Mentoría 1 a 1</b><span class="sep">·</span>Aplicaciones abiertas<span data-cupos hidden><span class="sep">·</span>Solo <b data-cn></b> lugares por mes</span></div>
 
 <header class="nav" id="nav">
   <div class="wrap">
@@ -107,8 +107,9 @@
         <p>Un solo programa, de punta a punta: aprendés el sistema, lo aplicás en tu panel y te seguimos de cerca.</p>
         <a class="btn dark" href="#aplicar">Aplicar a la mentoría <svg><use href="#arrow"/></svg></a>
         <small>El precio depende de dónde está tu panel. Lo vemos en la llamada.</small>
+        <small data-cupos hidden>Como es 1 a 1, tomamos solo <b data-cn></b> dueños nuevos por mes.</small>
       </div>
-      <ol class="items"><li><div><b>Sesiones 1 a 1 con tu mentor</b><span>Sobre los números reales de tu panel, no sobre ejemplos.</span></div></li><li><div><b>Sistema de estructura de WhatsApp</b><span>Cómo armar y ordenar tus líneas para que la operación no se frene.</span></div></li><li><div><b>Sistema de pauta</b><span>Cómo armar, leer y escalar campañas mirando datos.</span></div></li><li><div><b>Sistema de creativos</b><span>Qué testear, cómo medirlo y cómo detectar al ganador.</span></div></li><li><div><b>Seguimiento de tus números</b><span>Revisamos lo que aplicaste y corregimos a tiempo.</span></div></li><li><div><b>Comunidad privada de dueños</b><span>Te sentás con más de 30 dueños de paneles que juegan en serio.</span></div></li><li><div><b>Acuerdo por escrito</b><span>Objetivos, plazos y qué hace cada uno, firmado antes de arrancar.</span></div></li></ol>
+      <ol class="items"><li><div><b>Sesiones 1 a 1 con tu mentor</b><span>Sobre los números reales de tu panel, no sobre ejemplos.</span></div></li><li><div><b>Sistema de estructura de WhatsApp</b><span>Cómo armar y ordenar tus líneas para que la operación no se frene.</span></div></li><li><div><b>Sistema de pauta</b><span>Cómo armar, leer y escalar campañas mirando datos.</span></div></li><li><div><b>Sistema de creativos</b><span>Qué testear, cómo medirlo y cómo detectar al ganador.</span></div></li><li><div><b>Seguimiento de tus números</b><span>Revisamos lo que aplicaste y corregimos a tiempo.</span></div></li><li><div><b>Acuerdo por escrito</b><span>Objetivos, plazos y qué hace cada uno, firmado antes de arrancar.</span></div></li></ol>
     </div>
   </section>
 
@@ -155,6 +156,7 @@
       <div class="sh center">
         <h2>Pedí tu lugar en la mesa</h2>
         <p>Dos minutos. Contestá con la verdad: así sabemos si te podemos ayudar antes de la llamada.</p>
+        <p class="cupo-pill" data-cupos hidden>Solo <b data-cn></b> lugares por mes</p>
         <ol class="flow"><li><b>1</b>Aplicás</li><li><b>2</b>Charlamos por llamada</li><li><b>3</b>Arranca tu mentoría</li></ol>
       </div>
       <form class="formcard" id="form" name="aplicacion" method="POST" action="/gracias.html" data-netlify="true" netlify-honeypot="bot-field" novalidate>
@@ -199,7 +201,7 @@
           <button type="submit" class="btn" id="send">Siguiente <svg><use href="#arrow"/></svg></button>
         </div>
         <p class="err" id="err" hidden></p>
-        <p class="note">Tus datos los vemos solo nosotros. No te vamos a llenar de mensajes.</p>
+        <p class="note">Tus datos los vemos solo nosotros. No te vamos a llenar de mensajes. Al enviar aceptás la <a href="privacidad.html">política de privacidad</a>.</p>
       </form>
     </div>
   </section>
@@ -229,7 +231,7 @@
     <span class="brand"><svg><use href="#mark"/></svg>LA MESA CHICA</span>
     <div>
       <p>Este sitio no forma parte de Meta ni está respaldado por Meta Platforms, Inc. La Mesa Chica es una mentoría: los resultados dependen de cada negocio y de cómo aplique lo que aprende.</p>
-      <p>© <span id="y">2026</span> La Mesa Chica</p>
+      <p>© <span id="y">2026</span> La Mesa Chica · <a href="privacidad.html">Política de privacidad</a></p>
     </div>
   </div>
 </footer>

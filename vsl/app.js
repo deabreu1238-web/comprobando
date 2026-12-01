@@ -35,6 +35,17 @@
     return false;
   };
 
+  // ---------- política de privacidad: contacto desde config.js
+  if (document.body.dataset.page === 'privacidad') {
+    var mail = String(M.email || '').trim(), wnum = String(M.whatsapp || '').replace(/\D/g, '');
+    ['contacto', 'contacto2'].forEach(function (id) {
+      var box = $(id); if (!box) return;
+      if (mail) { box.textContent = ''; var a = document.createElement('a'); a.href = 'mailto:' + mail; a.textContent = mail; box.appendChild(a); }
+      else if (wnum) { box.textContent = ''; var w = document.createElement('a'); w.href = 'https://wa.me/' + wnum; w.textContent = 'nuestro WhatsApp (+' + wnum + ')'; box.appendChild(w); }
+    });
+    return;
+  }
+
   // ---------- piezas compartidas
   var el = function (tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
   var PREV = !!M.preview;
@@ -81,7 +92,7 @@
   embed($('player'), $('stage'), M.video, M.formato);
   renderCasos();
   var cupos = parseInt(M.cupos, 10);
-  if (cupos > 0) { $('cuposN').textContent = cupos; $('cupos').hidden = false; }
+  if (cupos > 0) { document.querySelectorAll('[data-cn]').forEach(function (e) { e.textContent = cupos; }); document.querySelectorAll('[data-cupos]').forEach(function (e) { e.hidden = false; }); }
 
   var mt = M.mentor || {};
   if ($('mentor') && (mt.nombre || PREV || (Array.isArray(mt.datos) && mt.datos.length))) {
