@@ -10,7 +10,7 @@ window.MESA = {
 
   // Tu WhatsApp con código de país y área, sin + ni espacios. Ejemplo: "5491122334455".
   // Aparece en la página de gracias para que te escriban apenas aplican.
-  whatsapp: "",
+  whatsapp: "5491155789187",
 
   // ID de tu píxel de Meta (solo números). Marca "Lead" cuando alguien envía la aplicación.
   pixel: "",
