@@ -17,8 +17,9 @@ window.MESA = {
 
   // Video corto para la página de gracias (opcional): qué va a pasar en la llamada y cómo prepararse.
   // Mismo formato que el de arriba. Si lo dejás vacío, la sección no aparece.
-  videoGracias: "",
+  videoGracias: "llamada.mp4",
   formatoGracias: "16:9",
+  videoGraciasPortada: "llamada-portada.jpg",
 
   // Lugares que tomás este mes. Si ponés un número, arriba de todo aparece "Este mes: X lugares".
   // Poné solo un número real. Con 0 no se muestra.

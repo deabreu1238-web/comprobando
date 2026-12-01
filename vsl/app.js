@@ -15,7 +15,7 @@
   var track = function (ev, data) { try { if (window.fbq) fbq('track', ev, data || {}); } catch (e) {} };
 
   // ---------- video (sirve para la landing y para la página de gracias)
-  var embed = function (box, stage, url, formato) {
+  var embed = function (box, stage, url, formato, poster) {
     if (!box) return false;
     url = String(url || '').trim();
     var vert = formato === '9:16';
@@ -28,7 +28,7 @@
       box.innerHTML = ''; box.appendChild(f); return true;
     }
     if (/\.(mp4|webm|mov)(\?|$)/i.test(url)) {
-      var v = document.createElement('video'); v.src = url; v.controls = true; v.playsInline = true; v.preload = 'metadata';
+      var v = document.createElement('video'); v.src = url; v.controls = true; v.playsInline = true; v.preload = 'metadata'; if (poster) v.poster = poster;
       v.addEventListener('play', function () { track('ViewContent'); }, { once: true });
       box.innerHTML = ''; box.appendChild(v); return true;
     }
@@ -72,7 +72,7 @@
       $('leadwa').textContent = 'La revisamos a mano y, si tu panel encaja, te escribimos por WhatsApp para coordinar la llamada. Tené el celular a mano.';
     }
     var gv = String(M.videoGracias || '').trim();
-    if (embed($('gplayer'), $('gstage'), gv, M.formatoGracias) || PREV) $('gvideo').hidden = false;
+    if (embed($('gplayer'), $('gstage'), gv, M.formatoGracias, M.videoGraciasPortada) || PREV) $('gvideo').hidden = false;
     renderCasos();
     return;
   }
