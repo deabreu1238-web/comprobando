@@ -50,7 +50,7 @@
         var who = el('div', 'who'); who.appendChild(el('b', '', t.nombre || 'Alumno')); if (t.panel) who.appendChild(el('span', '', t.panel)); ct.appendChild(who);
         c.appendChild(ct); grid.appendChild(c);
       });
-      else { for (var i = 0; i < 3; i++) { var p = el('div', 'case ph'); p.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="#d8b878" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 9"/></svg>'; p.appendChild(el('b', '', 'Caso real de un alumno')); p.appendChild(el('span', '', 'Captura de resultados + lo que dice, con su permiso.')); grid.appendChild(p); } $('casesNote').hidden = false; }
+      else { for (var i = 0; i < 3; i++) { var p = el('div', 'case ph'); p.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="#d4af6a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 9"/></svg>'; p.appendChild(el('b', '', 'Caso real de un alumno')); p.appendChild(el('span', '', 'Captura de resultados + lo que dice, con su permiso.')); grid.appendChild(p); } $('casesNote').hidden = false; }
       $('casos').hidden = false;
     }
   };
