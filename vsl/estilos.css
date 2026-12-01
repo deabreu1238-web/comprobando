@@ -467,3 +467,7 @@ footer p+p{margin-top:8px}
   .ty h1{margin-top:28px}
   .timeline li{padding:20px}
 }
+.sent{display:grid;justify-items:center;gap:12px;text-align:center;padding:20px 0}
+.sent b{font:800 clamp(26px,3vw,34px)/1.1 "Inter Tight",sans-serif;color:var(--green)}
+.sent p{color:var(--mut)}
+.sent .btn{margin-top:8px;min-width:220px}

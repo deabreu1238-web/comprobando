@@ -175,7 +175,17 @@
     if (cur < LAST) { show(cur + 1); return; }
     send.disabled = true; send.textContent = 'Enviando…';
     fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(form)).toString() })
-      .then(function (r) { if (!r.ok) throw new Error(r.status); location.href = 'gracias.html?n=' + encodeURIComponent($('nombre').value.trim()); })
+      .then(function (r) {
+        if (!r.ok) throw new Error(r.status);
+        var next = 'gracias.html?n=' + encodeURIComponent($('nombre').value.trim());
+        try { location.href = next; } catch (x) {}
+        // si el navegador no deja cambiar de página (por ejemplo, dentro de una vista previa), mostramos la confirmación acá mismo
+        setTimeout(function () {
+          var box = el('div', 'sent'), a = el('a', 'btn', 'Continuar'); a.href = next;
+          box.appendChild(el('b', '', '¡Aplicación enviada!')); box.appendChild(el('p', '', 'Tocá continuar para ver el último paso.')); box.appendChild(a);
+          form.innerHTML = ''; form.appendChild(box);
+        }, 1500);
+      })
       .catch(function () { send.disabled = false; label(); err.textContent = 'No se pudo enviar. Revisá tu conexión y probá de nuevo.'; err.hidden = false; });
   });
   label();
