@@ -26,7 +26,7 @@ window.MESA = {
 
   // Quién enseña. Subí tu foto a la carpeta (ej. "mentor.jpg") y poné el nombre del archivo.
   mentor: {
-    nombre: "",
+    nombre: "Fran",
     foto: "",
     rol: "Fundador y mentor de La Mesa Chica",
     historia: "",
