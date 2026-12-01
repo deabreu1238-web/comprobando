@@ -84,16 +84,17 @@
   if (cupos > 0) { $('cuposN').textContent = cupos; $('cupos').hidden = false; }
 
   var mt = M.mentor || {};
-  if ($('mentor') && (mt.nombre || PREV)) {
+  if ($('mentor') && (mt.nombre || PREV || (Array.isArray(mt.datos) && mt.datos.length))) {
     var ph = $('mPhoto');
     if (mt.foto) { var mi = el('img'); mi.src = mt.foto; mi.alt = mt.nombre || 'Mentor'; mi.loading = 'lazy'; ph.appendChild(mi); }
     else { var pp = el('div', 'ph'); pp.innerHTML = '<svg viewBox="0 0 40 40"><use href="#mark"/></svg>'; pp.appendChild(el('span', '', PREV ? 'Tu foto va acá' : '')); ph.appendChild(pp); }
     ph.appendChild(el('span', 'tagm', 'Tu mentor'));
     $('mRole').textContent = mt.rol || 'Fundador y mentor de La Mesa Chica';
-    $('mName').textContent = mt.nombre || 'Tu nombre';
+    $('mName').textContent = mt.nombre || (PREV ? 'Tu nombre' : 'Quién te va a enseñar');
     $('mStory').textContent = mt.historia || (PREV ? 'Acá va tu historia en 3 o 4 líneas: cómo empezaste, qué manejaste en pauta y por qué armaste La Mesa Chica. La cargás en config.js.' : '');
     var datos = Array.isArray(mt.datos) && mt.datos.length ? mt.datos : (PREV ? [['+X años', 'manejando pauta'], ['+USD X', 'invertidos para clientes'], ['+30', 'dueños en la mesa']] : []);
     datos.slice(0, 3).forEach(function (d) { var b = el('div'); b.appendChild(el('b', '', d[0])); b.appendChild(el('span', '', d[1] || '')); $('mData').appendChild(b); });
+    if (!mt.foto && !PREV) $('mentor').classList.add('nophoto');
     $('mentor').hidden = false;
   }
 

@@ -31,7 +31,7 @@ window.MESA = {
     rol: "Fundador y mentor de La Mesa Chica",
     historia: "",
     // Hasta 3 datos tuyos, reales. Ejemplo: [["+4 años", "manejando pauta"], ["+USD 500.000", "invertidos en pauta para clientes"]]
-    datos: []
+    datos: [["7 años", "manejando pauta"], ["+USD 500k", "invertidos en pauta para clientes"], ["+30", "dueños en la mesa"]]
   },
 
   // Casos reales de alumnos, con su permiso. Subí cada captura a la carpeta "casos" y poné la ruta.

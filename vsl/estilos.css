@@ -77,7 +77,7 @@ a{color:inherit}
 .facts .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
 .fact{padding:30px 12px;text-align:center}
 .fact+.fact{border-left:1px solid var(--line)}
-.fact b{display:block;font:700 clamp(28px,3.6vw,44px)/1 Geist,sans-serif;letter-spacing:-.04em}
+.fact b{display:block;font:700 clamp(22px,3.6vw,44px)/1 Geist,sans-serif;letter-spacing:-.04em;white-space:nowrap}
 .fact span{display:block;margin-top:10px;font-size:14px;color:var(--dim)}
 
 /* secciones */
@@ -161,9 +161,11 @@ section.band{padding-block:clamp(72px,9vw,128px)}
 .mentor .role{color:var(--gold);font-weight:600;font-size:15px}
 .mentor h2{font-size:clamp(38px,5vw,64px);margin:12px 0 18px}
 .mentor .story{color:var(--mut);font-size:clamp(17px,1.4vw,19px);white-space:pre-line;max-width:54ch}
-.mdata{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:0;margin-top:30px;border-top:1px solid var(--line)}
+.mdata{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:0;margin-top:30px;border-top:1px solid var(--line)}
 .mdata div{padding:18px 18px 0 0}
-.mdata b{display:block;font:700 clamp(26px,2.8vw,36px)/1.05 Geist,sans-serif;letter-spacing:-.04em}
+.mdata b{display:block;font:700 clamp(26px,2.8vw,36px)/1.05 Geist,sans-serif;letter-spacing:-.04em;white-space:nowrap}
+.nophoto .mphoto{display:none}
+.nophoto .mentor{grid-template-columns:minmax(0,1fr);max-width:880px}
 .mdata span{font-size:14px;color:var(--dim)}
 
 /* para quién */
