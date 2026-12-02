@@ -9,3 +9,4 @@ videos/**/*.mp4
 # archivos pesados de la landing (se entregan en el zip)
 vsl/vsl.mp4
 vsl-netlify.zip
+vsl/vsl-horizontal.mp4

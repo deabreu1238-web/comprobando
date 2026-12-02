@@ -324,3 +324,4 @@ footer p+p{margin-top:8px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.stick{transition:none}}
 @media(max-width:640px){.announce .dk{display:none}}
+@media(max-width:640px){.stage.v{max-width:74vw;margin-left:auto;margin-right:auto}}
