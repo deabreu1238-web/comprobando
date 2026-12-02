@@ -283,5 +283,5 @@
     post(ctx, t); brand(ctx, t); subs(ctx, t);
     ctx.restore();
   }
-  window.ANIM = { W: W, H: H, DUR: DUR, draw: draw };
+  window.ANIM = { W: W, H: H, DUR: DUR, draw: draw, src: src, faceAt: function (s) { return (s > 5.5 && s < 11.3) || (s > 23 && s < 26.1); } };
 })();

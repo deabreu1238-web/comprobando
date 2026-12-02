@@ -33,7 +33,12 @@ const css = [500, 600, 700].map(w => face('Inter', w, 'inter-' + w)).concat([600
   if (process.env.IMG) { const b64 = fs.readFileSync(process.env.IMG).toString('base64'); await pg.evaluate(async (src) => { const im = new Image(); im.src = src; await im.decode(); window.IMG = im; }, 'data:image/jpeg;base64,' + b64); }
   await pg.evaluate(() => { const c = document.getElementById('c'); c.width = window.ANIM.W || 1080; c.height = window.ANIM.H || 1920; });
   await pg.evaluate(async () => { await Promise.all(['900 100px "Inter Tight"', '800 100px "Inter Tight"', '700 100px "Inter Tight"', '600 50px Inter', '700 50px Inter', '500 50px Inter', '700 50px Geist', '600 50px Geist', '500 50px Geist', '400 50px Geist', '800 50px Poppins', '700 50px Poppins', '900 50px Poppins'].map(f => document.fonts.load(f))); });
-  const grab = async (t) => pg.evaluate((t) => { const c = document.getElementById('c'), x = c.getContext('2d'); window.ANIM.draw(x, t); return c.toDataURL('image/jpeg', 0.93); }, t);
+  // Cara en movimiento: si FACES apunta a una carpeta de cuadros (00001.jpg...), cada cuadro usa el de ese instante del video original.
+  if (process.env.FACES) await pg.route('https://faces.local/**', r => { const f = path.join(process.env.FACES, r.request().url().split('/').pop()); fs.existsSync(f) ? r.fulfill({ contentType: 'image/jpeg', headers: { 'Access-Control-Allow-Origin': '*' }, body: fs.readFileSync(f) }) : r.fulfill({ status: 404 }); });
+  const NF = process.env.FACES ? fs.readdirSync(process.env.FACES).length : 0;
+  const grab = async (t) => pg.evaluate(async ([t, NF]) => {
+    if (NF && window.ANIM.faceAt) { const s = window.ANIM.src ? window.ANIM.src(t) : t; if (window.ANIM.faceAt(s)) { const i = Math.max(1, Math.min(NF, Math.round(s * 30) + 1)); const im = new Image(); im.crossOrigin = 'anonymous'; im.src = 'https://faces.local/' + String(i).padStart(5, '0') + '.jpg'; await im.decode(); window.IMG = im; } }
+    const c = document.getElementById('c'), x = c.getContext('2d'); window.ANIM.draw(x, t); return c.toDataURL('image/jpeg', 0.93); }, [t, NF]);
   if (SAMPLES) {
     for (const s of SAMPLES.split(',')) { const d = await grab(+s); fs.writeFileSync(path.join(OUT, 'muestra-' + s + '.jpg'), Buffer.from(d.split(',')[1], 'base64')); }
   } else {
