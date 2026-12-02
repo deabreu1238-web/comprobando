@@ -6,7 +6,7 @@ window.MESA = {
   video: "vsl-horizontal.mp4",
   videoPortada: "vsl-horizontal-portada.jpg",
   // Versión para celular (opcional): si la cargás, en pantallas chicas se usa esta.
-  videoMovil: "vsl.mp4",
+  videoMovil: "",
   videoMovilPortada: "vsl-portada.jpg",
   formatoMovil: "9:16",
 
