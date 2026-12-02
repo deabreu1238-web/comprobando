@@ -38,9 +38,9 @@ window.MESA = {
     nombre: "Fran",
     foto: "",
     rol: "Fundador y mentor de La Mesa Chica",
-    historia: "Hace 7 años que vivo adentro del administrador de anuncios. Manejé más de 600 mil dólares en pauta para clientes y vi de todo: líneas que se caen, campañas que no escalan y dueños que laburan como locos pero siguen clavados en el mismo número.\n\nY me di cuenta de algo: el problema casi nunca es la plata ni las ganas. Es que nadie te enseña a armar el sistema.\n\nPor eso armé La Mesa Chica. Para sentarme con vos, mostrarte cómo lo hago yo y que lo apliques en tu panel. Sin humo y con los números sobre la mesa.",
+    historia: "Hace 6 años que vivo adentro del administrador de anuncios. Manejé más de 600 mil dólares en pauta para clientes y vi de todo: líneas que se caen, campañas que no escalan y dueños que laburan como locos pero siguen clavados en el mismo número.\n\nY me di cuenta de algo: el problema casi nunca es la plata ni las ganas. Es que nadie te enseña a armar el sistema.\n\nPor eso armé La Mesa Chica. Para sentarme con vos, mostrarte cómo lo hago yo y que lo apliques en tu panel. Sin humo y con los números sobre la mesa.",
     // Hasta 3 datos tuyos, reales. Ejemplo: [["+4 años", "manejando pauta"], ["+USD 500.000", "invertidos en pauta para clientes"]]
-    datos: [["7 años", "manejando pauta"], ["+USD 600k", "invertidos en pauta para clientes"], ["+30", "dueños en la mesa"]]
+    datos: [["6 años", "manejando pauta"], ["+USD 600k", "invertidos en pauta para clientes"], ["+100", "casos de éxito"]]
   },
 
   // Casos reales de alumnos, con su permiso. Subí cada captura a la carpeta "casos" y poné la ruta.

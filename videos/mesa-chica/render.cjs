@@ -28,6 +28,7 @@ const css = [500, 600, 700].map(w => face('Inter', w, 'inter-' + w)).concat([600
   const errs = []; pg.on('pageerror', e => errs.push(e.message));
   await pg.route('https://fonts.local/**', r => { const k = r.request().url().split('/').pop().replace('.woff2', ''); r.fulfill({ contentType: 'font/woff2', body: fs.readFileSync(path.join(FONTS, files[k])) }); });
   await pg.setContent(`<style>${css}</style><canvas id="c" width="1080" height="1920"></canvas>`);
+  if (process.env.CUTS) await pg.evaluate((c) => { window.CUTS = JSON.parse(c); }, process.env.CUTS);
   await pg.addScriptTag({ path: path.join(__dirname, process.env.ANIM_FILE || 'anim.js') });
   if (process.env.IMG) { const b64 = fs.readFileSync(process.env.IMG).toString('base64'); await pg.evaluate(async (src) => { const im = new Image(); im.src = src; await im.decode(); window.IMG = im; }, 'data:image/jpeg;base64,' + b64); }
   await pg.evaluate(() => { const c = document.getElementById('c'); c.width = window.ANIM.W || 1080; c.height = window.ANIM.H || 1920; });

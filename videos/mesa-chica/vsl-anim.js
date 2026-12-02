@@ -2,7 +2,10 @@
 // Estilo de la landing: carbón con resplandor dorado, títulos Poppins gruesos, rojo para el llamado.
 (function () {
   'use strict';
-  var W = 1080, H = 1920, DUR = 67.25;
+  var W = 1080, H = 1920, FULL = 67.25;
+  // Versión sin cifras de facturación: se saltean tramos del audio original (lo define CUTS al renderizar).
+  var CUTS = window.CUTS || [], DUR = CUTS.reduce(function (d, c) { return d - (c[1] - c[0]); }, FULL);
+  function src(t) { CUTS.forEach(function (c) { if (t >= c[0]) t += c[1] - c[0]; }); return t; }
   var C = { ink: '#ffffff', mut: 'rgba(255,255,255,.7)', dim: 'rgba(255,255,255,.42)', gold: '#ffc83d', gold2: '#ffe08a', red: '#e3262b', green: '#34d399', bad: '#ff5b57', card: '#1c1c1c', line: 'rgba(255,255,255,.12)', gline: 'rgba(255,200,61,.6)' };
   var P = 'Poppins, Inter, sans-serif', I = 'Inter, sans-serif';
 
@@ -14,7 +17,7 @@
     [17.5, 18.95, 'No es falta de ganas,'], [19.0, 20.3, 'es problema de sistema.'], [20.4, 22.9, 'Por eso desarrollamos La Mesa Chica.'],
     [23.1, 24.4, 'Trabajamos 1 a 1,'], [24.45, 25.95, 'siempre al lado tuyo.'], [26.0, 27.4, 'Te enseñamos paso a paso'], [27.45, 29.6, 'cómo lanzar una campaña en Meta,'], [29.65, 30.4, 'escalarla'], [30.45, 32.1, 'y lograr ser rentable.'],
     [32.2, 34.4, 'Ya somos más de 100 casos de éxito'], [34.45, 35.9, 'en toda Latinoamérica,'], [36.0, 39.4, 'con paneles facturando más de 175.000 dólares por mes.'],
-    [39.5, 40.9, 'Si tenés un panel andando'], [40.95, 43.4, 'y querés escalar tu facturación a estos números,'], [43.45, 44.7, 'aplicá en el formulario de abajo'], [44.75, 46.6, 'y vemos si podés ser parte de nuestro equipo.'],
+    [39.5, 40.9, 'Si tenés un panel andando'], [40.95, 43.4, CUTS.length ? 'y querés escalar tu facturación,' : 'y querés escalar tu facturación a estos números,'], [43.45, 44.7, 'aplicá en el formulario de abajo'], [44.75, 46.6, 'y vemos si podés ser parte de nuestro equipo.'],
     [46.7, 49.9, 'Los principales módulos que vas a encontrar dentro de nuestra academia son:'], [50.0, 51.9, 'estructuras de WhatsApp,'], [51.95, 53.1, 'estructuras de campaña,'], [53.15, 55.5, 'cómo escalar esas campañas dentro de Facebook,'],
     [55.55, 58.9, 'planes de contingencia para no batallar con las caídas de Facebook,'], [58.95, 60.4, 'validación de creativos.'],
     [60.5, 62.4, 'Si estás preparado para formar parte'], [62.45, 63.6, 'de La Mesa Chica,'], [63.65, 64.95, 'completá el formulario acá abajo'], [65.0, 67.25, 'y vemos si podés ser parte.']
@@ -274,6 +277,7 @@
   }
 
   function draw(ctx, t) {
+    t = src(t);
     ctx.save(); bg(ctx, t);
     hook(ctx, t); who(ctx, t); problem(ctx, t); system(ctx, t); logo(ctx, t); onebyone(ctx, t); steps(ctx, t); proof(ctx, t); apply(ctx, t); modules(ctx, t); outro(ctx, t);
     post(ctx, t); brand(ctx, t); subs(ctx, t);
