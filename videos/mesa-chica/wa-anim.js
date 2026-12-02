@@ -1,7 +1,10 @@
 // "¿Otra vez WhatsApp caído?" · versión animada sincronizada con la voz de Fran · 1080x1920 · 30 fps · 22,25 s
 (function () {
   'use strict';
-  var W = 1080, H = 1920, DUR = 22.25;
+  var W = 1080, H = 1920, CORR = !!window.CUTS, DUR = CORR ? 18.11 : 22.25;
+  // Versión corregida: saca "más de 7 años de experiencia en el rubro" y cambia "no se nos caiga nunca más"
+  // por un cartel "para que tu operación no se frene" (1,5 s sin voz). Devuelve el tiempo del video original o -1 en el cartel.
+  function src(t) { if (!CORR) return t; if (t < 12.5) return t; if (t < 13.86) return 15.98 + (t - 12.5); if (t < 15.36) return -1; return 19.5 + (t - 15.36); }
   var C = { ink: '#ffffff', mut: 'rgba(255,255,255,.7)', dim: 'rgba(255,255,255,.42)', gold: '#ffc83d', gold2: '#ffe08a', red: '#e3262b', bad: '#ff5b57', green: '#34d399', wa: '#25d366', gline: 'rgba(255,200,61,.6)' };
   var P = 'Poppins, Inter, sans-serif', I = 'Inter, sans-serif';
   var SUBS = [
@@ -9,7 +12,7 @@
     [6.4, 7.4, 'Vení que te cuento.'], [7.45, 8.6, 'El WhatsApp "blindado"'], [8.6, 9.6, 'que te quieren vender'],
     [9.85, 10.7, 'no funciona,'], [10.75, 11.5, 'no funcionó,'], [11.55, 12.5, 'nunca va a funcionar.'],
     [12.8, 13.45, 'Nosotros contamos'], [13.45, 14.95, 'con más de 7 años de experiencia'], [14.95, 15.9, 'en el rubro'],
-    [15.95, 17.4, 'y desarrollamos una metodología'], [17.45, 18.3, 'para que el WhatsApp'], [18.3, 18.95, 'no se nos caiga'], [18.95, 19.5, 'nunca más.'],
+    [15.95, 17.4, CORR ? 'Desarrollamos una metodología' : 'y desarrollamos una metodología'], [17.45, 18.3, 'para que el WhatsApp'], [18.3, 18.95, 'no se nos caiga'], [18.95, 19.5, 'nunca más.'],
     [19.55, 22.25, 'Escribime y te comentamos un poco más.']
   ];
   var KNOCKS = [0.35, 0.52, 0.68, 0.85, 1.02];
@@ -156,7 +159,22 @@
     var cx = W / 2, cy = 1050; var kn = eio(p(t, 16.5, .8));
     ctx.save(); ctx.globalAlpha *= kn; ctx.fillStyle = C.gold; ctx.beginPath(); ctx.arc(cx, cy, 70, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = '#1a1300'; ctx.beginPath(); ctx.arc(cx, cy, 44, 0, Math.PI * 2); ctx.fill();
     for (var i = 0; i < 6; i++) { var an = -Math.PI / 2 + i * Math.PI / 3, r = 280 * kn, x = cx + Math.cos(an) * r, y = cy + Math.sin(an) * r * .8; ctx.strokeStyle = 'rgba(37,211,102,.6)'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(x, y); ctx.stroke(); ctx.fillStyle = '#123a22'; ctx.beginPath(); ctx.arc(x, y, 52, 0, Math.PI * 2); ctx.fill(); ctx.strokeStyle = C.wa; ctx.lineWidth = 5; ctx.stroke(); txt(ctx, String(i + 1), x, y + 16, { s: 46, c: C.wa }); }
-    ctx.restore(); ctx.restore();
+    ctx.restore();
+    if (CORR) { var kb = eo5(p(t, 16.6, .5)); if (kb > 0) { ctx.save(); ctx.globalAlpha *= kb; ctx.fillStyle = 'rgba(255,200,61,.14)'; rr(ctx, W / 2 - 260, 1380, 520, 96, 48); ctx.fill(); ctx.strokeStyle = C.gline; ctx.lineWidth = 3; rr(ctx, W / 2 - 260, 1380, 520, 96, 48); ctx.stroke(); txt(ctx, '+6 años en el rubro', W / 2, 1444, { w: 700, s: 46, c: C.gold }); ctx.restore(); } }
+    ctx.restore();
+  }
+
+  // 9b. versión corregida: para que tu operación no se frene (cartel, g = 0 a 1,5 s)
+  function operation(ctx, g) {
+    ctx.save(); ctx.globalAlpha = Math.min(eo(p(g, 0, .25)), 1 - eio(p(g, 1.3, .2)));
+    var kp = eo5(p(g, 0, .5)); ctx.save(); ctx.globalAlpha *= kp; ctx.translate(0, (1 - kp) * 100); var a = phone(ctx, 240, 330, 600, 760, g);
+    for (var i = 0; i < 4; i++) { lineRow(ctx, a.x, a.y + i * 124, a.w, i + 1, true, eo5(p(g, .05 + i * .08, .35))); check(ctx, a.x + a.w - 52, a.y + i * 124 + 52, 26, p(g, .25 + i * .12, .35)); }
+    ctx.restore();
+    txt(ctx, 'Para que tu operación', W / 2, 1230, { s: 74, al: eo(p(g, .15, .3)) });
+    var k = eo5(p(g, .35, .4)); if (k > 0) { ctx.save(); ctx.translate(W / 2, 1390); var s = lerp(.5, 1, back(k)); ctx.scale(s, s); txt(ctx, 'NO SE FRENE', 0, 0, { w: 900, s: 140, c: C.gold, glow: 'rgba(255,200,61,.7)' }); ctx.restore(); }
+    ctx.restore();
+    font(ctx, 700, 52, I, 0); var l = 'Para que tu operación no se frene.', mw = ctx.measureText(l).width;
+    ctx.save(); ctx.fillStyle = 'rgba(0,0,0,.65)'; rr(ctx, W / 2 - mw / 2 - 30, 1602, mw + 60, 102, 22); ctx.fill(); txt(ctx, l, W / 2, 1670, { w: 700, s: 52, f: I, sp: 0 }); ctx.restore();
   }
 
   // 9. para que no se caiga nunca más (17,45 – 19,55)
@@ -188,9 +206,10 @@
   }
 
   function draw(ctx, t) {
+    if (CORR) { var s0 = src(t); if (s0 < 0) { ctx.save(); bg(ctx, 18); operation(ctx, t - 13.86); post(ctx); ctx.restore(); return; } t = s0; }
     ctx.save(); bg(ctx, t);
     knock(ctx, t); down(ctx, t); listen(ctx, t); come(ctx, t); shield(ctx, t); nope(ctx, t); exp(ctx, t); method(ctx, t); never(ctx, t); cta(ctx, t);
     post(ctx); subs(ctx, t); ctx.restore();
   }
-  window.ANIM = { W: W, H: H, DUR: DUR, draw: draw, faceAt: function (s) { return (s > 4.3 && s < 6.45) || (s > 12.7 && s < 16) || (s > 19.5); } };
+  window.ANIM = { W: W, H: H, DUR: DUR, draw: draw, src: src, faceAt: function (s) { return (s > 4.3 && s < 6.45) || (s > 12.7 && s < 16) || (s > 19.5); } };
 })();
