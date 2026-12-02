@@ -73,7 +73,10 @@
     var wa = String(M.whatsapp || '').replace(/\D/g, '');
     if (nombre) $('hola').textContent = '¡Listo, ' + nombre + '!';
     if (wa || PREV) {
-      var link = wa ? 'https://wa.me/' + wa + '?text=' + encodeURIComponent('Hola! ' + (full ? 'Soy ' + full + ', r' : 'R') + 'ecién apliqué a La Mesa Chica desde la web. Quiero confirmar mi aplicación.') : '#';
+      var datos = { nombre: full || 'un dueño de panel', facturacion: q.get('f') || '-', pauta: q.get('p') || '-', lineas: q.get('l') || '-', freno: q.get('fr') || '-' };
+      var plantilla = M.mensajeWhatsApp || '[LA MESA CHICA] Hola Fran! Soy {nombre}, recién apliqué a la mentoría desde la web y quiero confirmar mi aplicación.';
+      var msg = plantilla.replace(/\{(\w+)\}/g, function (m, k) { return datos[k] != null ? datos[k] : m; });
+      var link = wa ? 'https://wa.me/' + wa + '?text=' + encodeURIComponent(msg) : '#';
       $('wa').href = link; $('wa2').href = link;
       document.body.classList.add('has-wa');
       if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { $('stickWa').classList.toggle('on', !e[0].isIntersecting && e[0].boundingClientRect.top < 0); }).observe($('wa'));
@@ -190,7 +193,8 @@
     fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(form)).toString() })
       .then(function (r) {
         if (!r.ok) throw new Error(r.status);
-        var next = 'gracias.html?n=' + encodeURIComponent($('nombre').value.trim());
+        var val = function (n) { var e = form.querySelector('[name="' + n + '"]:checked') || form.querySelector('[name="' + n + '"]'); return e ? e.value : ''; };
+        var next = 'gracias.html?' + new URLSearchParams({ n: $('nombre').value.trim(), f: val('facturacion'), p: val('pauta'), l: val('lineas'), fr: val('freno') }).toString();
         try { location.href = next; } catch (x) {}
         // si el navegador no deja cambiar de página (por ejemplo, dentro de una vista previa), mostramos la confirmación acá mismo
         setTimeout(function () {

@@ -17,6 +17,10 @@ window.MESA = {
   // Aparece en la página de gracias para que te escriban apenas aplican.
   whatsapp: "5491155789187",
 
+  // Mensaje que se escribe solo cuando tocan "Confirmar por WhatsApp" en la página de gracias.
+  // Podés usar: {nombre} {facturacion} {pauta} {lineas} {freno}. Los saltos de línea van con \n
+  mensajeWhatsApp: "[LA MESA CHICA] Hola Fran! Soy {nombre}, recién apliqué a la mentoría desde la web y quiero confirmar mi aplicación.\n\nFacturación: {facturacion}\nPauta por mes: {pauta}\nLíneas: {lineas}\nLo que más me frena: {freno}",
+
   // ID de tu píxel de Meta (solo números). Marca "Lead" cuando alguien envía la aplicación.
   pixel: "985938324124371",
 
