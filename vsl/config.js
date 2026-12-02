@@ -18,7 +18,7 @@ window.MESA = {
   whatsapp: "5491155789187",
 
   // ID de tu píxel de Meta (solo números). Marca "Lead" cuando alguien envía la aplicación.
-  pixel: "",
+  pixel: "985938324124371",
 
   // Video corto para la página de gracias (opcional): qué va a pasar en la llamada y cómo prepararse.
   // Mismo formato que el de arriba. Si lo dejás vacío, la sección no aparece.
