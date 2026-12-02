@@ -3,10 +3,11 @@
 window.MESA = {
   // Link del video largo: YouTube (puede ser "no listado"), Vimeo o un archivo .mp4.
   // Ejemplo: "https://youtu.be/abc123XYZ"
-  video: "",
+  video: "vsl.mp4",
+  videoPortada: "vsl-portada.jpg",
 
   // "16:9" si lo grabaste horizontal, "9:16" si lo grabaste con el celular parado.
-  formato: "16:9",
+  formato: "9:16",
 
   // Tu WhatsApp con código de país y área, sin + ni espacios. Ejemplo: "5491122334455".
   // Aparece en la página de gracias para que te escriban apenas aplican.

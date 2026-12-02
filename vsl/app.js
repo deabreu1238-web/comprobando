@@ -89,7 +89,7 @@
   }
 
   // ---------- cupos, casos y mentor (salen de config.js; lo vacío no se muestra)
-  embed($('player'), $('stage'), M.video, M.formato);
+  embed($('player'), $('stage'), M.video, M.formato, M.videoPortada);
   renderCasos();
   var cupos = parseInt(M.cupos, 10);
   if (cupos > 0) { document.querySelectorAll('[data-cn]').forEach(function (e) { e.textContent = cupos; }); document.querySelectorAll('[data-cupos]').forEach(function (e) { e.hidden = false; }); }

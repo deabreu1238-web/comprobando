@@ -5,3 +5,7 @@ caja-netlify/
 caja-netlify.zip
 agencia-netlify.zip
 videos/**/*.mp4
+
+# archivos pesados de la landing (se entregan en el zip)
+vsl/vsl.mp4
+vsl-netlify.zip
