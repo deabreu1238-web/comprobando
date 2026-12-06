@@ -1,0 +1,280 @@
+{
+ "1": [
+  [
+   0.1,
+   4.2,
+   "[serious] Se te cayó WhatsApp, y la pauta sigue quemando plata."
+  ],
+  [
+   4.3,
+   8.6,
+   "[serious] Cada chat sin responder es un cliente que se va con la competencia."
+  ],
+  [
+   8.7,
+   15.3,
+   "[confident] En cuarenta y ocho horas te dejamos líneas de respaldo armadas. Si una cae, la otra sigue vendiendo."
+  ],
+  [
+   15.4,
+   19.3,
+   "[confident] Seis años metidos en el administrador de anuncios."
+  ],
+  [
+   19.4,
+   24.1,
+   "[confident] Veinte minutos. Sin costo. Sin vueltas."
+  ],
+  [
+   24.2,
+   28.0,
+   "[confident] Escribinos ya. Cada hora cuenta."
+  ]
+ ],
+ "2": [
+  [
+   0.1,
+   4.3,
+   "[serious] Le pagás a una agencia, y no tenés ni idea de qué toca."
+  ],
+  [
+   4.4,
+   8.6,
+   "[serious] Subís presupuesto, y el margen se hunde."
+  ],
+  [
+   8.7,
+   15.3,
+   "[confident] Acá ves cada cambio en tu cuenta. Optimizamos por ventas, no por mensajes baratos."
+  ],
+  [
+   15.4,
+   18.4,
+   "[confident] Así se ve una cuenta en serio."
+  ],
+  [
+   18.5,
+   21.5,
+   "[confident] Seis años en pauta."
+  ],
+  [
+   21.6,
+   25.3,
+   "[confident] Veinte minutos, sin costo."
+  ],
+  [
+   25.4,
+   28.0,
+   "[confident] Escribinos."
+  ]
+ ],
+ "3": [
+  [
+   0.1,
+   7.4,
+   "[serious] Líneas que se caen. Pauta que no rinde. Y vos, sin saber cuánto ganás."
+  ],
+  [
+   7.5,
+   14.1,
+   "[serious] Lo arreglamos todo junto: WhatsApp, pauta, y tu caja a la vista."
+  ],
+  [
+   14.2,
+   17.5,
+   "[confident] Sabés lo que ganás. Todos los días."
+  ],
+  [
+   17.6,
+   21.5,
+   "[confident] En cuarenta y ocho horas, instalado."
+  ],
+  [
+   21.6,
+   24.3,
+   "[confident] Seis años en esto."
+  ],
+  [
+   24.4,
+   27.5,
+   "[confident] Veinte minutos, gratis."
+  ],
+  [
+   27.6,
+   30.0,
+   "[confident] Escribinos."
+  ]
+ ],
+ "4": [
+  [
+   0.2,
+   4.1,
+   "[serious] Línea caída. Veintitrés chats sin leer."
+  ],
+  [
+   4.3,
+   7.0,
+   "[serious] Otra vez. ¿Cuántas van?"
+  ],
+  [
+   7.1,
+   11.0,
+   "[confident] Pauta prendida. Línea muerta. Plata tirada."
+  ],
+  [
+   11.1,
+   18.0,
+   "[confident] Te armamos la estructura para que no se te frene más, y manejamos tu pauta por ventas."
+  ],
+  [
+   18.1,
+   21.5,
+   "[confident] En cuarenta y ocho horas, andando."
+  ],
+  [
+   21.6,
+   26.0,
+   "[confident] Dejá de regalar plata. Escribinos."
+  ]
+ ],
+ "5": [
+  [
+   0.3,
+   6.1,
+   "[serious] ¿Hola? ¿Están?... Bueno, me voy a otro lado."
+  ],
+  [
+   6.3,
+   9.6,
+   "[serious] Ese cliente lo pagaste vos."
+  ],
+  [
+   9.7,
+   16.6,
+   "[confident] Con nosotros ningún chat queda colgado: líneas de respaldo, reparto automático y pauta por ventas."
+  ],
+  [
+   16.7,
+   20.6,
+   "[confident] Seis años haciendo esto."
+  ],
+  [
+   20.7,
+   25.0,
+   "[confident] Veinte minutos, sin costo. Escribinos."
+  ]
+ ],
+ "6": [
+  [
+   0.1,
+   4.2,
+   "[serious] Tu agencia te dice: estamos optimizando."
+  ],
+  [
+   4.3,
+   8.4,
+   "[serious] Hace tres semanas que optimizan. Y nada."
+  ],
+  [
+   8.5,
+   11.2,
+   "[confident] ¿Optimizando qué?"
+  ],
+  [
+   11.3,
+   18.0,
+   "[confident] Acá ves todo: qué pausamos, a qué le subimos, y cuánto vendiste hoy."
+  ],
+  [
+   18.1,
+   21.0,
+   "[confident] Seis años en pauta."
+  ],
+  [
+   21.1,
+   25.0,
+   "[confident] Basta de verso. Escribinos."
+  ]
+ ],
+ "7": [
+  [
+   0.1,
+   5.6,
+   "[serious] Seis días al mes sin WhatsApp. Más de un millón de pesos que no entra."
+  ],
+  [
+   5.7,
+   8.8,
+   "[serious] En un año, casi trece palos."
+  ],
+  [
+   8.9,
+   15.8,
+   "[confident] Eso no es mala suerte. Es no tener estructura. Y se arregla."
+  ],
+  [
+   15.9,
+   20.4,
+   "[confident] En cuarenta y ocho horas, instalado."
+  ],
+  [
+   20.5,
+   25.0,
+   "[confident] Escribinos, y dejá de perder plata."
+  ]
+ ],
+ "8": [
+  [
+   0.1,
+   3.6,
+   "[serious] Tres errores que te comen la plata."
+  ],
+  [
+   3.7,
+   8.0,
+   "[serious] Uno: una sola línea. Se cae, y chau."
+  ],
+  [
+   8.1,
+   12.4,
+   "[confident] Dos: festejar mensajes baratos que no compran."
+  ],
+  [
+   12.5,
+   16.8,
+   "[confident] Tres: delegar la pauta a ciegas."
+  ],
+  [
+   16.9,
+   23.6,
+   "[confident] Los tres se arreglan: estructura, pauta por ventas, y todo a la vista."
+  ],
+  [
+   23.7,
+   28.0,
+   "[confident] No cometas el cuarto. Escribinos."
+  ]
+ ],
+ "9": [
+  [
+   0.1,
+   2.6,
+   "[serious] Así estás hoy."
+  ],
+  [
+   2.7,
+   13.6,
+   "[serious] De una línea que se cae, a una estructura con respaldo. De mensajes baratos, a ventas. Y de no saber cuánto ganás, a verlo todos los días."
+  ],
+  [
+   13.7,
+   17.4,
+   "[confident] Seis años. Más de cincuenta dueños de panel."
+  ],
+  [
+   17.5,
+   25.0,
+   "[confident] Veinte minutos, sin costo. Pasate a la columna azul."
+  ]
+ ]
+}

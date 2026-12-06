@@ -2,12 +2,12 @@
 # Uso: python3 montar3.py [números de anuncio]
 import json, os, subprocess, sys
 base = os.path.dirname(os.path.abspath(__file__))
-G = json.load(open(os.path.join(base, 'guiones-cortos.json')))
-V = '/home/user/comprobando/videos/panelpro/pro'; FR = os.path.join(base, 'frases-santiago'); MU = os.path.join(base, 'musica')
+G = json.load(open(os.path.join(base, os.environ.get('GUION', 'guiones-cortos.json'))))
+V = '/home/user/comprobando/videos/panelpro/pro'; FR = os.path.join(base, os.environ.get('FRASES', 'frases-santiago')); MU = os.path.join(base, 'musica')
 VIDEOS = {'1': 'PanelPro-anuncio-1-WhatsApp-oferta', '2': 'PanelPro-anuncio-2-Pauta-oferta', '3': 'PanelPro-anuncio-3-Oferta-completa',
           '4': 'PanelPro-anuncio-4-Notificaciones', '5': 'PanelPro-anuncio-5-Chat-sin-respuesta', '6': 'PanelPro-anuncio-6-POV-agencia',
           '7': 'PanelPro-anuncio-7-La-cuenta', '8': 'PanelPro-anuncio-8-Tres-errores', '9': 'PanelPro-anuncio-9-Antes-y-despues'}
-TEMA = {'1': 'm1-tech', '2': 'm3-energia', '3': 'm3-energia', '4': 'm2-tension', '5': 'm2-tension', '6': 'm1-tech', '7': 'm2-tension', '8': 'm2-tension', '9': 'm1-tech'}
+TEMA = {'1': 'd1-drill', '2': 'd2-phonk', '3': 'd3-trailer', '4': 'd1-drill', '5': 'd2-phonk', '6': 'd3-trailer', '7': 'd1-drill', '8': 'd2-phonk', '9': 'd3-trailer'}
 def dur(f): return float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f]).decode())
 for ad, esc in G.items():
     if sys.argv[1:] and ad not in sys.argv[1:]: continue
@@ -23,7 +23,7 @@ for ad, esc in G.items():
         print(f'anuncio {ad} escena {i}: entra {start:.1f}s, termina {prev_end:.1f}s, velocidad {tempo:.2f}')
     n = len(esc)
     filt.append(''.join(labs) + f'amix=inputs={n}:normalize=0,apad,atrim=0:{total},asplit=2[voz][sc]')
-    filt.append(f'[1:a]aresample=48000,atrim=0:{total},volume=0.32,afade=t=in:d=0.4,afade=t=out:st={total - 1.6}:d=1.6[mu0]')
+    filt.append(f'[1:a]aresample=48000,atrim=0:{total},volume=0.4,afade=t=in:d=0.4,afade=t=out:st={total - 1.6}:d=1.6[mu0]')
     filt.append('[mu0][sc]sidechaincompress=threshold=0.02:ratio=5:attack=15:release=350:makeup=1[mu]')
     cuts = [e[0] for e in esc[1:]]
     filt.append(f'[2:a]aresample=48000,volume=0.45,asplit={len(cuts)}' + ''.join(f'[w{j}]' for j in range(len(cuts))))

@@ -3,7 +3,7 @@
 import json, os, subprocess, sys, requests
 base = os.path.dirname(os.path.abspath(__file__)); API = 'https://api.elevenlabs.io/v1'
 H = {'xi-api-key': 'proxy-injected'}
-G = json.load(open(os.path.join(base, 'guiones-cortos.json')))
+G = json.load(open(os.path.join(base, os.environ.get('GUION', 'guiones-cortos.json'))))
 vid_f = os.path.join(base, 'elevenlabs', 'voice_id.txt')
 if not os.path.exists(vid_f):
     with open(os.path.join(base, 'elevenlabs', 'muestra-voz-fran.mp3'), 'rb') as f:
