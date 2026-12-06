@@ -55,7 +55,7 @@ const css = [500, 600, 700].map(w => face('Inter', w, 'inter-' + w)).concat([600
   } else {
     const DURS = await pg.evaluate(() => window.ANIM.DUR), FPS = 60, N = Math.round(DURS * FPS), fd = path.join(OUT, 'frames'); fs.mkdirSync(fd, { recursive: true });
     for (let i = 0; i < N; i++) { const d = await grab(i / FPS); fs.writeFileSync(path.join(fd, String(i).padStart(4, '0') + '.jpg'), Buffer.from(d.split(',')[1], 'base64')); }
-    const VF = "split[a][b];[b]gblur=sigma=28,curves=all='0/0 0.55/0.1 1/1'[g];[a][g]blend=all_mode=screen:all_opacity=0.22,noise=c0s=6:c0f=t+u,format=yuv420p";
+    const VF = "format=gbrp,split[a][b];[b]gblur=sigma=28,curves=all='0/0 0.55/0.1 1/1'[g];[a][g]blend=all_mode=screen:all_opacity=0.22,format=yuv420p,noise=c0s=6:c0f=t+u";
     execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', String(FPS), '-i', path.join(fd, '%04d.jpg'), '-f', 'lavfi', '-i', 'anullsrc=r=48000:cl=stereo', '-shortest', '-vf', VF, '-c:v', 'libx264', '-preset', 'slow', '-profile:v', 'high', '-level:v', '4.2', '-crf', '17', '-pix_fmt', 'yuv420p', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709', '-c:a', 'aac', '-b:a', '128k', '-ar', '48000', '-map_metadata', '-1', '-movflags', '+faststart', path.join(OUT, process.env.OUT_NAME || 'anuncio.mp4')]);
     fs.rmSync(fd, { recursive: true, force: true });
   }
