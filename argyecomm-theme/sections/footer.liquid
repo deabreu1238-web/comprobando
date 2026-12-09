@@ -1,4 +1,4 @@
-{%- assign ac = settings.academy_url | default: 'https://ecommerce-argentina-six.vercel.app' | remove_last: '/' -%}
+{%- assign ac = settings.academy_url | default: 'https://ecommerce-argentina-six.vercel.app' -%}{%- assign ac_end = ac | slice: -1 -%}{%- if ac_end == '/' -%}{%- assign ac = ac | remove_last: '/' -%}{%- endif -%}
 {%- if template.name == 'index' or template.name == 'product' -%}
   {%- assign base = '' -%}
 {%- else -%}

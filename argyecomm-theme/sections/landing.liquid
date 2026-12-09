@@ -3,7 +3,7 @@
   (mismo texto que la academia). Las preguntas frecuentes son bloques editables desde el personalizador.
 {%- endcomment -%}
 <div class="sp" aria-hidden="true"></div>
-{%- assign ac = settings.academy_url | default: 'https://ecommerce-argentina-six.vercel.app' | remove_last: '/' -%}
+{%- assign ac = settings.academy_url | default: 'https://ecommerce-argentina-six.vercel.app' -%}{%- assign ac_end = ac | slice: -1 -%}{%- if ac_end == '/' -%}{%- assign ac = ac | remove_last: '/' -%}{%- endif -%}
 {%- capture buy -%}{% render 'buy-href' %}{%- endcapture -%}
 
 {%- capture mods_raw -%}
