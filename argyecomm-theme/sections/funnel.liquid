@@ -1,8 +1,8 @@
 {%- comment -%}
-  Embudo de venta "Ecommerce Argentina" (formato VSL de lanzamiento).
-  Orden: anuncio, titular + video, dolor, camino viejo vs nuevo, la plataforma por dentro (capturas reales),
-  programa de 25 módulos, lo que construís, calculadora, testimonios (solo si cargás), oferta, garantía (solo si cargás),
-  cómo empezás, filtro, preguntas y cierre.
+  Embudo de venta "Ecommerce Argentina".
+  Orden: anuncio, titular + video, prueba rápida, dolor, comparativa, la plataforma por dentro (capturas reales),
+  los 25 módulos a la vista, lo que construís, calculadora, testimonios y "quién enseña" (solo si se cargan),
+  oferta con anclaje por día, garantía (solo si se carga), filtro, preguntas + WhatsApp y cierre.
   El precio sale del producto elegido en Configuración del theme → Curso. No se inventan resultados ni testimonios.
 {%- endcomment -%}
 {%- capture buy -%}{% render 'buy-href' %}{%- endcapture -%}
@@ -10,40 +10,43 @@
 {%- assign curso = settings.course_product -%}
 {%- assign cta = s.cta | default: 'Quiero entrar al curso' -%}
 {%- assign ac = settings.academy_url | default: 'https://ecommerce-argentina-six.vercel.app' -%}{%- assign ac_end = ac | slice: -1 -%}{%- if ac_end == '/' -%}{%- assign ac = ac | remove_last: '/' -%}{%- endif -%}
-{%- capture flecha -%}<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>{%- endcapture -%}
-{%- capture ok -%}<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="rgba(34,197,94,.16)"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#2ee07f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>{%- endcapture -%}
-{%- capture no -%}<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="rgba(255,91,87,.15)"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7" stroke="#ff6a5f" stroke-width="2.4" stroke-linecap="round"/></svg>{%- endcapture -%}
+{%- capture m1 -%}{{ ac }}/modulos/01-introduccion-al-ecommerce{%- endcapture -%}
+{%- capture flecha -%}<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>{%- endcapture -%}
+{%- capture ok -%}<svg class="ic ok" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>{%- endcapture -%}
+{%- capture no -%}<svg class="ic no" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 6l8 8M14 6l-8 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>{%- endcapture -%}
+{%- capture meh -%}<svg class="ic meh" viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 10h9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>{%- endcapture -%}
 
 {%- assign wa_num = s.whatsapp | remove: '+' | remove: ' ' | remove: '-' -%}
 {%- capture wa_link -%}https://wa.me/{{ wa_num }}?text={{ s.whatsapp_mensaje | default: 'Hola! Vengo de la web del curso Ecommerce Argentina y tengo una consulta.' | url_encode }}{%- endcapture -%}
 {%- capture wa_ic -%}<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>{%- endcapture -%}
 
 {%- capture fases_raw -%}
-Validar|Antes de poner un peso, sabés qué vender y a quién.|01;Introducción al Ecommerce;Las 3 capas de un negocio online y cómo funciona el mercado argentino.^02;Investigación de Mercado;Cómo detectar oportunidades reales antes de invertir un peso.^03;Investigación de Productos;Detectar ganadores, medir márgenes reales y evitar los saturados.^04;Análisis Profundo de Competidores;Copiar estructuras ganadoras sin copiar la marca.^05;Avatar y Cliente Ideal;De estereotipos genéricos a un cliente con nombre y contexto real.
-Ofertar|Una oferta y una marca que no se pelean por precio.|06;Creación de Ofertas Irresistibles;El valor percibido no depende solo del precio.^07;Branding;Marca que baja el costo de adquisición y la sensibilidad al precio.^08;Packaging y Experiencia del Cliente;El envío es tu segundo momento de marca.^09;Creativos;Anuncios que enganchan en 3 segundos y venden en 30.^10;Copywriting;Escribir como habla tu cliente, no como una campaña.^11;Landing Pages;Arquitectura, jerarquía y CRO para páginas que convierten.
-Construir|La tienda lista y probada antes del primer peso en tráfico.|12;Construcción del Ecommerce;Elegir plataforma, cargar la tienda y llegar al primer tráfico pago.
-Vender|Tráfico pago con números, no con fe.|13;Facebook / Meta Ads;Estructura, Pixel, escalado y cuándo pausar.^14;Google Ads;Search, Shopping y Performance Max según la etapa de demanda.^15;TikTok Ads;Anuncios que se ven como contenido orgánico.^16;Testing Profesional;Hipótesis, presupuesto y criterio antes de gastar.^17;Optimización (CRO);Encontrar el cuello de botella real y atacarlo primero.
-Escalar|Más ventas sin romper la operación.|18;Email Marketing;Los flows que cierran lo que la publicidad no cierra.^19;Mercado Libre Argentina;Ranking, Mercado Envíos Full y reputación como palanca.^20;Redes Sociales;Una función clara por red, no presencia sin propósito.^21;Automatización con IA;Herramientas, flujos y tu propia biblioteca de prompts.^22;Escalado;SOPs, delegación y expansión sin romper la operación.^23;Proyecto Final;Todo integrado en un ecommerce real funcionando.
-Acelerar con IA|Producir más rápido que tu competencia.|24;Creación de Creativos con IA;De un ángulo a 6 videos y 3 fotos listos para testear en un día.^25;Landings de Shopify con Claude;Tu landing de producto como sección Liquid, sin romper píxel, carrito ni checkout.
+Validar|Sabés qué vender y a quién antes de poner un peso.|01;Introducción al Ecommerce;Las 3 capas de un negocio online y el mercado argentino.^02;Investigación de Mercado;Oportunidades reales antes de invertir.^03;Investigación de Productos;Ganadores, márgenes reales y saturados.^04;Análisis de Competidores;Copiar estructuras, no marcas.^05;Avatar y Cliente Ideal;Un cliente con nombre y contexto real.
+Ofertar|Una oferta y una marca que no se pelean por precio.|06;Ofertas Irresistibles;El valor percibido no es solo precio.^07;Branding;Marca que baja tu costo de adquisición.^08;Packaging y Experiencia;El envío es tu segundo momento de marca.^09;Creativos;Enganchan en 3 segundos, venden en 30.^10;Copywriting;Escribir como habla tu cliente.^11;Landing Pages;Arquitectura y CRO para convertir.
+Construir|La tienda lista y probada antes del tráfico.|12;Construcción del Ecommerce;Plataforma, carga, checkout y checklist técnica.
+Vender|Tráfico pago con números, no con fe.|13;Meta Ads;Estructura, Pixel, escalado y cuándo pausar.^14;Google Ads;Search, Shopping y Performance Max.^15;TikTok Ads;Anuncios que parecen contenido.^16;Testing Profesional;Hipótesis y criterio antes de gastar.^17;Optimización (CRO);Encontrar el cuello de botella real.
+Escalar|Más ventas sin romper la operación.|18;Email Marketing;Los flows que cierran lo que la pauta no.^19;Mercado Libre Argentina;Ranking, Full y reputación.^20;Redes Sociales;Una función clara por red.^21;Automatización con IA;N8N, Make y tu biblioteca de prompts.^22;Escalado;SOPs, delegación y expansión.^23;Proyecto Final;Todo integrado en un ecommerce real.
+Acelerar con IA|Producir más rápido que tu competencia.|24;Creativos con IA;De un ángulo a 6 videos y 3 fotos en un día.^25;Landings de Shopify con Claude;Tu landing como sección Liquid, sin romper nada.
 {%- endcapture -%}
 {%- assign fases = fases_raw | strip | newline_to_br | split: '<br />' -%}
 
 {%- if s.anuncio != blank -%}
-<div class="announce"><span>{{ s.anuncio }}</span><a class="mini" href="#oferta">{{ s.anuncio_boton | default: 'Ver precio' }}</a></div>
+<div class="topbar"><div class="wrap"><span class="dot" aria-hidden="true"></span><span>{{ s.anuncio }}</span><a href="#oferta">{{ s.anuncio_boton | default: 'Ver precio' }} {{ flecha }}</a></div></div>
 {%- endif -%}
 <header class="nav">
   <div class="wrap">
     <a class="brand" href="#inicio"><span class="mark">EA</span><span>Ecommerce Argentina</span></a>
-    <nav class="links" aria-label="Secciones"><a href="#plataforma">La plataforma</a><a href="#programa">Programa</a><a href="#calculadora">Calculadora</a><a href="#faq">Preguntas</a></nav>
-    <a class="btn btn-sm" href="#oferta">Entrar</a>
+    <nav class="links" aria-label="Secciones"><a href="#plataforma">Plataforma</a><a href="#programa">Programa</a><a href="#calculadora">Calculadora</a><a href="#oferta">Precio</a><a href="#faq">Preguntas</a></nav>
+    <a class="btn btn-sm" href="#oferta">Empezar</a>
   </div>
 </header>
 
 {%- comment -%} 1 · Titular y video {%- endcomment -%}
-<section class="hero glow" id="inicio">
+<section class="hero" id="inicio">
+  <div class="hero-bg" aria-hidden="true"></div>
   <div class="wrap">
-    <p class="pre"><b>Atención:</b> {{ s.pretitulo }}</p>
-    <h1>{{ s.titulo }} <span class="y">{{ s.titulo_destacado }}</span></h1>
+    <p class="chip"><span class="dot" aria-hidden="true"></span>{{ s.pretitulo }}</p>
+    <h1>{{ s.titulo }} <span class="hl">{{ s.titulo_destacado }}</span></h1>
     <p class="lead">{{ s.bajada }}</p>
     <div class="stage">
       <div class="player">
@@ -56,87 +59,89 @@ Acelerar con IA|Producir más rápido que tu competencia.|24;Creación de Creati
         {%- else -%}
           <div class="poster">
             <img src="{{ 'ea-plataforma-mapa.jpg' | asset_url }}" alt="" width="1600" height="1062" loading="eager">
-            <div class="pp"><span class="pbtn" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l10.5-6.5z"/></svg></span><b>Mirá esto antes de comprar cualquier curso de ecommerce</b><small>Cargá tu video en Personalizar → Embudo de venta → Video</small></div>
+            <div class="pp"><span class="pbtn" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l10.5-6.5z"/></svg></span><b>Mirá esto antes de comprar cualquier curso de ecommerce</b></div>
+            <span class="ph-note">Cargá tu video en Personalizar → Embudo de venta → Video</span>
           </div>
         {%- endif -%}
-        <span class="sound"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor" stroke="none"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>Activá el sonido</span>
+        <span class="sound"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor" stroke="none"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>Activá el sonido</span>
       </div>
     </div>
-    <div class="under" data-hero-cta>
-      <a class="btn btn-xl" href="#oferta">{{ cta }} {{ flecha }}</a>
-      <p class="micro"><span>{{ ok }}Acceso inmediato</span><span>{{ ok }}Un solo pago, de por vida</span><span>{{ ok }}El Módulo 1 es gratis</span></p>
+    <div class="hero-cta" data-hero-cta>
+      <div class="cta-row">
+        <a class="btn btn-lg" href="#oferta">{{ cta }} {{ flecha }}</a>
+        <a class="btn-ghost" href="{{ m1 }}">Ver el Módulo 1 gratis</a>
+      </div>
+      <p class="trust"><span>{{ ok }}Acceso inmediato</span><span>{{ ok }}Un solo pago, de por vida</span><span>{{ ok }}Mercado Pago y tarjetas</span></p>
     </div>
-    <div class="stats">
-      <div class="stat"><b>25</b><span>módulos en orden</span></div>
-      <div class="stat"><b>25</b><span>prompts de IA listos</span></div>
-      <div class="stat"><b>1</b><span>ecommerce funcionando al final</span></div>
-      <div class="stat"><b>100%</b><span>pensado para Argentina</span></div>
-    </div>
+    <dl class="proof">
+      <div><dt>25</dt><dd>módulos en orden</dd></div>
+      <div><dt>25</dt><dd>prompts de IA listos</dd></div>
+      <div><dt>6</dt><dd>fases, de la idea al escalado</dd></div>
+      <div><dt>1</dt><dd>ecommerce funcionando al final</dd></div>
+    </dl>
   </div>
   <div class="logos" aria-label="Herramientas que vas a manejar">
-    <div class="wrap"><span>Lo que vas a manejar</span><ul><li>Tiendanube</li><li>Shopify</li><li>Mercado Libre</li><li>Mercado Pago</li><li>Meta Ads</li><li>Google Ads</li><li>TikTok Ads</li><li>ChatGPT y Claude</li></ul></div>
+    <div class="wrap"><span>Lo que vas a manejar</span><ul><li>Tiendanube</li><li>Shopify</li><li>Mercado Libre</li><li>Mercado Pago</li><li>Meta Ads</li><li>Google Ads</li><li>TikTok Ads</li><li>ChatGPT · Claude</li></ul></div>
   </div>
 </section>
 
 {%- comment -%} 2 · Dolor {%- endcomment -%}
-<section class="band alt">
-  <div class="wrap">
-    <div class="pain gcard">
-      <span class="kick">¿Te suena?</span>
-      <h2>Le metés horas, ves videos, prendés anuncios… <span class="y">y la tienda no despega.</span></h2>
-      <ul class="xlist">
-        <li>{{ no }}<span><b>Consumiste 200 videos de YouTube</b> y seguís sin una tienda que venda todos los días.</span></li>
-        <li>{{ no }}<span><b>Prendiste anuncios y gastaste,</b> pero no sabés si perdiste o ganaste plata.</span></li>
-        <li>{{ no }}<span><b>Elegiste el producto porque estaba de moda</b> y te comiste el stock.</span></li>
-        <li>{{ no }}<span><b>Todo lo que encontrás es de Estados Unidos:</b> Amazon, dólares, Stripe. Nada de Mercado Libre, cuotas ni Andreani.</span></li>
-        <li>{{ no }}<span><b>Arrancás, te trabás y abandonás</b> porque nadie te dice qué va primero.</span></li>
-      </ul>
-      <p class="end">No te falta información. <span class="y">Te falta un orden.</span></p>
+<section class="band" id="problema">
+  <div class="wrap split-2">
+    <div class="side-h">
+      <p class="lbl">El problema</p>
+      <h2>Si estás acá, <span class="hl">te pasa alguna de estas.</span></h2>
+      <p class="sub">No es falta de ganas. Es que nadie te dio el orden.</p>
     </div>
-    <div class="cta"><a class="btn" href="#oferta">Quiero el orden {{ flecha }}</a></div>
+    <ol class="pains">
+      <li><b>Consumiste 200 videos de YouTube</b> y seguís sin una tienda que venda todos los días.</li>
+      <li><b>Prendiste anuncios y gastaste,</b> pero no sabés si perdiste o ganaste plata.</li>
+      <li><b>Elegiste el producto porque estaba de moda</b> y te comiste el stock.</li>
+      <li><b>Todo lo que encontrás es de Estados Unidos:</b> Amazon, dólares, Stripe. Nada de Mercado Libre, cuotas ni Andreani.</li>
+      <li><b>Arrancás, te trabás y abandonás</b> porque nadie te dice qué va primero.</li>
+    </ol>
+  </div>
+  <div class="wrap">
+    <p class="turn">No te falta información. <span class="hl">Te falta un orden.</span></p>
   </div>
 </section>
 
-{%- comment -%} 3 · Camino viejo vs nuevo {%- endcomment -%}
-<section class="band glow">
+{%- comment -%} 3 · Comparativa {%- endcomment -%}
+<section class="band band-alt" id="comparativa">
   <div class="wrap">
-    <div class="sh"><span class="kick">Hay otra forma</span><h2>Te vendieron tips sueltos. <span class="y">Esto es un camino.</span></h2></div>
-    <div class="ways">
-      <div class="way old">
-        <h3>Aprender suelto</h3>
-        <ul>
-          <li>{{ no }}<span>Videos sin orden: hoy dropshipping, mañana Amazon.</span></li>
-          <li>{{ no }}<span>Casos de Estados Unidos que no aplican acá.</span></li>
-          <li>{{ no }}<span>Decidís la pauta a ojo, sin saber tu CPA máximo.</span></li>
-          <li>{{ no }}<span>Nadie te dice cuándo pasar al siguiente paso.</span></li>
-        </ul>
-      </div>
-      <div class="way new">
-        <span class="badge">Ecommerce Argentina</span>
-        <h3>Con el curso</h3>
-        <ul>
-          <li>{{ ok }}<span>25 módulos en orden: validar, ofertar, construir, vender, escalar.</span></li>
-          <li>{{ ok }}<span>Mercado Pago, Mercado Libre, cuotas, inflación y Andreani incluidos.</span></li>
-          <li>{{ ok }}<span>Calculadora de margen, CPA y ROAS antes de gastar un peso.</span></li>
-          <li>{{ ok }}<span>Checklist y criterio de cierre en cada módulo.</span></li>
-        </ul>
-      </div>
+    <div class="head"><p class="lbl">La diferencia</p><h2>Tips sueltos contra <span class="hl">un camino ordenado.</span></h2></div>
+    <div class="cmp-wrap">
+      <table class="cmp">
+        <thead><tr><th><span class="sr">Qué comparás</span></th><th><span class="lg">YouTube y tips sueltos</span><span class="sm">Tips sueltos</span></th><th><span class="lg">Cursos genéricos</span><span class="sm">Genéricos</span></th><th class="me"><span class="me-tag"><span class="lg">Ecommerce Argentina</span><span class="sm">Este curso</span></span></th></tr></thead>
+        <tbody>
+          <tr><th>Orden de punta a punta, de la idea al escalado</th><td>{{ no }}</td><td>{{ meh }}<small>A veces</small></td><td class="me">{{ ok }}<small>25 módulos</small></td></tr>
+          <tr><th>Mercado Pago, Mercado Libre, cuotas y Andreani</th><td>{{ no }}</td><td>{{ no }}<small>Casos de afuera</small></td><td class="me">{{ ok }}</td></tr>
+          <tr><th>Calculadora de margen, CPA y ROAS</th><td>{{ no }}</td><td>{{ meh }}<small>A veces</small></td><td class="me">{{ ok }}</td></tr>
+          <tr><th>Prompt de IA listo en cada módulo</th><td>{{ no }}</td><td>{{ no }}</td><td class="me">{{ ok }}<small>25 prompts</small></td></tr>
+          <tr><th>Checklist y criterio para avanzar</th><td>{{ no }}</td><td>{{ meh }}<small>A veces</small></td><td class="me">{{ ok }}</td></tr>
+          <tr><th>Progreso guardado en tu cuenta</th><td>{{ no }}</td><td>{{ ok }}</td><td class="me">{{ ok }}</td></tr>
+        </tbody>
+      </table>
     </div>
   </div>
 </section>
 
 {%- comment -%} 4 · La plataforma por dentro (capturas reales) {%- endcomment -%}
-<section class="band alt" id="plataforma">
+<section class="band" id="plataforma">
   <div class="wrap">
-    <div class="sh"><span class="kick">Así es por dentro</span><h2>No es una carpeta de videos. <span class="y">Es una plataforma que te lleva paso a paso.</span></h2><p>Esto es lo que ves cuando entrás: tu mapa de módulos, tu progreso y el próximo paso, siempre a la vista.</p></div>
+    <div class="head"><p class="lbl">Por dentro</p><h2>No es una carpeta de videos. <span class="hl">Es una plataforma que te lleva paso a paso.</span></h2><p class="sub">Captura real de lo que ves al entrar.</p></div>
     <figure class="shot">
       <div class="shot-bar" aria-hidden="true"><i></i><i></i><i></i><span>{{ ac | remove: 'https://' }}</span></div>
       <img src="{{ 'ea-plataforma-mapa.jpg' | asset_url }}" alt="Mapa de los 25 módulos dentro de la plataforma de Ecommerce Argentina" width="1600" height="1062" loading="lazy">
+      <span class="note n1">Tu progreso, guardado</span>
+      <span class="note n2">El próximo paso, siempre a la vista</span>
+      <span class="note n3">Cada módulo se habilita en orden</span>
     </figure>
     <div class="inside">
       <figure class="inside-img"><img src="{{ 'ea-plataforma-modulo.jpg' | asset_url }}" alt="Vista previa de un módulo: fórmula, cómo piensa un profesional y prompt de IA" width="1000" height="846" loading="lazy"></figure>
-      <div class="inside-txt">
+      <div>
         <h3>Cada módulo tiene el mismo esqueleto</h3>
+        <p class="sub">Para que no dependas de la motivación del día: sabés qué hacer y cuándo terminaste.</p>
         <ol class="skel">
           <li><b>Explicación corta</b><span>Lo justo para entender el tema, sin relleno.</span></li>
           <li><b>Principiante vs. profesional</b><span>Cómo piensa cada uno ante la misma decisión.</span></li>
@@ -149,36 +154,34 @@ Acelerar con IA|Producir más rápido que tu competencia.|24;Creación de Creati
   </div>
 </section>
 
-{%- comment -%} 5 · Programa completo {%- endcomment -%}
-<section class="band glow" id="programa">
+{%- comment -%} 5 · Los 25 módulos a la vista {%- endcomment -%}
+<section class="band band-alt" id="programa">
   <div class="wrap">
-    <div class="sh"><span class="kick">El programa</span><h2>6 fases. 25 módulos. <span class="y">Un solo camino.</span></h2><p>Cada fase depende de la anterior. No pasás a la siguiente hasta tener aplicada la actual.</p></div>
+    <div class="head"><p class="lbl">El programa</p><h2>6 fases, 25 módulos. <span class="hl">Todo a la vista.</span></h2><p class="sub">Cada fase depende de la anterior. No pasás a la siguiente hasta tener aplicada la actual.</p></div>
     <div class="phases">
       {%- for f in fases -%}
         {%- assign c = f | strip | split: '|' -%}
         {%- assign ms = c[2] | split: '^' -%}
-        <details class="phase gcard"{% if forloop.first %} open{% endif %}>
-          <summary>
-            <span class="ph-n">Fase {{ forloop.index }}</span>
-            <span class="ph-t"><b>{{ c[0] }}</b><small>{{ c[1] }}</small></span>
-            <span class="ph-c">{{ ms.size }} módulo{% if ms.size > 1 %}s{% endif %}</span>
-          </summary>
+        <article class="phase{% if forloop.last %} phase-ai{% endif %}">
+          <header><span class="ph-n">Fase {{ forloop.index }}</span><span class="ph-c">{{ ms.size }} módulo{% if ms.size > 1 %}s{% endif %}</span></header>
+          <h3>{{ c[0] }}</h3>
+          <p class="ph-d">{{ c[1] }}</p>
           <ol class="mods">
             {%- for m in ms -%}{%- assign mm = m | split: ';' -%}<li><span class="mn">{{ mm[0] }}</span><span><b>{{ mm[1] }}</b><small>{{ mm[2] }}</small></span></li>{%- endfor -%}
           </ol>
-        </details>
+        </article>
       {%- endfor -%}
     </div>
-    <div class="cta"><a class="btn" href="#oferta">{{ cta }} {{ flecha }}</a></div>
+    <div class="cta"><a class="btn btn-lg" href="#oferta">{{ cta }} {{ flecha }}</a></div>
   </div>
 </section>
 
 {%- comment -%} 6 · Lo que construís (maquetas ilustrativas) {%- endcomment -%}
-<section class="band alt" id="resultado">
+<section class="band" id="resultado">
   <div class="wrap">
-    <div class="sh"><span class="kick">Qué vas a construir</span><h2>Al terminar no tenés apuntes. <span class="y">Tenés un ecommerce andando.</span></h2><p>Productos y números de ejemplo, para que veas qué dejás armado.</p></div>
+    <div class="head"><p class="lbl">El resultado</p><h2>Al terminar no tenés apuntes. <span class="hl">Tenés un ecommerce andando.</span></h2><p class="sub">Productos y números de ejemplo, para que veas qué dejás armado.</p></div>
     <div class="bento">
-      <article class="tile t-store gcard">
+      <article class="tile t-store">
         <div class="phone" aria-hidden="true">
           <div class="ph-top"><span>9:41</span><span class="url">tutienda.com.ar</span></div>
           <div class="pimg"><svg viewBox="0 0 200 170"><ellipse cx="100" cy="156" rx="54" ry="7" fill="rgba(0,0,0,.18)"/><rect x="112" y="6" width="7" height="70" rx="3" transform="rotate(14 115 40)" fill="#c9ccd2"/><path d="M58 52h84l-6 94a10 10 0 0 1-10 9H74a10 10 0 0 1-10-9z" fill="#2c3440"/><path d="M58 52h84l-1.5 22H59.5z" fill="#3b4655"/><path d="M68 74h8l-4 76h-6z" fill="rgba(255,255,255,.12)"/><ellipse cx="100" cy="52" rx="42" ry="9" fill="#4a5666"/><ellipse cx="100" cy="52" rx="34" ry="6" fill="#5c8a3c"/></svg></div>
@@ -186,7 +189,7 @@ Acelerar con IA|Producir más rápido que tu competencia.|24;Creación de Creati
         </div>
         <div class="t-txt"><h3>Tu tienda propia, lanzada</h3><p>Tiendanube o Shopify con catálogo, checkout probado y medios de pago argentinos, antes de gastar un peso en tráfico.</p></div>
       </article>
-      <article class="tile t-ads gcard">
+      <article class="tile t-ads">
         <div class="t-txt"><h3>Campañas que se miden contra tu margen</h3><p>Meta y Google Ads con Pixel y API de conversiones. Cada conjunto se juzga contra tu CPA máximo.</p></div>
         <div class="scroll">
           <table class="ads">
@@ -200,14 +203,14 @@ Acelerar con IA|Producir más rápido que tu competencia.|24;Creación de Creati
         </div>
         <p class="ads-foot">CPA máximo de esta tienda: <b>$14.500</b>. Lo sacás con la calculadora de abajo.</p>
       </article>
-      <article class="tile t-ml gcard">
+      <article class="tile t-ml">
         <div class="ml" aria-hidden="true">
           <div class="ml-img"><svg viewBox="0 0 80 80"><path d="M24 26h32l-2.5 40a4 4 0 0 1-4 3.6h-19a4 4 0 0 1-4-3.6z" fill="#2c3440"/><ellipse cx="40" cy="26" rx="16" ry="3.6" fill="#4a5666"/><ellipse cx="40" cy="26" rx="13" ry="2.4" fill="#5c8a3c"/></svg></div>
           <div class="ml-info"><p class="ml-t">Mate Térmico Acero Inoxidable 350 ml Con Bombilla</p><p class="ml-p">$18.900</p><p class="ml-s"><span class="full">FULL</span> Llega gratis mañana</p><div class="ml-q"><span>Ficha técnica</span><i><b></b></i><span>100%</span></div></div>
         </div>
         <div class="t-txt"><h3>Mercado Libre trabajando</h3><p>Título optimizado, ficha técnica completa, Envíos Full y reputación como palanca de ranking.</p></div>
       </article>
-      <article class="tile t-auto gcard">
+      <article class="tile t-auto">
         <ol class="flow"><li><b>Carrito abandonado</b><span>se dispara solo</span></li><li><b>WhatsApp a los 30 min</b><span>con el link a su carrito</span></li><li><b>Email a las 24 h</b><span>recordando cuotas y envío</span></li><li><b>Post compra</b><span>seguimiento y reseña</span></li></ol>
         <div class="t-txt"><h3>Automatizaciones</h3><p>Carrito abandonado, post compra, WhatsApp y reportes automáticos con N8N o Make.</p></div>
       </article>
@@ -216,11 +219,11 @@ Acelerar con IA|Producir más rápido que tu competencia.|24;Creación de Creati
 </section>
 
 {%- comment -%} 7 · Calculadora {%- endcomment -%}
-<section class="band glow" id="calculadora">
+<section class="band band-alt" id="calculadora">
   <div class="wrap">
-    <div class="sh"><span class="kick">Probalo ahora</span><h2>¿Cuánto podés pagar por venta <span class="y">sin perder plata?</span></h2><p>Es una de las cuentas que hacés en el curso. Poné los números de tu producto.</p></div>
+    <div class="head"><p class="lbl">Probalo ahora</p><h2>¿Cuánto podés pagar por venta <span class="hl">sin perder plata?</span></h2><p class="sub">Es una de las cuentas que hacés en el curso. Poné los números de tu producto.</p></div>
     <div class="calc" data-calc>
-      <form class="calc-in gcard" onsubmit="return false">
+      <form class="calc-in panel" onsubmit="return false">
         <label class="fld" for="c-precio"><span>Precio de venta</span><span class="money"><i>$</i><input id="c-precio" type="number" inputmode="numeric" min="0" step="500" value="35000" data-k="price"></span></label>
         <label class="fld" for="c-costo"><span>Costo del producto</span><span class="money"><i>$</i><input id="c-costo" type="number" inputmode="numeric" min="0" step="500" value="14000" data-k="cost"></span></label>
         <label class="fld" for="c-fees"><span>Envío y comisiones por venta</span><span class="money"><i>$</i><input id="c-fees" type="number" inputmode="numeric" min="0" step="500" value="6500" data-k="fees"></span></label>
@@ -230,7 +233,7 @@ Acelerar con IA|Producir más rápido que tu competencia.|24;Creación de Creati
           <div class="ticks" aria-hidden="true"><span>$0</span><span>$15.000</span><span>$30.000</span></div>
         </div>
       </form>
-      <div class="calc-out gcard" aria-live="polite">
+      <div class="calc-out panel" aria-live="polite">
         <p class="k">CPA máximo para no perder plata</p>
         <p class="big" data-o="be">$14.500</p>
         <p class="verdict ok" data-o="verdict">Con un CPA de $8.000 ganás $6.500 por venta.</p>
@@ -255,12 +258,12 @@ Acelerar con IA|Producir más rápido que tu competencia.|24;Creación de Creati
 {%- comment -%} 8 · Testimonios (solo si cargaste alguno) {%- endcomment -%}
 {%- assign testis = section.blocks | where: 'type', 'testimonio' -%}
 {%- if testis.size > 0 -%}
-<section class="band alt" id="alumnos">
+<section class="band" id="alumnos">
   <div class="wrap">
-    <div class="sh"><span class="kick">Alumnos</span><h2>Lo que dicen <span class="y">los que ya están adentro.</span></h2></div>
+    <div class="head"><p class="lbl">Alumnos</p><h2>Lo que dicen <span class="hl">los que ya están adentro.</span></h2></div>
     <div class="testis">
       {%- for b in testis -%}
-        <figure class="testi gcard" {{ b.shopify_attributes }}>
+        <figure class="testi panel" {{ b.shopify_attributes }}>
           {%- if b.settings.imagen != blank -%}{{ b.settings.imagen | image_url: width: 900 | image_tag: loading: 'lazy', alt: b.settings.nombre }}{%- endif -%}
           {%- if b.settings.resultado != blank -%}<b class="res">{{ b.settings.resultado }}</b>{%- endif -%}
           {%- if b.settings.texto != blank -%}<blockquote>{{ b.settings.texto }}</blockquote>{%- endif -%}
@@ -272,13 +275,28 @@ Acelerar con IA|Producir más rápido que tu competencia.|24;Creación de Creati
 </section>
 {%- endif -%}
 
-{%- comment -%} 9 · Oferta {%- endcomment -%}
-<section class="band glow" id="oferta">
+{%- comment -%} 9 · Quién enseña (solo si lo cargás) {%- endcomment -%}
+{%- if s.autor_nombre != blank -%}
+<section class="band" id="autor">
+  <div class="wrap author">
+    {%- if s.autor_foto != blank -%}<figure class="author-img">{{ s.autor_foto | image_url: width: 900 | image_tag: loading: 'lazy', alt: s.autor_nombre }}</figure>{%- endif -%}
+    <div>
+      <p class="lbl">Quién enseña</p>
+      <h2>{{ s.autor_nombre }}</h2>
+      {%- if s.autor_rol != blank -%}<p class="role">{{ s.autor_rol }}</p>{%- endif -%}
+      {%- if s.autor_bio != blank -%}<div class="bio">{{ s.autor_bio }}</div>{%- endif -%}
+    </div>
+  </div>
+</section>
+{%- endif -%}
+
+{%- comment -%} 10 · Oferta {%- endcomment -%}
+<section class="band offer-band" id="oferta">
   <div class="wrap">
-    <div class="sh"><span class="kick">Acceso completo</span><h2>Un solo pago. <span class="y">Todo el curso, para siempre.</span></h2></div>
+    <div class="head c"><p class="lbl">Acceso completo</p><h2>Un solo pago. <span class="hl">Todo el curso, para siempre.</span></h2></div>
     <div class="offer" data-offer>
       <div class="offer-l">
-        <h3>Todo lo que te llevás hoy</h3>
+        <p class="o-h">Lo que te llevás</p>
         <ul class="stack">
           <li>{{ ok }}<span><b>Los 25 módulos completos</b>, de cero a operación rentable</span></li>
           <li>{{ ok }}<span><b>25 prompts de IA</b> listos para ChatGPT o Claude</span></li>
@@ -293,41 +311,48 @@ Acelerar con IA|Producir más rápido que tu competencia.|24;Creación de Creati
       <div class="offer-r">
         <p class="o-k">Ecommerce Argentina · De cero a profesional</p>
         {%- if curso != blank -%}
-          {%- if curso.compare_at_price > curso.price -%}<p class="o-was">Antes <s>{{ curso.compare_at_price | money }}</s></p>{%- endif -%}
-          <p class="o-price">{{ curso.price | money }}</p>
+          {%- if curso.compare_at_price > curso.price -%}
+            {%- assign ahorro = curso.compare_at_price | minus: curso.price -%}
+            <p class="o-was"><s>{{ curso.compare_at_price | money_without_trailing_zeros }}</s><span class="save">Ahorrás {{ ahorro | money_without_trailing_zeros }}</span></p>
+          {%- endif -%}
+          <p class="o-price">{{ curso.price | money_without_trailing_zeros }}</p>
+          {%- assign por_dia = curso.price | divided_by: 36500 | plus: 1 | times: 100 -%}
+          <p class="o-day">Menos de {{ por_dia | money_without_trailing_zeros }} por día durante un año</p>
         {%- endif -%}
         <p class="o-note">{{ s.precio_nota | default: 'Pago único · Acceso de por vida' }}</p>
-        <a class="btn btn-xl" href="{{ buy }}">{{ cta }} {{ flecha }}</a>
-        <p class="o-pay">Pago seguro · Mercado Pago y tarjetas</p>
-        <a class="o-free" href="{{ ac }}/modulos/01-introduccion-al-ecommerce">¿Querés ver cómo se trabaja antes? Mirá el Módulo 1 gratis</a>
-        {%- if wa_num != blank -%}<a class="btn-wa" href="{{ wa_link }}" target="_blank" rel="noopener">{{ wa_ic }}¿Tenés dudas? Escribinos por WhatsApp</a>{%- endif -%}
+        <a class="btn btn-lg btn-block" href="{{ buy }}">{{ cta }} {{ flecha }}</a>
+        <p class="o-pay"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 9V7a5 5 0 0 1 10 0v2" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="3.5" y="9" width="13" height="9" rx="2" fill="currentColor"/></svg>Pago seguro · Mercado Pago y tarjetas</p>
+        <div class="o-alt">
+          <a href="{{ m1 }}">Ver el Módulo 1 gratis</a>
+          {%- if wa_num != blank -%}<span aria-hidden="true">·</span><a href="{{ wa_link }}" target="_blank" rel="noopener">Consultar por WhatsApp</a>{%- endif -%}
+        </div>
       </div>
     </div>
     {%- if s.garantia != blank -%}
-      <div class="guar gcard">
-        <div class="seal" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="sc" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1-88 0"/></defs><circle cx="60" cy="60" r="56" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="2 5"/><circle cx="60" cy="60" r="34" fill="currentColor" opacity=".14"/><text font-size="11" font-weight="800" letter-spacing="3" fill="currentColor"><textPath href="#sc">GARANTÍA · GARANTÍA · GARANTÍA ·</textPath></text><path d="M47 61l9 9 18-19" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="guar">
+        <div class="seal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.7-7 9-4-1.3-7-4.5-7-9V6z"/><path d="M8.5 12l2.5 2.5L16 9.5"/></svg></div>
         <div><h3>{{ s.garantia_titulo | default: 'Garantía' }}</h3><p>{{ s.garantia }}</p></div>
       </div>
     {%- endif -%}
   </div>
 </section>
 
-{%- comment -%} 10 · Cómo empezás {%- endcomment -%}
-<section class="band alt">
+{%- comment -%} 11 · Cómo empezás + filtro {%- endcomment -%}
+<section class="band band-alt">
   <div class="wrap">
-    <div class="sh"><span class="kick">Cómo funciona</span><h2>Empezás hoy <span class="y">en 3 pasos</span></h2></div>
-    <div class="steps">
-      <div class="step gcard"><span class="n">Paso 1</span><h3>Pagás</h3><p>Un solo pago, con Mercado Pago o tarjeta.</p></div>
-      <div class="step gcard"><span class="n">Paso 2</span><h3>Entrás a la plataforma</h3><p>Con el mismo email de la compra se activa tu acceso a los 25 módulos.</p></div>
-      <div class="step gcard"><span class="n">Paso 3</span><h3>Arrancás por el Módulo 1</h3><p>Avanzás en orden, con checklist y prompt de IA en cada paso.</p></div>
-    </div>
+    <div class="head"><p class="lbl">Cómo funciona</p><h2>Empezás hoy, <span class="hl">en 3 pasos.</span></h2></div>
+    <ol class="steps">
+      <li><span class="n">1</span><h3>Pagás</h3><p>Un solo pago, con Mercado Pago o tarjeta.</p></li>
+      <li><span class="n">2</span><h3>Entrás a la plataforma</h3><p>Con el email de la compra se activan los 25 módulos.</p></li>
+      <li><span class="n">3</span><h3>Arrancás por el Módulo 1</h3><p>Avanzás en orden, con checklist y prompt en cada paso.</p></li>
+    </ol>
     <div class="fit">
-      <div class="fitcol gcard"><h3>Es para vos si…</h3><ul>
+      <div class="fitcol si"><h3>Es para vos si</h3><ul>
         <li>{{ ok }}<span>Querés lanzar tu primera tienda online en Argentina y no sabés por dónde arrancar.</span></li>
         <li>{{ ok }}<span>Ya vendés y querés dejar de improvisar con el producto, la oferta y los anuncios.</span></li>
         <li>{{ ok }}<span>Querés decidir con margen, CPA y ROAS, no con intuición.</span></li>
         <li>{{ ok }}<span>Estás dispuesto a aplicar cada módulo hasta el proyecto final.</span></li></ul></div>
-      <div class="fitcol gcard no"><h3>No es para vos si…</h3><ul>
+      <div class="fitcol nofit"><h3>No es para vos si</h3><ul>
         <li>{{ no }}<span>Buscás plata fácil sin laburar el negocio.</span></li>
         <li>{{ no }}<span>Vas a mirar los videos y no aplicar nada.</span></li>
         <li>{{ no }}<span>Esperás resultados sin testear ni medir.</span></li>
@@ -336,10 +361,16 @@ Acelerar con IA|Producir más rápido que tu competencia.|24;Creación de Creati
   </div>
 </section>
 
-{%- comment -%} 11 · Preguntas {%- endcomment -%}
-<section class="band glow" id="faq">
-  <div class="wrap narrow">
-    <div class="sh"><span class="kick">Preguntas</span><h2>Lo que te estás preguntando <span class="y">ahora mismo</span></h2></div>
+{%- comment -%} 12 · Preguntas {%- endcomment -%}
+<section class="band" id="faq">
+  <div class="wrap split-2">
+    <div class="side-h">
+      <p class="lbl">Preguntas</p>
+      <h2>Lo que te estás preguntando <span class="hl">ahora mismo.</span></h2>
+      {%- if wa_num != blank -%}
+        <div class="faq-wa"><b>¿Te quedó alguna duda?</b><span>Escribinos y te respondemos por WhatsApp.</span><a class="btn-wa" href="{{ wa_link }}" target="_blank" rel="noopener">{{ wa_ic }}Escribinos por WhatsApp</a></div>
+      {%- endif -%}
+    </div>
     <div class="faq">
       {%- for block in section.blocks -%}
         {%- if block.type == 'faq' -%}
@@ -347,30 +378,26 @@ Acelerar con IA|Producir más rápido que tu competencia.|24;Creación de Creati
         {%- endif -%}
       {%- endfor -%}
     </div>
-    {%- if wa_num != blank -%}
-      <div class="faq-wa gcard"><div><b>¿Te quedó alguna duda?</b><span>Escribinos y te respondemos por WhatsApp.</span></div><a class="btn-wa" href="{{ wa_link }}" target="_blank" rel="noopener">{{ wa_ic }}Escribinos por WhatsApp</a></div>
-    {%- endif -%}
   </div>
 </section>
 
-{%- comment -%} 12 · Cierre {%- endcomment -%}
-<section class="band final" data-final>
-  <div class="wrap narrow">
-    <h2>Dentro de 6 meses vas a desear <span class="y">haber arrancado hoy.</span></h2>
+{%- comment -%} 13 · Cierre {%- endcomment -%}
+<section class="final" data-final>
+  <div class="final-bg" aria-hidden="true"><img src="{{ 'ea-plataforma-mapa.jpg' | asset_url }}" alt="" width="1600" height="1062" loading="lazy"></div>
+  <div class="wrap">
+    <h2>Dentro de 6 meses vas a desear <span class="hl">haber arrancado hoy.</span></h2>
     <p class="lead">Podés seguir juntando videos sueltos o seguir un camino que ya está ordenado. La diferencia es el orden.</p>
-    <a class="btn btn-xl" href="{{ buy }}">{{ cta }} {{ flecha }}</a>
-    <p class="micro"><span>{{ ok }}Acceso inmediato</span><span>{{ ok }}Un solo pago</span><span>{{ ok }}De por vida</span></p>
+    <div class="cta-row"><a class="btn btn-lg" href="{{ buy }}">{{ cta }} {{ flecha }}</a><a class="btn-ghost" href="{{ m1 }}">Ver el Módulo 1 gratis</a></div>
+    <p class="trust"><span>{{ ok }}Acceso inmediato</span><span>{{ ok }}Un solo pago</span><span>{{ ok }}De por vida</span></p>
   </div>
 </section>
 
-{%- comment -%} Botón flotante de WhatsApp {%- endcomment -%}
 {%- if wa_num != blank -%}
 <a class="wa-float" href="{{ wa_link }}" target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp">{{ wa_ic }}<span>¿Dudas? Escribinos</span></a>
 {%- endif -%}
 
-{%- comment -%} Botón fijo en el celu {%- endcomment -%}
 <div class="sticky" data-sticky>
-  <div><b>Ecommerce Argentina</b>{%- if curso != blank -%}<small>{% if curso.compare_at_price > curso.price %}<s>{{ curso.compare_at_price | money }}</s> {% endif %}{{ curso.price | money }}</small>{%- endif -%}</div>
+  <div><b>Ecommerce Argentina</b>{%- if curso != blank -%}<small>{% if curso.compare_at_price > curso.price %}<s>{{ curso.compare_at_price | money_without_trailing_zeros }}</s> {% endif %}{{ curso.price | money_without_trailing_zeros }}</small>{%- endif -%}</div>
   <a class="btn btn-sm" href="{{ buy }}">Entrar {{ flecha }}</a>
 </div>
 
@@ -380,15 +407,21 @@ Acelerar con IA|Producir más rápido que tu competencia.|24;Creación de Creati
   "settings": [
     { "type": "text", "id": "anuncio", "label": "Barra de anuncio", "default": "El Módulo 1 es gratis · Acceso completo con un solo pago", "info": "Dejalo vacío para ocultar la barra." },
     { "type": "text", "id": "anuncio_boton", "label": "Barra de anuncio · botón", "default": "Ver precio" },
-    { "type": "text", "id": "pretitulo", "label": "Pre-titular (va después de 'Atención:')", "default": "argentinos que quieren vender online en serio" },
+    { "type": "text", "id": "pretitulo", "label": "Etiqueta arriba del título", "default": "Curso completo · 25 módulos aplicados a Argentina" },
     { "type": "text", "id": "titulo", "label": "Título", "default": "Armá un ecommerce rentable en Argentina" },
-    { "type": "text", "id": "titulo_destacado", "label": "Título · parte destacada", "default": "sin perder plata probando" },
+    { "type": "text", "id": "titulo_destacado", "label": "Título · parte destacada", "default": "sin perder plata probando." },
     { "type": "textarea", "id": "bajada", "label": "Bajada", "default": "Mirá el video: te muestro el método de 25 módulos para elegir producto, armar la oferta, lanzar tu tienda y venderle a Argentina con Meta, Google, TikTok y Mercado Libre." },
     { "type": "video_url", "id": "video", "label": "Video de venta (YouTube o Vimeo)", "accept": ["youtube", "vimeo"] },
     { "type": "text", "id": "cta", "label": "Texto de los botones", "default": "Quiero entrar al curso" },
     { "type": "text", "id": "precio_nota", "label": "Nota bajo el precio", "default": "Pago único · Acceso de por vida", "info": "Por ejemplo: Pago único · Hasta 3 cuotas sin interés" },
     { "type": "text", "id": "whatsapp", "label": "WhatsApp (con código de país, sin +)", "default": "5491155789187", "info": "Ej: 5491122334455. Dejalo vacío para ocultar los botones de WhatsApp." },
     { "type": "text", "id": "whatsapp_mensaje", "label": "Mensaje que se escribe solo en WhatsApp", "default": "Hola! Vengo de la web del curso Ecommerce Argentina y tengo una consulta." },
+    { "type": "header", "content": "Quién enseña (opcional)" },
+    { "type": "text", "id": "autor_nombre", "label": "Nombre", "info": "Si lo dejás vacío, la sección no se muestra." },
+    { "type": "text", "id": "autor_rol", "label": "Rol o frase corta" },
+    { "type": "richtext", "id": "autor_bio", "label": "Historia y datos (solo reales)" },
+    { "type": "image_picker", "id": "autor_foto", "label": "Foto" },
+    { "type": "header", "content": "Garantía (opcional)" },
     { "type": "text", "id": "garantia_titulo", "label": "Garantía · título", "default": "Garantía" },
     { "type": "textarea", "id": "garantia", "label": "Garantía · texto", "info": "Si lo dejás vacío, no se muestra. Poné solo lo que de verdad cumplís." }
   ],
