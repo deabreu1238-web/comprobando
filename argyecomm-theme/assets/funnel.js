@@ -46,7 +46,7 @@
   if (!bar) return;
   if (!('IntersectionObserver' in window)) { bar.classList.add('on'); return; }
   var st = { hero: false, offer: false, fin: false };
-  var upd = function () { bar.classList.toggle('on', st.hero && !st.offer && !st.fin); };
+  var upd = function () { var on = st.hero && !st.offer && !st.fin; bar.classList.toggle('on', on); document.body.classList.toggle('sticky-on', on); };
   var watch = function (sel, key, fn) {
     var el = document.querySelector(sel);
     if (!el) return;
