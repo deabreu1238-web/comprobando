@@ -1,4 +1,5 @@
 {
+  "layout": "funnel",
   "sections": {
     "funnel": {
       "type": "funnel",

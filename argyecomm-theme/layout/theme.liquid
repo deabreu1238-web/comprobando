@@ -22,7 +22,6 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
     {{ 'landing.css' | asset_url | stylesheet_tag }}
-    {{ 'funnel.css' | asset_url | stylesheet_tag }}
     {{ content_for_header }}
   </head>
   <body>
@@ -38,6 +37,5 @@
       {% section 'footer' %}
     </div>
     <script src="{{ 'landing.js' | asset_url }}" defer></script>
-    <script src="{{ 'funnel.js' | asset_url }}" defer></script>
   </body>
 </html>
