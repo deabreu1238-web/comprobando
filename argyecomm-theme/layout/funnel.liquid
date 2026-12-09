@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <meta name="theme-color" content="#0b0b0c">
+    <meta name="theme-color" content="#07090f">
     <title>
       {%- if template.name == 'index' -%}
         {{ shop.name }}
@@ -20,12 +20,11 @@
     {%- endif -%}
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Instrument+Sans:wght@400..700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap">
     {{ 'funnel.css' | asset_url | stylesheet_tag }}
     {{ content_for_header }}
   </head>
   <body class="fl">
-    {% section 'header' %}
     <main id="contenido">
       {{ content_for_layout }}
     </main>

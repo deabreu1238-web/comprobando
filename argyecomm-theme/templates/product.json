@@ -50,12 +50,20 @@
           "type": "faq",
           "settings": {
             "pregunta": "¿Cuándo tengo acceso?",
-            "respuesta": "Apenas se acredita el pago tenés acceso a la plataforma con los 23 módulos, la biblioteca y el glosario."
+            "respuesta": "Apenas se acredita el pago tenés acceso a la plataforma con los 25 módulos, la biblioteca y el glosario."
+          }
+        },
+        "faq-8": {
+          "type": "faq",
+          "settings": {
+            "pregunta": "¿Puedo ver cómo es antes de comprar?",
+            "respuesta": "Sí. El Módulo 1 es gratis dentro de la plataforma: entrás, lo hacés y ves cómo se trabaja. El resto se desbloquea con el acceso completo."
           }
         }
       },
       "block_order": [
         "faq-1",
+        "faq-8",
         "faq-2",
         "faq-3",
         "faq-4",
