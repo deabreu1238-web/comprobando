@@ -1,0 +1,31 @@
+{%- if template.name == 'index' or template.name == 'product' -%}
+  {%- assign base = '' -%}
+{%- else -%}
+  {%- assign base = routes.root_url | remove_last: '/' | append: '/' -%}
+{%- endif -%}
+<header class="top z">
+  <div class="wrap">
+    <div class="glass bar">
+      <a class="brand" href="{{ base }}#inicio"><span class="mark">{{ section.settings.marca_iniciales }}</span>{{ section.settings.marca_nombre }}</a>
+      <nav class="nav" aria-label="Secciones">
+        <a href="{{ base }}#metodo">El método</a>
+        <a href="{{ base }}#programa">Programa</a>
+        <a href="{{ base }}#calculadora">Calculadora</a>
+        <a href="{{ base }}#oferta">Precio</a>
+        <a href="{{ base }}#faq">Preguntas</a>
+      </nav>
+      <a class="btn btn-p btn-s" href="{% render 'buy-href' %}">{{ section.settings.cta }}</a>
+    </div>
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "Encabezado",
+  "settings": [
+    { "type": "text", "id": "marca_iniciales", "label": "Iniciales del logo", "default": "EA" },
+    { "type": "text", "id": "marca_nombre", "label": "Nombre de la marca", "default": "Ecommerce Argentina" },
+    { "type": "text", "id": "cta", "label": "Texto del botón", "default": "Empezar el curso" }
+  ]
+}
+{% endschema %}

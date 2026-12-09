@@ -1,0 +1,7 @@
+{
+  "general": {
+    "404": { "title": "Página no encontrada", "subtext": "Puede que el link esté mal escrito o que el contenido se haya movido." },
+    "password_page": { "login_form_heading": "Entrar a la tienda", "login_form_password_label": "Contraseña", "login_form_submit": "Entrar" }
+  },
+  "cart": { "title": "Tu compra", "empty": "Tu carrito está vacío.", "checkout": "Ir a pagar", "remove": "Quitar", "subtotal": "Total" }
+}

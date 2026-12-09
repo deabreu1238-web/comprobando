@@ -1,0 +1,13 @@
+{%- comment -%}
+  Link de compra del curso. Con el producto elegido en Configuración del theme → Curso,
+  usa el "cart permalink" de Shopify (/cart/VARIANTE:1), que lleva directo al pago.
+  Sin producto elegido, apunta a la página de productos.
+{%- endcomment -%}
+{%- assign curso = settings.course_product -%}
+{%- if settings.checkout_url != blank -%}
+  {{- settings.checkout_url -}}
+{%- elsif curso != blank and curso.selected_or_first_available_variant -%}
+  {{- routes.cart_url -}}/{{- curso.selected_or_first_available_variant.id -}}:1
+{%- else -%}
+  {{- routes.all_products_collection_url -}}
+{%- endif -%}

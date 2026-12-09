@@ -1,0 +1,344 @@
+{%- comment -%}
+  Landing "ArgyEcomm" replicada del diseño. Los 23 módulos y la cinta van como datos acá abajo
+  (mismo texto que la academia). Las preguntas frecuentes son bloques editables desde el personalizador.
+{%- endcomment -%}
+<div class="sp" aria-hidden="true"></div>
+{%- assign ac = settings.academy_url | default: 'https://ecommerce-argentina-six.vercel.app' | remove_last: '/' -%}
+{%- capture buy -%}{% render 'buy-href' %}{%- endcapture -%}
+
+{%- capture mods_raw -%}
+Introducción al Ecommerce|Las 3 capas de un negocio online y cómo funciona el mercado argentino.|Modelos de negocio|Mercado argentino|Filtros de viabilidad
+Investigación de Mercado|Cómo detectar oportunidades reales antes de invertir un peso.|Detectar tendencias|Validar nichos|Matriz de oportunidad
+Investigación de Productos|Detectar ganadores, medir márgenes reales y evitar los saturados.|Ciclo de vida|Cálculo de margen|Sistema pro
+Análisis Profundo de Competidores|Copiar estructuras ganadoras sin copiar la marca.|Fichas de competidor|Meta Ads Library|Diferenciación
+Avatar y Cliente Ideal|De estereotipos genéricos a un cliente con nombre y contexto real.|Investigación cualitativa|Dolores y objeciones|Documento de avatar
+Creación de Ofertas Irresistibles|El valor percibido no depende solo del precio.|Fórmula de valor|Bonos y garantías|4 pilares de oferta
+Branding|Marca que baja el costo de adquisición y la sensibilidad al precio.|Naming e identidad|Posicionamiento|Manual de marca
+Packaging y Experiencia del Cliente|El envío es tu segundo momento de marca. No lo desperdicies.|Premium vs. económico|Unboxing|Recompra
+Creativos|Anuncios que enganchan en 3 segundos y venden en 30.|Estructura de guión|UGC vs. producción|IA para variaciones
+Copywriting|Escribir como habla tu cliente, no como una campaña.|AIDA, PAS, 4Ps, FAB|Storytelling|Copy que suena a persona
+Landing Pages|Arquitectura, jerarquía y CRO para páginas que convierten.|Arquitectura completa|Prueba social|Checkout
+Construcción del Ecommerce|Elegir plataforma, cargar la tienda y llegar al primer tráfico pago.|Shopify vs. Tiendanube|Fichas y checkout|Checklist técnica
+Facebook / Meta Ads|Estructura, Pixel, escalado y cuándo pausar.|Pixel + CAPI|Estructura CBO|Escalado gradual
+Google Ads|Search, Shopping y Performance Max según etapa de demanda.|Demanda existente|Feed y Merchant Center|Negativas
+TikTok Ads|Anuncios que se ven como contenido orgánico.|Nativitud|Fatiga rápida|Rotación de creativos
+Testing Profesional|Hipótesis, presupuesto y criterio antes de gastar el primer peso.|Si-entonces-porque|Una variable por test|Documentar todo
+Optimización (CRO)|Encontrar el cuello de botella real y atacarlo primero.|Heatmaps y grabaciones|Funnel por etapa|A/B con 1 variable
+Email Marketing|Los flows que compensan lo que la publicidad no cierra.|Carrito abandonado|Bienvenida y post compra|Recompra y win-back
+Mercado Libre Argentina|Ranking, Mercado Envíos Full y reputación como palanca.|Título y ficha técnica|Mercado Ads|Reputación
+Redes Sociales|Función clara por red, no presencia sin propósito.|IG / TikTok / YT / Pinterest|Calendario|Micro-influencers
+Automatización con IA|Herramientas, flujos y biblioteca de prompts propia.|Copy y análisis|N8N y Make|Agentes
+Escalado|SOPs, delegación y expansión sin romper la operación.|SOPs y dashboards|Delegación en niveles|Internacionalización
+Proyecto Final|Integrar los 22 módulos en un ecommerce real funcionando.|7 fases de ejecución|Checklist de lanzamiento|Examen práctico
+{%- endcapture -%}
+{%- assign mods = mods_raw | strip | newline_to_br | split: '<br />' -%}
+
+{%- capture ticker_raw -%}23 módulos aplicados|Pensado para el mercado argentino|Tiendanube y Shopify|Meta Ads, Google Ads y TikTok Ads|Mercado Libre y Mercado Envíos Full|Checklist y prompt de IA en cada módulo|Proyecto final: tu propio ecommerce|De cero conocimiento a operación rentable{%- endcapture -%}
+{%- assign ticker = ticker_raw | split: '|' -%}
+
+<section class="hero" id="inicio">
+  <div class="wrap hero-t">
+    <h1>{{ section.settings.titulo }} <span class="hl blind">{{ section.settings.titulo_destacado }}</span></h1>
+  </div>
+</section>
+
+<div class="ticker rv" aria-hidden="true">
+  <div class="track">
+    {%- for vuelta in (1..2) -%}{%- for t in ticker -%}<span>{{ t }}</span>{%- endfor -%}{%- endfor -%}
+  </div>
+</div>
+
+<section class="rh">
+  <div class="wrap rh-g">
+    <div class="hero-c rv">
+      <span class="pill"><i></i>Curso completo · 23 módulos aplicados</span>
+      <p class="lead">{{ section.settings.bajada }}</p>
+      <div class="btns">
+        <a class="btn btn-p" href="{{ buy }}">{{ section.settings.cta }}</a>
+        <a class="btn btn-g" href="#modulos">Ver los 23 módulos</a>
+      </div>
+    </div>
+
+    <div class="stage rv">
+      <div class="glass dash" data-hero-demo aria-hidden="true">
+        <div class="dash-head"><span>Curso · mapa de módulos</span><span class="live"><i></i>v1</span></div>
+        <div class="map">
+          {%- for m in mods -%}
+            {%- if forloop.first -%}{%- assign cls = 'mc on' -%}{%- elsif forloop.last -%}{%- assign cls = 'mc fin' -%}{%- else -%}{%- assign cls = 'mc' -%}{%- endif -%}
+            <div class="{{ cls }}" data-name="{{ m | split: '|' | first | escape }}">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</div>
+          {%- endfor -%}
+        </div>
+        <div class="cur">
+          <div><span data-now>Introducción al Ecommerce</span><small data-now-tag>Actual · 01</small></div>
+          <div class="nx"><span data-next>Investigación de Mercado</span><small data-next-tag>Siguiente · 02</small></div>
+        </div>
+        <div class="pr">
+          <header><span>Progreso</span><span data-count>0 / 23</span></header>
+          <div class="bd"><i data-bar></i></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="glass facts rv">
+      <div><b data-count="23">23</b><span>módulos aplicados al mercado argentino</span></div>
+      <div><b data-count="1">1</b><span>proyecto final: tu propio ecommerce</span></div>
+      <div><b class="zp"><span class="z0">0</span> <i class="ar">→</i> <span class="pro"><em>P</em><em>r</em><em>o</em></span></b><span>de cero conocimiento a operación rentable</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="curso" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head c rv">
+      <h2>Al final del curso tenés un <span class="hl">ecommerce funcionando</span>, no solo apuntes.</h2>
+    </div>
+    <div class="build rv">
+      <article class="glass card">
+        <div class="vis" aria-hidden="true"><div class="rows"><i></i><i></i><i></i></div></div>
+        <h3>Tu tienda propia lanzada</h3>
+        <p>Tiendanube o Shopify con catálogo cargado, checkout probado, medios de pago argentinos y checklist técnica aprobada antes de gastar un peso en tráfico.</p>
+        <div class="foot">Módulo 12</div>
+      </article>
+      <article class="glass card">
+        <div class="vis" aria-hidden="true"><div class="bars"><i style="height:30%"></i><i style="height:48%"></i><i style="height:40%"></i><i style="height:68%"></i><i style="height:58%"></i><i style="height:86%"></i></div></div>
+        <h3>Campañas configuradas y midiendo</h3>
+        <p>Meta Ads y Google Ads con Pixel, API de conversiones y umbrales de CPA definidos contra el margen real, no contra intuición.</p>
+        <div class="foot">Módulos 13 y 14</div>
+      </article>
+      <article class="glass card">
+        <div class="vis" aria-hidden="true"><div class="rank"><div><b>1</b>Tu publicación</div><div><b>2</b>Competidor A</div><div><b>3</b>Competidor B</div></div></div>
+        <h3>Publicación optimizada en Mercado Libre</h3>
+        <p>Título optimizado para el buscador interno, ficha técnica completa, Mercado Envíos Full y reputación como palanca de ranking.</p>
+        <div class="foot">Módulo 19</div>
+      </article>
+      <article class="glass card">
+        <div class="vis" aria-hidden="true"><div class="flow"><b>Email</b><b>WhatsApp</b><b>Stock</b></div></div>
+        <h3>Automatizaciones que sacan tiempo</h3>
+        <p>Flows de email (bienvenida, carrito, post-compra), atención por WhatsApp, sincronización de stock y reportes automáticos con N8N o Make.</p>
+        <div class="foot">Módulos 18 y 21</div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="modulos" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head c rv">
+      <h2>Un camino ordenado, <span class="hl">no una pila de tips.</span></h2>
+      <p class="lead">Cada módulo cierra con checklist, prompt de IA y criterio para avanzar.</p>
+    </div>
+  </div>
+  <div class="mods rv">
+    {%- for fila in (1..2) -%}
+      {%- if fila == 1 -%}{%- assign desde = 0 -%}{%- assign cuantos = 12 -%}{%- assign clase = 'a' -%}{%- else -%}{%- assign desde = 12 -%}{%- assign cuantos = 11 -%}{%- assign clase = 'b' -%}{%- endif -%}
+      <div class="reel {{ clase }}">
+        <div class="track">
+          {%- for vuelta in (1..2) -%}
+            {%- for m in mods offset: desde limit: cuantos -%}
+              {%- assign f = m | strip | split: '|' -%}
+              {%- assign n = forloop.index | plus: desde -%}
+              <article class="glass rc"{% if vuelta == 2 %} aria-hidden="true"{% endif %}>
+                <div class="rc-h"><span>Módulo</span><b>{% if n < 10 %}0{% endif %}{{ n }}</b></div>
+                <h3>{{ f[0] }}</h3>
+                <p>{{ f[1] }}</p>
+                <div class="tags"><span>{{ f[2] }}</span><span>{{ f[3] }}</span><span>{{ f[4] }}</span></div>
+              </article>
+            {%- endfor -%}
+          {%- endfor -%}
+        </div>
+      </div>
+    {%- endfor -%}
+  </div>
+  <div class="wrap">
+    <div class="res-foot">
+      <p>El recorrido es lineal: cada módulo depende de las decisiones del anterior. Pasá el cursor sobre la cinta para pausarla.</p>
+      <a class="btn btn-p" href="{{ buy }}">{{ section.settings.cta }}</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="calculadora" style="padding-top:0">
+  <div class="wrap">
+    <div class="glass calc rv" data-calc>
+      <div>
+        <h2 style="margin-top:16px">Antes de gastar en ads, sabé cuánto podés pagar por <span class="hl">cada venta.</span></h2>
+        <p class="lead" style="margin-top:16px">Es la cuenta que se trabaja en el curso: el CPA máximo sale del margen real, no de la intuición. Probala con tus números.</p>
+        <div class="two-f">
+          <div class="fld">
+            <label for="precio">Precio de venta</label>
+            <div class="money"><span>$</span><input id="precio" type="number" inputmode="numeric" min="0" step="500" value="35000" data-k="price"></div>
+          </div>
+          <div class="fld">
+            <label for="costo">Costo del producto</label>
+            <div class="money"><span>$</span><input id="costo" type="number" inputmode="numeric" min="0" step="500" value="14000" data-k="cost"></div>
+          </div>
+        </div>
+        <div class="fld">
+          <label for="fees">Envío y comisiones por venta</label>
+          <div class="money"><span>$</span><input id="fees" type="number" inputmode="numeric" min="0" step="500" value="6500" data-k="fees"></div>
+        </div>
+        <div class="fld">
+          <label for="cpa">CPA que estás pagando <output data-o="cpaTxt">$8.000</output></label>
+          <input id="cpa" type="range" min="0" max="30000" step="500" value="8000" data-k="cpa">
+          <div class="ticks"><span>$0</span><span>$15.000</span><span>$30.000</span></div>
+        </div>
+      </div>
+
+      <div class="out ok" aria-live="polite" data-out>
+        <span class="st" data-o="statusTxt">Rentable por venta</span>
+        <div>
+          <small>CPA máximo para no perder plata</small>
+          <div class="m" data-o="beCpaTxt">$14.500</div>
+        </div>
+        <div class="mini">
+          <div><small>Margen por venta</small><b data-o="marginPctTxt">41,4% ($14.500)</b></div>
+          <div><small>ROAS de equilibrio</small><b data-o="beRoasTxt">2,41x</b></div>
+          <div><small>Resultado por venta</small><b data-o="profitTxt">$6.500</b></div>
+          <div><small>Tu ROAS actual</small><b data-o="roasTxt">4,38x</b></div>
+        </div>
+        <div>
+          <div class="meter"><i style="width:55%" data-meter></i></div>
+          <small style="margin-top:8px">Tu CPA usa el <span data-o="usePctTxt">55%</span> del margen disponible.</small>
+        </div>
+        <p class="nota">Cuenta de ejemplo con números editables. No incluye impuestos ni costos fijos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head c rv">
+      <h2>Un curso para <span class="hl">ejecutar</span>, no para mirar.</h2>
+    </div>
+    <div class="two rv">
+      <div class="glass pan si">
+        <h3>Es para vos si…</h3>
+        <ul>
+          <li><span class="ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></span><span>Querés lanzar tu primera tienda online en Argentina y no sabés por dónde empezar.</span></li>
+          <li><span class="ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></span><span>Ya vendés online y querés ordenar producto, oferta y publicidad con un método.</span></li>
+          <li><span class="ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></span><span>Querés decidir con márgenes, CPA y ROAS, no con intuición.</span></li>
+          <li><span class="ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></span><span>Estás dispuesto a aplicar cada módulo hasta llegar al proyecto final.</span></li>
+        </ul>
+      </div>
+      <div class="glass pan no">
+        <h3>No es para vos si…</h3>
+        <ul>
+          <li><span class="ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span><span>Buscás una fórmula para ganar plata sin trabajar el negocio.</span></li>
+          <li><span class="ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span><span>Querés teoría suelta que no se aplique a un negocio real.</span></li>
+          <li><span class="ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span><span>Esperás resultados sin testear ni medir.</span></li>
+        </ul>
+        <p class="cierre">Acá se construye un negocio, no se compra una promesa.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="como" style="padding-top:0">
+  <div class="wrap how">
+    <div class="sticky">
+      <h2 style="margin-top:16px">Teoría corta, framework claro y <span class="hl">trabajo aplicado.</span></h2>
+      <p class="lead" style="margin-top:16px">Todos los módulos tienen el mismo esqueleto, así que sabés qué esperar y qué entregar antes de pasar al siguiente.</p>
+      <div class="glass prev">
+        <span class="eyebrow">Vista previa · Módulo 06 · Ofertas</span>
+        <span class="fx">Valor percibido = (Resultado × Probabilidad) / (Tiempo + Esfuerzo + Riesgo)</span>
+        <q>El precio no es la palanca principal. Reduzco riesgo con garantía real y agrego un bono con costo bajo y marketing alto.</q>
+        <code>Actuá como especialista en creación de ofertas. Diseñá 3 versiones (bono, bundle, garantía) para mi producto y cliente ideal...</code>
+      </div>
+    </div>
+    <div class="tl">
+      <div class="glass stp"><div class="when">Explicación</div><h3>Teoría corta</h3><p>Una explicación breve del tema, sin relleno y pensada para operar en Argentina, no traducida de casos de EE.UU.</p></div>
+      <div class="glass stp"><div class="when">Criterio</div><h3>Cómo piensa un principiante vs. un profesional</h3><p>Pares de decisiones y tablas comparativas donde ayudan, para que veas qué cambia en la práctica.</p></div>
+      <div class="glass stp"><div class="when">Método</div><h3>Un framework nombrado</h3><p>Fórmulas y marcos que después reusás en tu negocio real, como el de valor percibido o la matriz de oportunidad.</p></div>
+      <div class="glass stp"><div class="when">Cierre</div><h3>Checklist para avanzar</h3><p>Una lista de cierre con criterio explícito para saber cuándo pasar al siguiente módulo.</p></div>
+      <div class="glass stp"><div class="when">Herramienta</div><h3>Un prompt de IA reutilizable</h3><p>Listo para copiar y pegar en ChatGPT o Claude, con la voz de un mentor senior.</p></div>
+      <div class="glass callout">Al terminar los 22 módulos, el módulo 23 los integra en un ecommerce real funcionando.</div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="diferencial" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head c rv">
+      <h2>Pensado para vender en Argentina, <span class="hl">no para copiar afuera.</span></h2>
+    </div>
+    {%- capture filas -%}
+Mercado|Casos traducidos de EE.UU.|Tiendanube, medios de pago argentinos, Mercado Libre y Mercado Envíos Full.
+Estructura|Una pila de tips sueltos.|23 módulos en orden, donde cada uno depende del anterior.
+Decisiones|Intuición y recetas.|Umbrales de CPA definidos contra el margen real.
+Práctica|Teoría para leer.|Checklist y prompt de IA reutilizable en cada módulo.
+Resultado|Apuntes.|Un ecommerce funcionando como proyecto final.
+    {%- endcapture -%}
+    {%- assign filas = filas | strip | newline_to_br | split: '<br />' -%}
+    <div class="cmp rv">
+      <div class="cb l"></div>
+      <div class="cb r"></div>
+      <div class="ch l" style="grid-column:2;grid-row:1"><small>La alternativa común</small><h3>Un curso genérico</h3></div>
+      <div class="ch r" style="grid-column:3;grid-row:1"><small>Esto es otra cosa</small><h3>Ecommerce Argentina</h3></div>
+      {%- for fila in filas -%}
+        {%- assign c = fila | strip | split: '|' -%}
+        {%- assign r = forloop.index | plus: 1 -%}
+        <div class="cl" style="grid-row:{{ r }}">{{ c[0] }}</div>
+        <div class="cc l" data-h="Un curso genérico · {{ c[0] }}" style="grid-row:{{ r }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span>{{ c[1] }}</span></div>
+        <div class="cc r" data-h="Ecommerce Argentina · {{ c[0] }}" style="grid-row:{{ r }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>{{ c[2] }}</span></div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="faq" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head c rv">
+      <h2>Lo que suelen preguntar <span class="hl">antes de empezar.</span></h2>
+    </div>
+    <div class="faq rv">
+      {%- for block in section.blocks -%}
+        <details class="glass q" {{ block.shopify_attributes }}>
+          <summary>{{ block.settings.pregunta }}</summary>
+          <p>{{ block.settings.respuesta }}</p>
+        </details>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="glass final rv">
+      <h2>Tu ecommerce rentable <span class="hl">arranca acá.</span></h2>
+      <p class="lead">El camino es lineal por una razón: cada módulo depende de las decisiones del anterior.</p>
+      <div class="btns">
+        <a class="btn btn-p" href="{{ ac }}/modulos/01-introduccion-al-ecommerce">Ir al Módulo 1</a>
+        <a class="btn btn-g" href="{{ buy }}">{{ section.settings.cta }}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Landing del curso",
+  "settings": [
+    { "type": "text", "id": "titulo", "label": "Título", "default": "Ecommerce Argentina: de cero a" },
+    { "type": "text", "id": "titulo_destacado", "label": "Título · parte destacada", "default": "profesional." },
+    {
+      "type": "textarea",
+      "id": "bajada",
+      "label": "Bajada",
+      "default": "El camino serio para construir, lanzar y escalar una tienda online rentable en Argentina. Producto, oferta, tienda, ads, CRO y Mercado Libre, sin relleno."
+    },
+    { "type": "text", "id": "cta", "label": "Texto de los botones de compra", "default": "Empezar el curso" }
+  ],
+  "blocks": [
+    {
+      "type": "faq",
+      "name": "Pregunta frecuente",
+      "settings": [
+        { "type": "text", "id": "pregunta", "label": "Pregunta" },
+        { "type": "textarea", "id": "respuesta", "label": "Respuesta" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Landing del curso" }]
+}
+{% endschema %}

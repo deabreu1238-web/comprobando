@@ -1,0 +1,34 @@
+<section class="page-c">
+  <div class="wrap" style="max-width:760px">
+    <div class="glass box">
+      <h1>{{ 'cart.title' | t }}</h1>
+      {%- if cart.item_count == 0 -%}
+        <p class="rte">{{ 'cart.empty' | t }}</p>
+        <div class="btns"><a class="btn btn-p" href="{% render 'buy-href' %}">Empezar el curso</a></div>
+      {%- else -%}
+        <form action="{{ routes.cart_url }}" method="post" novalidate>
+          <ul class="cart-l">
+            {%- for item in cart.items -%}
+              <li>
+                <div>
+                  <b>{{ item.product.title }}</b>
+                  {%- unless item.variant.title contains 'Default' -%}<br><small>{{ item.variant.title }}</small>{%- endunless -%}
+                  <br><a class="lnk" href="{{ item.url_to_remove }}">{{ 'cart.remove' | t }}</a>
+                </div>
+                <b>{{ item.final_line_price | money }}</b>
+              </li>
+            {%- endfor -%}
+          </ul>
+          <div class="cart-t" style="margin-top:16px">
+            <span>{{ 'cart.subtotal' | t }}: {{ cart.total_price | money }}</span>
+            <button type="submit" name="checkout" class="btn btn-p">{{ 'cart.checkout' | t }}</button>
+          </div>
+        </form>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{ "name": "Carrito", "settings": [] }
+{% endschema %}

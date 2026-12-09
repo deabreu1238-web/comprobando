@@ -1,0 +1,37 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Ecommerce Argentina",
+    "theme_version": "1.0.0",
+    "theme_author": "Ecommerce Argentina",
+    "theme_documentation_url": "https://ecommerce-argentina-six.vercel.app",
+    "theme_support_url": "https://ecommerce-argentina-six.vercel.app"
+  },
+  {
+    "name": "Curso",
+    "settings": [
+      {
+        "type": "product",
+        "id": "course_product",
+        "label": "Producto del curso",
+        "info": "Los botones de compra llevan directo al pago de este producto."
+      },
+      {
+        "type": "url",
+        "id": "checkout_url",
+        "label": "Link de pago (opcional)",
+        "info": "Si lo completás (por ejemplo, un link de pago de Mercado Pago), TODOS los botones \"Empezar el curso\" van a este link en lugar del checkout de Shopify."
+      },
+      {
+        "type": "url",
+        "id": "academy_url",
+        "label": "Link de la academia"
+      },
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Favicon"
+      }
+    ]
+  }
+]

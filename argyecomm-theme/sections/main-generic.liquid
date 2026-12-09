@@ -1,0 +1,53 @@
+{%- comment -%}
+  Sección única para 404, colecciones, búsqueda y blog. La tienda vende un solo curso,
+  así que estas páginas son simples y llevan de vuelta a la landing.
+{%- endcomment -%}
+<section class="page-c">
+  <div class="wrap">
+    <div class="glass box">
+      {%- case template.name -%}
+        {%- when '404' -%}
+          <h1>{{ 'general.404.title' | t }}</h1>
+          <p class="rte">{{ 'general.404.subtext' | t }}</p>
+
+        {%- when 'collection' or 'list-collections' or 'search' -%}
+          <h1>{% if collection %}{{ collection.title }}{% elsif template.name == 'search' %}Resultados para “{{ search.terms | escape }}”{% else %}Productos{% endif %}</h1>
+          {%- liquid
+            if template.name == 'search'
+              assign lista = search.results
+            elsif collection
+              assign lista = collection.products
+            else
+              assign lista = collections.all.products
+            endif
+          -%}
+          <ul class="cart-l">
+            {%- for p in lista -%}
+              {%- if p.object_type == 'product' or p.title -%}
+                <li><div><b>{{ p.title }}</b>{% if p.price %}<br><small>{{ p.price | money }}</small>{% endif %}</div><a class="btn btn-g btn-s" href="{{ p.url }}">Ver</a></li>
+              {%- endif -%}
+            {%- else -%}
+              <li><span class="rte">No hay resultados.</span></li>
+            {%- endfor -%}
+          </ul>
+
+        {%- when 'blog' -%}
+          <h1>{{ blog.title }}</h1>
+          <ul class="cart-l">
+            {%- for a in blog.articles -%}
+              <li><div><b>{{ a.title }}</b><br><small>{{ a.published_at | date: '%d/%m/%Y' }}</small></div><a class="btn btn-g btn-s" href="{{ a.url }}">Leer</a></li>
+            {%- endfor -%}
+          </ul>
+
+        {%- when 'article' -%}
+          <h1>{{ article.title }}</h1>
+          <div class="rte">{{ article.content }}</div>
+      {%- endcase -%}
+      <div class="btns"><a class="btn btn-p" href="{{ routes.root_url }}">Volver al inicio</a></div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{ "name": "Página del sistema", "settings": [] }
+{% endschema %}
