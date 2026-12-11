@@ -157,7 +157,8 @@
     const fallo = (e) => { clearTimeout(timer); console.error(e); toast('Se cortó la conexión con tus datos. Recargá la página.'); };
     for (const k of ['clientes', 'abonos', 'movs']) {
       store.collection(COL[k]).onSnapshot((snap) => {
-        S[k] = snap.docs.map((d) => ({ ...d.data(), id: d.id }));
+        const def = k === 'clientes' ? { estado: 'activo', empresa: '', servicio: '', whatsapp: '', email: '', notas: '', ultimo_aviso: null } : k === 'abonos' ? { hasta: null, concepto: '' } : { categoria: '', medio: '', nota: '', fijo: false, cliente_id: null };
+        S[k] = snap.docs.map((d) => ({ ...def, ...d.data(), id: d.id }));
         if (!snap.metadata.fromCache) listo[k] = true;
         alLlegar();
       }, fallo);
@@ -612,6 +613,17 @@
       f.cliente_id.addEventListener('change', () => { sug(); const d = f.cliente_id.value && D.por.get(f.cliente_id.value); const mo = d && (Object.keys(d.vencido)[0] || Object.keys(d.abonoMes)[0]); if (mo) f.moneda.value = mo; });
       $('#sug', f).addEventListener('click', (e) => { const b = e.target.closest('[data-monto]'); if (!b) return; f.monto.value = String(b.dataset.monto).replace('.', ','); f.moneda.value = b.dataset.mon; $$('#sug button', f).forEach((x) => x.classList.toggle('on', x === b)); });
       sug();
+      const quedan = document.createElement('small'); quedan.className = 'mut'; quedan.id = 'cob-resto';
+      f.monto.closest('.fld').appendChild(quedan);
+      const calcResto = () => {
+        const id = f.cliente_id.value, pg = C.parseMonto(f.monto.value), mo = f.moneda.value;
+        if (!id || !(pg > 0)) { quedan.textContent = ''; return; }
+        const deb = (D.por.get(id).deuda[mo] || 0) + (existente && existente.cliente_id === id && existente.moneda === mo ? num(existente.monto) : 0);
+        quedan.textContent = deb <= 0 ? 'Queda como saldo a favor del cliente.' : pg < deb ? 'Pago parcial: le quedan ' + fmt(deb - pg, mo) + ' por pagar.' : pg > deb ? 'Cubre todo y le quedan ' + fmt(pg - deb, mo) + ' a favor.' : 'Con esto queda al día.';
+      };
+      ['input', 'change'].forEach((ev) => { f.monto.addEventListener(ev, calcResto); f.moneda.addEventListener(ev, calcResto); f.cliente_id.addEventListener(ev, calcResto); });
+      $('#sug', f).addEventListener('click', () => setTimeout(calcResto, 0));
+      calcResto();
     }
     f.onsubmit = async (e) => {
       e.preventDefault();
@@ -653,15 +665,25 @@
       ${!c ? `<div class="hint">Lo que paga por mes. Si lo dejás vacío, lo podés agregar después.</div>
       <div class="fld"><span>Abono mensual</span><div class="money">${moneySel('USD')}<input class="inp big" name="monto" inputmode="decimal" placeholder="0" autocomplete="off"></div></div>
       <div class="frow"><label class="fld"><span>Día de cobro</span><input class="inp" type="number" name="dia" min="1" max="31" value="${Number(S.hoy.slice(8, 10))}"></label><label class="fld"><span>Empieza a cobrarse</span><input class="inp" type="date" name="desde" value="${S.hoy}"></label></div>
-      <label class="check"><input type="checkbox" name="pagoPrimero"><span>Ya pagó el primer mes</span></label>` : ''}
+      <div class="fld"><span>¿Cuánto te pagó hoy?</span><input class="inp" name="pagado" inputmode="decimal" placeholder="0 si todavía no pagó" autocomplete="off"><div class="chips" id="pag-chips"><button type="button" data-p="1">Todo el abono</button><button type="button" data-p="0.5">La mitad</button></div><small id="pag-resto">Si paga una parte, poné solo lo que entró: el resto queda como deuda.</small></div>
+      ${chipsMedio(ultimoMedio())}` : ''}
       <label class="fld"><span>Notas</span><textarea class="inp" name="notas" rows="2">${esc(c ? c.notas : '')}</textarea></label>
     `, `<button type="button" class="btn" data-act="cerrar">Cancelar</button><button class="btn btn-p">${c ? 'Guardar' : 'Crear cliente'}</button>`);
-    if (!c) f.alta.addEventListener('change', () => { f.desde.value = f.alta.value; f.dia.value = Number(f.alta.value.slice(8, 10)) || 1; });
+    if (!c) {
+      bindChips(f);
+      f.alta.addEventListener('change', () => { f.desde.value = f.alta.value; f.dia.value = Number(f.alta.value.slice(8, 10)) || 1; });
+      const resto = () => {
+        const m = C.parseMonto(f.monto.value), pg = C.parseMonto(f.pagado.value), mo = f.moneda.value;
+        $('#pag-resto', f).textContent = pg > 0 && m > 0 ? (pg < m ? 'Entra ' + fmt(pg, mo) + ' a la caja y queda debiendo ' + fmt(m - pg, mo) + '.' : pg > m ? 'Entra ' + fmt(pg, mo) + ': cubre el abono y le quedan ' + fmt(pg - m, mo) + ' a favor.' : 'Entra ' + fmt(pg, mo) + ' y queda al día.') : pg > 0 ? 'Entra ' + fmt(pg, mo) + ' a la caja.' : 'Si paga una parte, poné solo lo que entró: el resto queda como deuda.';
+      };
+      ['input', 'change'].forEach((ev) => { f.monto.addEventListener(ev, resto); f.pagado.addEventListener(ev, resto); f.moneda.addEventListener(ev, resto); });
+      $('#pag-chips', f).addEventListener('click', (e) => { const b = e.target.closest('[data-p]'); if (!b) return; const m = C.parseMonto(f.monto.value); if (!(m > 0)) { toast('Primero poné el abono mensual.'); return; } f.pagado.value = String(Math.round(m * Number(b.dataset.p) * 100) / 100).replace('.', ','); resto(); });
+    }
     f.onsubmit = async (e) => {
       e.preventDefault();
       const nombre = f.nombre.value.trim();
       if (!nombre) { f.nombre.focus(); return toast('Falta el nombre.'); }
-      const row = { nombre, empresa: f.empresa.value.trim(), servicio: f.servicio.value.trim(), whatsapp: f.whatsapp.value.replace(/\D/g, ''), email: f.email.value.trim(), alta: f.alta.value || S.hoy, notas: f.notas.value.trim() };
+      const row = { nombre, empresa: f.empresa.value.trim(), servicio: f.servicio.value.trim(), whatsapp: f.whatsapp.value.replace(/\D/g, ''), email: f.email.value.trim(), alta: f.alta.value || S.hoy, notas: f.notas.value.trim(), ...(c ? {} : { estado: 'activo', ultimo_aviso: null }) };
       const btn = f.querySelector('.modal-f .btn:last-child'); btn.disabled = true;
       try {
         let nuevoId = id;
@@ -670,9 +692,13 @@
           const [nc] = await DB.ins('clientes', row); S.clientes.push(nc); nuevoId = nc.id;
           const monto = C.parseMonto(f.monto.value);
           if (monto > 0) {
-            const [ab] = await DB.ins('abonos', { cliente_id: nc.id, concepto: row.servicio || 'Abono mensual', monto, moneda: f.moneda.value, frecuencia: 'mensual', dia: Math.min(31, Math.max(1, parseInt(f.dia.value, 10) || 1)), desde: f.desde.value || row.alta });
+            const [ab] = await DB.ins('abonos', { cliente_id: nc.id, concepto: row.servicio || 'Abono mensual', monto, moneda: f.moneda.value, frecuencia: 'mensual', dia: Math.min(31, Math.max(1, parseInt(f.dia.value, 10) || 1)), desde: f.desde.value || row.alta, hasta: null });
             S.abonos.push(ab);
-            if (f.pagoPrimero.checked) { const [p] = await DB.ins('movs', { tipo: 'ingreso', monto, moneda: ab.moneda, fecha: S.hoy, cliente_id: nc.id, medio: ultimoMedio(), nota: 'Primer mes', categoria: '', fijo: false }); S.movs.push(p); }
+          }
+          const pagado = C.parseMonto(f.pagado.value);
+          if (pagado > 0) {
+            const [p] = await DB.ins('movs', { tipo: 'ingreso', monto: pagado, moneda: f.moneda.value, fecha: S.hoy, cliente_id: nc.id, medio: f.medio.value, nota: monto > 0 && pagado < monto ? 'Pago parcial' : 'Primer pago', categoria: '', fijo: false });
+            S.movs.push(p);
           }
         }, c ? 'Cliente actualizado' : 'Cliente creado');
         dlg.close();
@@ -791,7 +817,7 @@
         await op(async () => {
           for (let i = 0; i < filas.length; i += 200) {
             const lote = filas.slice(i, i + 200);
-            const nuevos = await DB.ins('clientes', lote.map((r) => ({ nombre: r.nombre, whatsapp: r.whatsapp, servicio: r.servicio, email: r.email, alta: desde })));
+            const nuevos = await DB.ins('clientes', lote.map((r) => ({ nombre: r.nombre, whatsapp: r.whatsapp, servicio: r.servicio, email: r.email, alta: desde, estado: 'activo', empresa: '', notas: '', ultimo_aviso: null })));
             S.clientes.push(...nuevos);
             const abs = [];
             nuevos.forEach((nc, k) => { const r = lote[k]; if (r.monto > 0) abs.push({ cliente_id: nc.id, concepto: r.servicio || 'Abono mensual', monto: r.monto, moneda: r.moneda || f.monDef.value, frecuencia: 'mensual', dia: r.dia || Number(desde.slice(8, 10)) || 1, desde }); });
