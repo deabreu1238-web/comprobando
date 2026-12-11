@@ -102,6 +102,13 @@
   /* ---------- almacenamiento ---------- */
   // Guardado en la nube del propio link: una colección por tipo, un documento por registro.
   const COL = { clientes: 'clientes', abonos: 'abonos', movs: 'movs' };
+  // Pone o reemplaza registros por id: lo que guardás y lo que avisa la nube nunca se duplican.
+  function poner(k, ...rows) {
+    for (const r of rows) {
+      const i = S[k].findIndex((x) => x.id === r.id);
+      if (i >= 0) S[k][i] = r; else S[k].push(r);
+    }
+  }
   let store = null;
   const pausa = (ms) => new Promise((r) => setTimeout(r, ms));
   async function escribir(fn) {
@@ -120,6 +127,7 @@
       const actual = lista.find((x) => x.id === id) || { id };
       const nuevo = limpio({ ...actual, ...patch });
       await escribir(() => store.collection(COL[k]).doc(id).set(nuevo));
+      poner(k, { ...nuevo });
       return { ...nuevo };
     },
     async del(k, id) {
@@ -158,7 +166,9 @@
     for (const k of ['clientes', 'abonos', 'movs']) {
       store.collection(COL[k]).onSnapshot((snap) => {
         const def = k === 'clientes' ? { estado: 'activo', empresa: '', servicio: '', whatsapp: '', email: '', notas: '', ultimo_aviso: null } : k === 'abonos' ? { hasta: null, concepto: '' } : { categoria: '', medio: '', nota: '', fijo: false, cliente_id: null };
-        S[k] = snap.docs.map((d) => ({ ...def, ...d.data(), id: d.id }));
+        const vistos = new Map();
+        for (const d of snap.docs) vistos.set(d.id, { ...def, ...d.data(), id: d.id });
+        S[k] = [...vistos.values()];
         if (!snap.metadata.fromCache) listo[k] = true;
         alLlegar();
       }, fallo);
@@ -635,7 +645,7 @@
       try {
         await op(async () => {
           if (existente) { const r = await DB.upd('movs', existente.id, row); Object.assign(existente, r); }
-          else { const [r] = await DB.ins('movs', row); S.movs.push(r); }
+          else { const [r] = await DB.ins('movs', row); poner('movs', r); }
         }, existente ? 'Guardado' : esIng ? 'Cobro registrado: ' + fmt(monto, row.moneda) : 'Gasto cargado');
         dlg.close(); refrescarFicha();
       } catch (err) { f.querySelector('.modal-f .btn:last-child').disabled = false; }
@@ -649,7 +659,7 @@
     refrescarFicha();
     toast((m.tipo === 'ingreso' ? 'Cobro' : 'Gasto') + ' borrado', 'Deshacer', async () => {
       const { id: _i, creado: _c, owner: _o, ...resto } = m;
-      await op(async () => { const [r] = await DB.ins('movs', resto); S.movs.push(r); }, 'Recuperado');
+      await op(async () => { const [r] = await DB.ins('movs', resto); poner('movs', r); }, 'Recuperado');
       refrescarFicha();
     });
   }
@@ -689,16 +699,16 @@
         let nuevoId = id;
         await op(async () => {
           if (c) { Object.assign(c, await DB.upd('clientes', id, row)); return; }
-          const [nc] = await DB.ins('clientes', row); S.clientes.push(nc); nuevoId = nc.id;
+          const [nc] = await DB.ins('clientes', row); poner('clientes', nc); nuevoId = nc.id;
           const monto = C.parseMonto(f.monto.value);
           if (monto > 0) {
             const [ab] = await DB.ins('abonos', { cliente_id: nc.id, concepto: row.servicio || 'Abono mensual', monto, moneda: f.moneda.value, frecuencia: 'mensual', dia: Math.min(31, Math.max(1, parseInt(f.dia.value, 10) || 1)), desde: f.desde.value || row.alta, hasta: null });
-            S.abonos.push(ab);
+            poner('abonos', ab);
           }
           const pagado = C.parseMonto(f.pagado.value);
           if (pagado > 0) {
             const [p] = await DB.ins('movs', { tipo: 'ingreso', monto: pagado, moneda: f.moneda.value, fecha: S.hoy, cliente_id: nc.id, medio: f.medio.value, nota: monto > 0 && pagado < monto ? 'Pago parcial' : 'Primer pago', categoria: '', fijo: false });
-            S.movs.push(p);
+            poner('movs', p);
           }
         }, c ? 'Cliente actualizado' : 'Cliente creado');
         dlg.close();
@@ -732,7 +742,7 @@
       try {
         await op(async () => {
           if (a) Object.assign(a, await DB.upd('abonos', a.id, row));
-          else { const [r] = await DB.ins('abonos', { ...row, cliente_id: c.id }); S.abonos.push(r); }
+          else { const [r] = await DB.ins('abonos', { ...row, cliente_id: c.id }); poner('abonos', r); }
         }, 'Abono guardado');
         dlg.close(); refrescarFicha();
       } catch (err) { /* ya avisado */ }
@@ -759,7 +769,7 @@
         await op(async () => {
           Object.assign(a, await DB.upd('abonos', a.id, { hasta: finViejo }));
           const [r] = await DB.ins('abonos', { cliente_id: a.cliente_id, concepto: a.concepto, monto, moneda: f.moneda.value, frecuencia: 'mensual', dia: a.dia, desde: nuevoDesde, hasta: null });
-          S.abonos.push(r);
+          poner('abonos', r);
         }, 'Aumento aplicado desde ' + nomMes(per));
         dlg.close(); refrescarFicha();
       } catch (err) { /* ya avisado */ }
@@ -777,7 +787,7 @@
       if (!ok) return;
       await op(async () => {
         Object.assign(c, await DB.upd('clientes', id, { estado: 'activo' }));
-        for (const a of reanudar) { const [r] = await DB.ins('abonos', { cliente_id: id, concepto: a.concepto, monto: a.monto, moneda: a.moneda, frecuencia: 'mensual', dia: a.dia, desde: S.hoy > a.hasta ? S.hoy : C.sumarMeses(C.ym(a.hasta), 1) + '-01', hasta: null }); S.abonos.push(r); }
+        for (const a of reanudar) { const [r] = await DB.ins('abonos', { cliente_id: id, concepto: a.concepto, monto: a.monto, moneda: a.moneda, frecuencia: 'mensual', dia: a.dia, desde: S.hoy > a.hasta ? S.hoy : C.sumarMeses(C.ym(a.hasta), 1) + '-01', hasta: null }); poner('abonos', r); }
       }, 'Cliente reactivado');
     } else {
       const abiertos = abs.filter((a) => !a.hasta || a.hasta > S.hoy);
@@ -818,10 +828,10 @@
           for (let i = 0; i < filas.length; i += 200) {
             const lote = filas.slice(i, i + 200);
             const nuevos = await DB.ins('clientes', lote.map((r) => ({ nombre: r.nombre, whatsapp: r.whatsapp, servicio: r.servicio, email: r.email, alta: desde, estado: 'activo', empresa: '', notas: '', ultimo_aviso: null })));
-            S.clientes.push(...nuevos);
+            poner('clientes', ...nuevos);
             const abs = [];
             nuevos.forEach((nc, k) => { const r = lote[k]; if (r.monto > 0) abs.push({ cliente_id: nc.id, concepto: r.servicio || 'Abono mensual', monto: r.monto, moneda: r.moneda || f.monDef.value, frecuencia: 'mensual', dia: r.dia || Number(desde.slice(8, 10)) || 1, desde }); });
-            if (abs.length) S.abonos.push(...(await DB.ins('abonos', abs)));
+            if (abs.length) poner('abonos', ...(await DB.ins('abonos', abs)));
           }
         }, filas.length + ' clientes importados');
         dlg.close();
@@ -837,7 +847,7 @@
     if (!ok) return;
     await op(async () => {
       const rows = pend.map((p) => { const dia = Number(p.fecha.slice(8, 10)); let f = C.vencimiento(S.movMes, dia); if (f > S.hoy && S.movMes === C.ym(S.hoy)) f = S.hoy; return { tipo: 'gasto', fecha: f, monto: p.monto, moneda: p.moneda, categoria: p.categoria, medio: p.medio, nota: p.nota, cliente_id: p.cliente_id, fijo: true }; });
-      S.movs.push(...(await DB.ins('movs', rows)));
+      poner('movs', ...(await DB.ins('movs', rows)));
     }, pend.length + ' gastos fijos cargados');
   }
 
@@ -878,6 +888,7 @@
         modalMov('ingreso', pre); break;
       }
       case 'gasto': modalMov('gasto'); break;
+      case 'importar': modalImportar(); break;
       case 'editar-mov': { const m = S.movs.find((x) => x.id === id); if (m) modalMov(m.tipo, {}, m); break; }
       case 'borrar-mov': borrarMov(id); break;
       case 'cliente': modalCliente(id); break;

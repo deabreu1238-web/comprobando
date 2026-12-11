@@ -957,6 +957,7 @@
         modalMov('ingreso', pre); break;
       }
       case 'gasto': modalMov('gasto'); break;
+      case 'importar': modalImportar(); break;
       case 'editar-mov': { const m = S.movs.find((x) => x.id === id); if (m) modalMov(m.tipo, {}, m); break; }
       case 'borrar-mov': borrarMov(id); break;
       case 'cliente': modalCliente(id); break;
