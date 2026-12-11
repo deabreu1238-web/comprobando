@@ -1,0 +1,35 @@
+CAJA DE LA AGENCIA · PanelPro
+=============================
+
+Sistema para llevar clientes, abonos, cobros, gastos y cobranza. Solo lo usás vos.
+
+PRIMERA VEZ (una sola vez, 1 minuto)
+  1. Supabase -> SQL Editor -> New query -> pegá TODO supabase.sql -> Run.
+     Crea tablas nuevas (caja_*). No toca nada de los paneles anteriores.
+  2. Entrá al link de la caja con tu usuario de Supabase (el mismo de tus paneles).
+     Si no tenés usuario: Supabase -> Authentication -> Users -> Add user -> Create new user
+     (tildá "Auto Confirm User").
+
+CÓMO FUNCIONA
+  - Cada cliente tiene uno o más abonos (mensual o pago único, en USD o ARS) con su día de cobro.
+  - La caja genera sola la cuota de cada mes. Lo que el cliente paga se descuenta de la cuota más vieja.
+    Así ves deuda vencida, días de atraso, pagos parciales y saldo a favor sin hacer cuentas.
+  - Pausar o dar de baja corta las cuotas nuevas. Reactivar las retoma sin cobrar los meses parados.
+  - Aumento: desde la ficha -> tocar el abono -> Aumento. Los meses viejos quedan con el monto viejo.
+  - Gastos: marcá los fijos (sueldos, herramientas) y cada mes te ofrece cargarlos con un toque.
+  - Cobranza: lista de quién debe y quién vence pronto, con botón que abre WhatsApp con el mensaje
+    armado (monto, meses y tus datos de transferencia). El mensaje se edita en Ajustes.
+  - Totales en pesos o dólares (Ajustes), convertidos con el dólar blue/oficial/MEP del día o uno manual.
+
+CARGAR MUCHOS CLIENTES DE UNA
+  Clientes -> Importar. Copiá las filas de tu planilla en este orden:
+  Nombre | WhatsApp | Servicio | Monto | Moneda | Día de cobro | Email
+
+ATAJOS EN LA COMPU
+  C = registrar cobro · G = cargar gasto · N = cliente nuevo · / = buscar · 1 a 5 = secciones
+
+RESPALDO
+  Ajustes -> Copia completa (JSON) o Clientes (Excel).
+
+MODO DEMOSTRACIÓN
+  Agregá ?demo al final del link para ver la caja con datos de ejemplo (no toca tu base).
