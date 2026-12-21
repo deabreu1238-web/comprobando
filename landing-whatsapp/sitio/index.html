@@ -6,6 +6,17 @@
 <meta name="robots" content="noindex">
 <title>Te esperamos en WhatsApp</title>
 <meta name="theme-color" content="#07140f">
+<!-- Verificación de dominio de Meta: pegá acá la etiqueta que te da el Business Manager, ej:
+<meta name="facebook-domain-verification" content="xxxxxxxx" /> -->
+<!-- Pixel de Meta (ID 1096173756137338): PageView apenas carga la página -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;
+s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1096173756137338');fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1096173756137338&ev=PageView&noscript=1"></noscript>
+<link rel="preconnect" href="https://connect.facebook.net">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Figtree:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -89,18 +100,14 @@ h1 b{font-weight:400;color:var(--wa)}
 const NUMEROS = [
 ];
 const MENSAJE = 'Hola! Quiero mi beneficio!';   // texto que aparece escrito en el chat
-const PIXEL_ID = '1096173756137338';   // ID del Pixel de Meta (solo números, ej: '1234567890123456'). Vacío = sin pixel.
 /* =================================================== */
 
-// Pixel de Meta: PageView al entrar y Contact en cada click al botón.
-const pid = String(PIXEL_ID).replace(/\D/g, '');
-if (pid) {
-  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;
-  s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
-  fbq('init', pid); fbq('track', 'PageView');
-}
-const evento = () => { if (pid && window.fbq) fbq('track', 'Contact'); };
+// Evento a Meta en cada click (con qué línea le tocó, para ver el reparto en el Administrador de eventos).
+let ultimo = 0;
+const evento = n => {
+  const ahora = Date.now(); if (ahora - ultimo < 1500) return; ultimo = ahora;   // evita contar doble-tap
+  if (window.fbq) fbq('track', 'Contact', { content_name: 'Boton WhatsApp', linea: n }, { eventID: 'wa-' + ahora + '-' + n });
+};
 
 const nums = NUMEROS.map(n => String(n).replace(/\D/g, '')).filter(n => n.length >= 8);
 const cta = document.getElementById('cta'), demo = document.getElementById('demo');
@@ -120,7 +127,7 @@ cta.addEventListener('click', e => {
     demo.hidden = false; clearTimeout(t); t = setTimeout(() => demo.hidden = true, 3200);
   } else {
     cta.href = url(nums[i % nums.length]);
-    evento();
+    evento(i % nums.length + 1);
   }
   i = (i + 1) % (nums.length || 15); guardar(i);
   setTimeout(preparar, 0);

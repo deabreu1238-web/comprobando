@@ -1,15 +1,19 @@
 LANDING WHATSAPP - CÓMO SUBIRLA
 
-1) Abrí index.html con el Bloc de notas y buscá "const NUMEROS = [" (y "PIXEL_ID" para el pixel).
-   Poné los 15 números así (con código de país, sin + ni espacios):
-     const NUMEROS = [
-       '5491111111111',
-       '5491122222222',
-       ...
-     ];
-2) Guardá.
-3) Entrá a https://app.netlify.com/drop y arrastrá la carpeta "sitio" entera.
-   Te da un link al instante (después le podés cambiar el nombre).
+1) Abrí index.html con el Bloc de notas, buscá "const NUMEROS = [" y poné los 15
+   números (con código de país, sin + ni espacios). Ej: '5491123456789',
+   El pixel 1096173756137338 ya está puesto.
+2) Entrá a https://app.netlify.com/drop y arrastrá la carpeta "sitio" entera.
 
-Cómo rota: cada visitante arranca en un número al azar y, si vuelve a tocar,
-pasa al siguiente. Así los mensajes se reparten parejo entre los 15.
+QUÉ LE MANDA A META
+- PageView: apenas alguien entra.
+- Contact: cada click al botón, con el dato "linea" (1 a 15) = a qué número fue.
+  Un doble toque seguido cuenta una sola vez.
+
+DEJARLO PRO EN META (5 minutos)
+a) Probalo: Administrador de eventos > tu pixel > Probar eventos > poné el link
+   de la landing, tocá el botón y fijate que aparezcan PageView y Contact.
+b) Verificá el dominio: Configuración del negocio > Seguridad de la marca >
+   Dominios > agregar > "Etiqueta meta". Pegá la etiqueta en index.html donde
+   dice "Verificación de dominio de Meta" (sacándole los <!-- -->) y volvé a subir.
+c) En la campaña: objetivo Ventas > sitio web > evento de conversión "Contactar".
