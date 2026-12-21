@@ -1,0 +1,15 @@
+LANDING WHATSAPP - CÓMO SUBIRLA
+
+1) Abrí index.html con el Bloc de notas y buscá "const NUMEROS = [".
+   Poné los 15 números así (con código de país, sin + ni espacios):
+     const NUMEROS = [
+       '5491111111111',
+       '5491122222222',
+       ...
+     ];
+2) Guardá.
+3) Entrá a https://app.netlify.com/drop y arrastrá la carpeta "sitio" entera.
+   Te da un link al instante (después le podés cambiar el nombre).
+
+Cómo rota: cada visitante arranca en un número al azar y, si vuelve a tocar,
+pasa al siguiente. Así los mensajes se reparten parejo entre los 15.
