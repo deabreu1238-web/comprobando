@@ -88,8 +88,19 @@ h1 b{font-weight:400;color:var(--wa)}
    Argentina celular: 549 + característica + número. Ej: 5491123456789 */
 const NUMEROS = [
 ];
-const MENSAJE = 'Hola! Vengo de la página 👋';   // texto que aparece escrito en el chat ('' para ninguno)
+const MENSAJE = 'Hola! Quiero mi beneficio!';   // texto que aparece escrito en el chat
+const PIXEL_ID = '';   // ID del Pixel de Meta (solo números, ej: '1234567890123456'). Vacío = sin pixel.
 /* =================================================== */
+
+// Pixel de Meta: PageView al entrar y Contact en cada click al botón.
+const pid = String(PIXEL_ID).replace(/\D/g, '');
+if (pid) {
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;
+  s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', pid); fbq('track', 'PageView');
+}
+const evento = () => { if (pid && window.fbq) fbq('track', 'Contact'); };
 
 const nums = NUMEROS.map(n => String(n).replace(/\D/g, '')).filter(n => n.length >= 8);
 const cta = document.getElementById('cta'), demo = document.getElementById('demo');
@@ -109,6 +120,7 @@ cta.addEventListener('click', e => {
     demo.hidden = false; clearTimeout(t); t = setTimeout(() => demo.hidden = true, 3200);
   } else {
     cta.href = url(nums[i % nums.length]);
+    evento();
   }
   i = (i + 1) % (nums.length || 15); guardar(i);
   setTimeout(preparar, 0);
