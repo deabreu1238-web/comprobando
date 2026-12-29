@@ -1,0 +1,17 @@
+FUNNEL VSL · AGENCIA PARA NEGOCIOS LOCALES
+
+1) Abrí index.html con el Bloc de notas y buscá "CONFIGURACIÓN". Completá:
+   - marca / bajada / metodo: el nombre de tu agencia y de tu método.
+   - whatsapp: tu número con 549 adelante (ej. 5491123456789).
+   - pixel: el ID de tu Pixel de Meta.
+   - video: el nombre del archivo .mp4 que subas a esta carpeta (ej. vsl.mp4)
+     o un link de YouTube (puede ser "no listado").
+   - casos: BORRÁ los 3 de ejemplo y poné tus casos reales (con permiso del cliente).
+     Las capturas van en una carpeta "casos" (ej. foto: 'casos/estetica.jpg').
+   - fundador: tu nombre, tu foto y tu historia (opcional).
+   - datos / cupos: solo números reales.
+2) Grabá el VSL con GUION-VSL.md.
+3) Subí la carpeta entera a https://app.netlify.com/drop
+
+PIXEL: manda PageView, Contact en cada click al WhatsApp y cuánto del video
+miraron (VSL_play, VSL_25, VSL_50, VSL_75, VSL_100) para armar públicos.
