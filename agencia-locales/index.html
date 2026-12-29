@@ -4,293 +4,347 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Llenazo · Crecimiento para tiendas online y negocios locales</title>
-<meta name="claude:search" content="Página de ventas en video de una agencia de marketing para tiendas online y negocios locales. Arriba se elige el tipo de negocio y cambia todo el texto; al lado un tablero de anuncios con botón para ver el video. Sigue con problemas típicos, el método en 4 pasos, casos, la oferta de un plan de crecimiento gratis, preguntas y un cierre. Diseño blanco con tipografía negra grande, bandas oscuras y acentos naranja.">
+<meta name="claude:search" content="Página de ventas en video (VSL) de una agencia de marketing para tiendas online y negocios locales. Fondo negro con resplandores coral, un celular animado con un anuncio y notificaciones de ventas y mensajes de WhatsApp, calculadora de rentabilidad, método en 4 pasos con mini pantallas, casos, oferta de plan gratis y preguntas. Se elige el tipo de negocio arriba y cambia todo el texto.">
 <meta name="description" content="Más ventas para tu tienda online o más clientes para tu negocio local, medidos en ganancia. Mirá el video y pedí tu plan de crecimiento gratis.">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#07080a">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#fff;--ink:#0d1015;--ink2:#3d4452;--mut:#6b7280;--line:#e7e8ec;--soft:#f4f5f7;--acc:#ff5b14;--acc2:#ffe9de;--dk:#0d1015;--dk2:#171b22;--dkl:#262c36;--wa:#25d366;--ok:#16a34a}
+:root{--bg:#07080a;--s1:#0e1014;--s2:#14171d;--s3:#1c2029;--ln:#ffffff14;--ln2:#ffffff24;--tx:#f5f6f8;--mu:#a1a7b3;--mu2:#6d7480;--a1:#ff6a3d;--a2:#ff3d7f;--grad:linear-gradient(100deg,#ff7a3d 0%,#ff3d7f 100%);--ok:#3ee08f;--wa:#25d366}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:84px}
-body{margin:0;color-scheme:light;background:var(--bg);color:var(--ink);font:400 17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;color-scheme:dark;background:var(--bg);color:var(--tx);font:400 17px/1.6 Geist,Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 .w{max-width:1200px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-section{padding-block:clamp(56px,8vw,112px)}
-h1,h2,h3,.disp{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.025em;margin:0}
-h1{font-weight:900;font-size:clamp(38px,5.6vw,68px);line-height:1.02}
-h2{font-weight:800;font-size:clamp(32px,4.4vw,52px);line-height:1.04;max-width:18ch}
-h3{font-weight:800;font-size:20px;line-height:1.2;letter-spacing:-.01em}
+section{padding-block:clamp(64px,9vw,128px);position:relative}
+h1,h2,h3{margin:0;font-weight:800;letter-spacing:-.035em}
+h1{font-size:clamp(40px,6.6vw,84px);line-height:.98}
+h2{font-size:clamp(34px,4.8vw,60px);line-height:1.02;max-width:17ch}
+h3{font-size:20px;line-height:1.2;letter-spacing:-.02em}
 p{margin:0}
-.lead{font-size:clamp(17px,1.7vw,20px);color:var(--ink2);max-width:56ch}
-.eyb{display:inline-block;font-weight:700;font-size:15px;color:var(--acc);margin-bottom:14px}
-.head{display:grid;gap:16px;margin-bottom:clamp(30px,4.5vw,56px)}
-.dark{background:var(--dk);color:#fff}.dark .lead{color:#b8bfcc}.dark .eyb{color:#ff8a57}
-/* nav */
-nav{position:sticky;top:0;z-index:8;background:#ffffffe8;backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.lead{font-size:clamp(17px,1.6vw,20px);color:var(--mu);max-width:58ch}
+.eyb{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14.5px;color:#ffb199;margin-bottom:16px}
+.eyb::before{content:"";width:18px;height:2px;background:var(--grad);border-radius:2px}
+.head{display:grid;gap:18px;margin-bottom:clamp(34px,5vw,64px)}
+.hl{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+section,header{overflow-x:clip;position:relative}
+.glow{position:absolute;pointer-events:none;border-radius:50%;filter:blur(80px);opacity:.55}
+.bar{background:var(--grad);color:#1a0b06;text-align:center;font-weight:700;font-size:14px;padding:8px 16px;padding-top:calc(env(safe-area-inset-top,0px) + 8px)}
+nav{position:sticky;top:0;z-index:10;background:#07080acc;backdrop-filter:saturate(1.5) blur(14px);border-bottom:1px solid var(--ln)}
 nav .w{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:66px}
-.logo{display:flex;align-items:center;gap:10px;font:900 21px/1 "Inter Tight";letter-spacing:-.03em;color:var(--ink);text-decoration:none}
-.logo i{width:30px;height:30px;border-radius:8px;background:var(--ink);display:grid;place-items:center}
-.nl{display:flex;gap:26px;font-weight:600;font-size:15px}
-.nl a{color:var(--ink2);text-decoration:none}.nl a:hover{color:var(--ink)}
-/* botones */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:58px;padding:0 26px;border-radius:14px;font:700 17px/1.1 Inter;text-decoration:none;border:0;cursor:pointer;transition:transform .15s,box-shadow .15s,background .15s;text-align:left}
-.btn:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
-.bp{background:var(--ink);color:#fff;box-shadow:0 14px 30px -14px #0d101599}
-.bp:hover{transform:translateY(-2px);box-shadow:0 20px 40px -16px #0d1015aa}
-.bp .ic{width:30px;height:30px;border-radius:50%;background:var(--wa);display:grid;place-items:center;flex:none}
-.bp .ic svg{width:18px;height:18px;color:#fff}
-.bs{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
-.bs:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
-.dark .bp{background:#fff;color:var(--ink)}
-.sm{min-height:44px;padding:0 16px;font-size:15px;border-radius:11px}
-/* selector de negocio */
-.seg{display:inline-flex;padding:5px;background:var(--soft);border-radius:14px;gap:4px;margin-bottom:22px}
-.seg button{border:0;background:transparent;font:700 15px/1 Inter;color:var(--ink2);padding:0 16px;min-height:44px;border-radius:10px;cursor:pointer;display:flex;align-items:center;gap:8px}
-.seg button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 2px #0002,0 4px 12px -4px #0002}
-.seg button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-/* hero */
-.hero{padding-top:clamp(28px,4.5vw,64px);padding-bottom:clamp(48px,6vw,88px)}
-.hg{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:clamp(28px,4vw,64px);align-items:center}
-.hero h1{margin-bottom:20px}
-.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
-.trust{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:20px;font-size:14.5px;color:var(--mut);list-style:none;padding:0}
-.trust li{display:flex;align-items:center;gap:7px}
-.trust li::before{content:"";width:16px;height:16px;border-radius:50%;background:var(--acc2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.2 2.2 4.8-4.8' fill='none' stroke='%23ff5b14' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
-/* tablero + video */
-.vsl{position:relative;border-radius:22px;background:var(--dk);color:#fff;padding:18px;box-shadow:0 40px 80px -30px #0d101566,0 0 0 1px #0d10150d;overflow:hidden}
-.vsl.playing{padding:0;background:#000}
-.vsl.playing>*:not(.player){display:none}
-.player{aspect-ratio:16/9;width:100%;display:block;background:#000}
-.player.v916{aspect-ratio:9/16;max-height:80vh;margin:0 auto}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:21px;letter-spacing:-.04em;color:var(--tx);text-decoration:none}
+.logo i{width:30px;height:30px;border-radius:9px;background:var(--grad);display:grid;place-items:center;box-shadow:0 6px 20px -6px #ff5b3d}
+.nl{display:flex;gap:28px;font-size:15px;font-weight:500}
+.nl a{color:var(--mu);text-decoration:none}.nl a:hover{color:var(--tx)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:60px;padding:0 28px;border-radius:999px;font:700 17px/1.1 Geist,sans-serif;text-decoration:none;border:0;cursor:pointer;transition:transform .18s,box-shadow .18s;color:#16080a;background:var(--grad);box-shadow:0 18px 50px -14px #ff4d5fbb,inset 0 1px 0 #ffffff55;text-align:left}
+.btn:hover{transform:translateY(-2px);box-shadow:0 24px 60px -14px #ff4d5fdd,inset 0 1px 0 #ffffff55}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.btn .ic{width:30px;height:30px;border-radius:50%;background:#0b0c0e;display:grid;place-items:center;flex:none}
+.btn .ic svg{width:17px;height:17px;color:var(--wa)}
+.sm{min-height:44px;padding:0 18px;font-size:15px}
+.seg{display:inline-flex;padding:5px;border-radius:999px;background:#ffffff0a;box-shadow:inset 0 0 0 1px var(--ln);gap:4px}
+.seg button{border:0;background:transparent;color:var(--mu);font:600 15px/1 Geist,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;cursor:pointer;display:flex;align-items:center;gap:8px;transition:background .2s,color .2s}
+.seg button[aria-pressed=true]{background:#fff;color:#0b0c0e}
+.seg button:focus-visible{outline:3px solid var(--a1);outline-offset:2px}
+.hero{padding-top:clamp(36px,5vw,72px);padding-bottom:clamp(40px,5vw,72px);text-align:center;overflow:hidden}
+.hero .seg{margin-bottom:26px}
+.hero h1{max-width:15ch;margin:0 auto}
+.hero .lead{margin:22px auto 0}
+.vsl{position:relative;max-width:1000px;margin:clamp(34px,4.5vw,56px) auto 0;border-radius:28px;padding:1px;background:linear-gradient(160deg,#ffffff38,#ffffff08 40%,#ff6a3d55);box-shadow:0 60px 120px -40px #ff3d7f55,0 30px 60px -30px #000}
+.stage{position:relative;border-radius:27px;overflow:hidden;aspect-ratio:16/9;background:radial-gradient(70% 90% at 70% 10%,#2a1220 0%,#0e1014 60%)}
+.stage.v916{aspect-ratio:9/16;max-height:82vh;margin:0 auto}
+.stage .grid{position:absolute;inset:0;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(70% 70% at 50% 50%,#000 30%,transparent 80%)}
+.scene{position:absolute;inset:0 0 15% 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;padding:4% 6%;gap:4%}
+.phone{justify-self:end;width:min(200px,52%);aspect-ratio:9/18.5;border-radius:34px;background:#0b0c0f;padding:9px;box-shadow:0 0 0 1.5px #ffffff22,0 40px 80px -20px #000,0 0 60px -10px #ff3d7f55;transform:rotate(-5deg);position:relative}
+.scr{width:100%;height:100%;border-radius:26px;overflow:hidden;background:#fff;color:#111;display:flex;flex-direction:column;font-size:11px;text-align:left}
+.scr .ig{display:flex;align-items:center;gap:6px;padding:9px 10px;font-weight:700}
+.scr .ig i{width:20px;height:20px;border-radius:50%;background:var(--grad);flex:none}
+.scr .ig small{display:block;font-weight:500;color:#777;font-size:9.5px}
+.scr .media{flex:1;position:relative;background:linear-gradient(160deg,#ffd9c7,#ff9a7a 55%,#ff6a8c);display:grid;place-items:center;overflow:hidden}
+.scr .media svg{width:78%}
+.scr .tagp{position:absolute;left:8px;bottom:8px;background:#fff;border-radius:8px;padding:5px 8px;font-weight:800;font-size:10.5px;box-shadow:0 4px 12px #0003}
+.scr .cta-ig{display:flex;justify-content:space-between;align-items:center;padding:9px 10px;background:#3d5afe;color:#fff;font-weight:700;font-size:11px}
+.scr .lk{padding:7px 10px 10px;color:#333;font-size:10px;line-height:1.35}
+.feed{position:relative;height:78%;width:100%;max-width:330px}
+.nt{position:absolute;left:0;right:0;display:flex;gap:11px;align-items:center;padding:12px 14px;border-radius:16px;background:#1a1d24e6;backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1px #ffffff1a,0 20px 40px -16px #000;text-align:left;opacity:0;transform:translateY(30px) scale(.96);transition:opacity .6s,transform .6s,top .6s}
+.nt.on{opacity:1}
+.nt b{display:block;font-size:13.5px;font-weight:700;color:#fff;line-height:1.25}
+.nt span{display:block;font-size:12.5px;color:var(--mu);line-height:1.3}
+.nt .ni{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;flex:none;font-weight:900;font-size:15px}
+.nt .tm{margin-left:auto;font-size:11px;color:var(--mu2);align-self:start;white-space:nowrap}
+.ilus{position:absolute;right:14px;bottom:10px;font-size:11.5px;color:var(--mu2)}
+.play{position:absolute;inset:0;border:0;background:linear-gradient(transparent 70%,#07080acc);cursor:pointer;display:grid;place-items:end center;padding:0 0 3.2%}
+.play>span{display:flex;align-items:center;gap:14px;background:#ffffffee;color:#0b0c0e;padding:12px 24px 12px 12px;border-radius:999px;font:800 17px/1.15 Geist,sans-serif;box-shadow:0 20px 60px -10px #000,0 0 0 8px #ffffff1a;transition:transform .18s;text-align:left}
+.play>span b{width:48px;height:48px;border-radius:50%;background:var(--grad);display:grid;place-items:center;flex:none}
+.play small{display:block;font:500 13px Geist,sans-serif;color:#555;margin-top:2px}
+.play:hover>span{transform:scale(1.04)}
+.play:focus-visible>span{outline:3px solid #fff;outline-offset:6px}
+.stage.playing>*:not(.player){display:none}
+.player{position:absolute;inset:0;background:#000}
 .player video,.player iframe{width:100%;height:100%;border:0;display:block}
-.tb-h{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13.5px;color:#8f98a8;margin-bottom:14px}
-.live{display:inline-flex;align-items:center;gap:6px;color:#86efac;font-weight:600}
-.live::before{content:"";width:7px;height:7px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 3px #22c55e33}
-.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.kpi{background:var(--dk2);border-radius:14px;padding:14px}
-.kpi span{display:block;font-size:13px;color:#8f98a8}
-.kpi b{display:block;font:800 clamp(21px,2.3vw,28px)/1.15 "Inter Tight";letter-spacing:-.02em;margin-top:4px;white-space:nowrap}
-.kpi em{font-style:normal;font-size:13px;font-weight:600;color:#86efac}
-.chart{background:var(--dk2);border-radius:14px;padding:14px;margin-top:10px}
-.chart .ct{display:flex;justify-content:space-between;font-size:13px;color:#8f98a8;margin-bottom:10px}
-.bars{display:flex;align-items:flex-end;gap:6px;height:110px}
-.bars i{flex:1;border-radius:6px 6px 3px 3px;background:linear-gradient(#ff7a3d,#ff5b14);opacity:.95}
-.bars i:nth-child(-n+5){background:var(--dkl)}
-.rows{display:grid;gap:6px;margin-top:10px}
-.row{display:flex;align-items:center;gap:10px;background:var(--dk2);border-radius:12px;padding:10px 12px;font-size:14px}
-.row .dot{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;flex:none;font-weight:800;font-size:12px}
-.row .t{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.row .v{font-weight:700;color:#fff;white-space:nowrap}
-.ejtag{position:absolute;right:18px;bottom:12px;font-size:12px;color:#6b7280}
-.playb{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(60% 50% at 50% 50%,#0d101599 0%,#0d101500 100%);border:0;cursor:pointer;padding:0}
-.playb>span{display:flex;align-items:center;gap:12px;background:#fff;color:var(--ink);font:800 17px/1 "Inter Tight";padding:12px 22px 12px 12px;border-radius:999px;box-shadow:0 20px 50px -10px #000c;transition:transform .15s}
-.playb b{width:44px;height:44px;border-radius:50%;background:var(--acc);display:grid;place-items:center}
-.playb:hover>span{transform:scale(1.04)}
-.playb:focus-visible>span{outline:3px solid var(--acc);outline-offset:4px}
-.pt{display:block;text-align:left}.playb small{display:block;font:500 13px/1.2 Inter;color:var(--mut);margin-top:3px}
-/* datos */
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.stats div{padding:26px clamp(12px,2vw,26px);border-left:1px solid var(--line)}
-.stats div:first-child{border-left:0}
-.stats b{display:block;font:900 clamp(30px,3.6vw,46px)/1 "Inter Tight";letter-spacing:-.03em}
-.stats span{display:block;margin-top:8px;font-size:15px;color:var(--mut)}
-/* dolores */
+.hcta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:32px}
+.trust{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px;margin:18px 0 0;padding:0;list-style:none;font-size:14.5px;color:var(--mu)}
+.trust li::before{content:"✓";color:var(--ok);font-weight:800;margin-right:7px}
+.mq{border-block:1px solid var(--ln);overflow:hidden;padding:18px 0;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.mq .tr{display:flex;gap:44px;width:max-content;animation:mq 40s linear infinite}
+.mq span{font-weight:700;font-size:18px;color:#ffffff55;white-space:nowrap;letter-spacing:-.01em;display:flex;align-items:center;gap:44px}
+.mq span::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--a1);opacity:.7}
+@keyframes mq{to{transform:translateX(-50%)}}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:40px}
+.stats div{background:var(--s1);border-radius:20px;padding:24px;box-shadow:inset 0 0 0 1px var(--ln)}
+.stats b{display:block;font-size:clamp(32px,3.8vw,48px);font-weight:900;letter-spacing:-.04em;line-height:1}
+.stats span{display:block;color:var(--mu);margin-top:8px;font-size:15px}
 .pains{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.pain{background:var(--soft);border-radius:18px;padding:22px 22px 24px;display:grid;gap:10px;align-content:start}
-.pain .x{width:34px;height:34px;border-radius:10px;background:#fff;display:grid;place-items:center;box-shadow:0 1px 2px #0001}
-.pain p{font:700 18px/1.35 "Inter Tight";letter-spacing:-.01em}
-.pain small{font-size:15px;color:var(--ink2);line-height:1.5}
-/* método */
+.pain{background:var(--s1);border-radius:22px;padding:26px;box-shadow:inset 0 0 0 1px var(--ln);display:grid;gap:10px;align-content:start;transition:box-shadow .2s,transform .2s}
+.pain:hover{box-shadow:inset 0 0 0 1px #ff6a3d66;transform:translateY(-2px)}
+.pain .q{font-size:13px;font-weight:700;color:#ff8a6a}
+.pain p{font-size:19px;font-weight:700;letter-spacing:-.02em;line-height:1.3}
+.pain small{color:var(--mu);font-size:15.5px;line-height:1.5}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;background:var(--s1);border-radius:28px;padding:clamp(18px,3vw,32px);box-shadow:inset 0 0 0 1px var(--ln)}
+.cin{display:grid;gap:22px;align-content:start;padding:clamp(4px,1vw,10px)}
+.fld label{display:flex;justify-content:space-between;gap:10px;font-weight:600;font-size:15px}
+.fld label output{font-weight:800;color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap}
+input[type=range]{width:100%;appearance:none;-webkit-appearance:none;height:6px;border-radius:6px;background:var(--s3);outline:0;margin:16px 0 6px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 0 0 6px #ff6a3d40;cursor:pointer}
+input[type=range]::-moz-range-thumb{width:26px;height:26px;border:0;border-radius:50%;background:#fff;box-shadow:0 0 0 6px #ff6a3d40;cursor:pointer}
+input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 6px #ff6a3d}
+.cout{background:var(--s2);border-radius:22px;padding:clamp(18px,2.4vw,28px);display:grid;gap:16px;align-content:start}
+.cout .big{font-size:clamp(40px,5vw,64px);font-weight:900;letter-spacing:-.045em;line-height:1;font-variant-numeric:tabular-nums}
+.cout .lbl{color:var(--mu);font-size:15px;margin-top:8px}
+.meter{height:12px;border-radius:12px;background:var(--s3);overflow:hidden;position:relative}
+.meter i{position:absolute;inset:0 auto 0 0;border-radius:12px;background:var(--grad);transition:width .3s}
+.crow{display:flex;justify-content:space-between;gap:10px;font-size:15px;border-top:1px solid var(--ln);padding-top:12px;margin-top:12px}
+.crow:first-child{margin-top:0}
+.crow b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.verd{border-radius:14px;padding:14px 16px;font-weight:600;font-size:15.5px}
+.verd.bad{background:#ff3d5f1f;color:#ffb3c1}.verd.good{background:#3ee08f1a;color:#a7f3cd}
+.fine{font-size:13px;color:var(--mu2)}
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.step{background:var(--dk2);border-radius:20px;padding:26px 22px;display:grid;gap:12px;align-content:start;position:relative}
-.step .n{font:900 15px/1 "Inter Tight";color:var(--ink);background:#ff8a57;width:34px;height:34px;border-radius:10px;display:grid;place-items:center}
-.step p{color:#b8bfcc;font-size:15.5px}
-.step ul{margin:4px 0 0;padding:0;list-style:none;display:grid;gap:6px;font-size:14.5px;color:#e5e7eb}
-.step li::before{content:"→ ";color:#ff8a57}
-/* por qué */
-.why{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.wc{border:1px solid var(--line);border-radius:18px;padding:24px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px}
-.wc .ico{width:44px;height:44px;border-radius:12px;background:var(--acc2);display:grid;place-items:center}
-.wc p{color:var(--ink2);margin-top:6px;font-size:16px}
-.vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
-.vs div{border-radius:18px;padding:22px 24px}
-.vs .old{background:var(--soft)}.vs .new{background:var(--ink);color:#fff}
-.vs h3{margin-bottom:12px;font-size:17px}
-.vs ul{margin:0;padding:0;list-style:none;display:grid;gap:9px;font-size:15.5px}
-.vs .old li{color:var(--ink2)}.vs .old li::before{content:"✕ ";color:#b42318;font-weight:800}
-.vs .new li::before{content:"✓ ";color:#ff8a57;font-weight:800}
-/* casos */
-.cases{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
+.step{background:var(--s1);border-radius:24px;box-shadow:inset 0 0 0 1px var(--ln);overflow:hidden;display:flex;flex-direction:column}
+.step .vis{height:150px;background:radial-gradient(80% 100% at 50% 0%,#ff6a3d22,transparent 70%),var(--s2);display:grid;place-items:center;border-bottom:1px solid var(--ln);position:relative;overflow:hidden}
+.step .bd{padding:22px;display:grid;gap:10px}
+.step .n{font-size:13px;font-weight:800;color:#ff8a6a}
+.step p{color:var(--mu);font-size:15.5px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.chips span{font-size:12.5px;font-weight:600;color:#d7dae0;background:#ffffff0d;border-radius:999px;padding:4px 10px}
+.gauge{width:130px;height:74px;position:relative}
+.gauge svg{width:100%;height:100%}
+.gauge b{position:absolute;left:0;right:0;bottom:-2px;text-align:center;font-size:17px;font-weight:900}
+.pipe{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700}
+.pipe span{background:var(--s3);border-radius:8px;padding:7px 8px;box-shadow:inset 0 0 0 1px var(--ln)}
+.pipe i{width:14px;height:2px;background:var(--grad);border-radius:2px}
+.cg{display:grid;grid-template-columns:repeat(4,30px);gap:6px}
+.cg i{height:44px;border-radius:7px;background:linear-gradient(160deg,#ffd9c7,#ff7a6a);opacity:.3}
+.cg i.k{opacity:1;box-shadow:0 0 0 2px #fff}
+.sc{display:flex;align-items:flex-end;gap:5px;height:86px}
+.sc i{width:14px;border-radius:5px 5px 2px 2px;background:var(--s3)}
+.sc i.g{background:var(--grad)}
+.vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.vs>div{border-radius:24px;padding:28px}
+.vs .old{background:var(--s1);box-shadow:inset 0 0 0 1px var(--ln)}
+.vs .new{background:linear-gradient(160deg,#ff6a3d26,#ff3d7f14);box-shadow:inset 0 0 0 1px #ff6a3d55}
+.vs h3{margin-bottom:16px}
+.vs ul{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+.vs li{display:flex;gap:12px;font-size:16px}
+.vs .old li{color:var(--mu)}
+.vs li::before{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:900;margin-top:2px}
+.vs .old li::before{content:"✕";background:#ff3d5f22;color:#ff8aa0}
+.vs .new li::before{content:"✓";background:#3ee08f22;color:var(--ok)}
+.why{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:12px}
+.why div{background:var(--s1);border-radius:20px;padding:22px;box-shadow:inset 0 0 0 1px var(--ln)}
+.why p{color:var(--mu);font-size:15px;margin-top:8px}
+.cases{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:2px}
 .cases::-webkit-scrollbar{display:none}
-.case{flex:0 0 min(380px,86%);scroll-snap-align:start;border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;background:#fff}
-.case img{width:100%;aspect-ratio:16/10;object-fit:cover;background:var(--soft)}
-.case .cb{padding:22px;display:grid;gap:10px}
-.case .rb{font-size:14px;font-weight:600;color:var(--mut)}
-.case .big{font:900 34px/1 "Inter Tight";letter-spacing:-.03em}
-.case .big small{display:block;font:600 15px/1.3 Inter;color:var(--ink2);letter-spacing:0;margin-top:6px}
-.case .how{font-size:15px;color:var(--ink2);border-top:1px solid var(--line);padding-top:12px}
-.ej{justify-self:start;font-size:12.5px;font-weight:700;background:#fff4c2;color:#7a5b00;border-radius:6px;padding:3px 8px}
-.cctl{display:flex;justify-content:space-between;align-items:center;margin-top:18px;gap:12px}
-.cctl .arr{display:flex;gap:8px}
-.cctl button{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--line);background:#fff;font-size:20px;cursor:pointer;color:var(--ink)}
-.cctl button:hover{border-color:var(--ink)}
-.cctl button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-/* oferta */
-.offer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
-.doc{background:#fff;color:var(--ink);border-radius:20px;padding:26px;box-shadow:0 30px 60px -30px #000c;transform:rotate(-1.2deg)}
-.doc .dh{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:14px}
-.doc .dh b{font:800 18px "Inter Tight"}
-.doc .dh span{font-size:13px;font-weight:700;background:var(--acc2);color:#b23c00;border-radius:999px;padding:4px 10px}
-.doc ol{margin:0;padding:0;list-style:none;counter-reset:d;display:grid;gap:12px}
-.doc li{counter-increment:d;display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;font-size:15.5px;color:var(--ink2)}
-.doc li::before{content:counter(d);width:28px;height:28px;border-radius:8px;background:var(--ink);color:#fff;font:800 13px/28px "Inter Tight";text-align:center}
-.doc li b{display:block;color:var(--ink);font-weight:700}
-.offer .lead{margin-top:18px}
-.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:28px 0}
-.flow div{background:var(--dk2);border-radius:14px;padding:16px}
-.flow b{display:block;font:800 13px "Inter Tight";color:#ff8a57;margin-bottom:6px}
-.flow span{font-size:15px;color:#e5e7eb}
-/* faq */
-.fq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,72px)}
-details{border-bottom:1px solid var(--line)}
-summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;font:700 18px/1.35 "Inter Tight";letter-spacing:-.01em;min-height:44px}
+.case{flex:0 0 min(400px,86%);scroll-snap-align:start;background:var(--s1);border-radius:24px;box-shadow:inset 0 0 0 1px var(--ln);overflow:hidden;display:flex;flex-direction:column}
+.case img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.case .cb{padding:26px;display:grid;gap:12px}
+.case .rb{font-size:14px;color:var(--mu);font-weight:600}
+.case .big{font-size:44px;font-weight:900;letter-spacing:-.045em;line-height:1}
+.case .big small{display:block;font-size:16px;font-weight:600;letter-spacing:-.01em;color:#ffb199;margin-top:10px}
+.case .how{color:var(--mu);font-size:15px;border-top:1px solid var(--ln);padding-top:14px}
+.ej{justify-self:start;font-size:12px;font-weight:800;background:#ffd84a;color:#2a2000;border-radius:6px;padding:3px 8px}
+.cctl{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
+.cctl button{width:50px;height:50px;border-radius:50%;border:0;background:#ffffff0d;box-shadow:inset 0 0 0 1px var(--ln2);color:#fff;font-size:20px;cursor:pointer}
+.cctl button:hover{background:#ffffff1a}
+.cctl button:focus-visible{outline:3px solid var(--a1);outline-offset:2px}
+.offer{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,5vw,72px);align-items:center;background:radial-gradient(60% 80% at 100% 0%,#ff6a3d30,transparent 60%),radial-gradient(50% 70% at 0% 100%,#ff3d7f22,transparent 60%),var(--s1);border-radius:32px;padding:clamp(22px,5vw,64px);box-shadow:inset 0 0 0 1px var(--ln)}
+.doc{background:#fbfbfc;color:#0b0c0e;border-radius:20px;padding:26px;box-shadow:0 40px 80px -30px #000;transform:rotate(1.5deg)}
+.doc .dh{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid #e6e7ea;padding-bottom:14px;margin-bottom:16px}
+.doc .dh b{font-size:17px;font-weight:800;letter-spacing:-.02em}
+.doc .dh span{font-size:12.5px;font-weight:800;color:#fff;background:#0b0c0e;border-radius:999px;padding:4px 11px}
+.doc ol{margin:0;padding:0;list-style:none;counter-reset:d;display:grid;gap:14px}
+.doc li{counter-increment:d;display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;font-size:15px;color:#555b66}
+.doc li::before{content:counter(d);width:30px;height:30px;border-radius:9px;background:var(--grad);color:#1a0b06;font-weight:900;font-size:14px;display:grid;place-items:center}
+.doc li b{display:block;color:#0b0c0e;font-weight:700}
+.doc .sig{margin-top:18px;padding-top:14px;border-top:1px dashed #d6d8dc;font-size:13px;color:#777;display:flex;justify-content:space-between}
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:28px 0 30px}
+.flow div{background:#ffffff0a;border-radius:16px;padding:16px;box-shadow:inset 0 0 0 1px var(--ln)}
+.flow b{display:block;font-size:13px;color:#ff8a6a;margin-bottom:6px}
+.flow span{font-size:15px;color:#e3e5e9;line-height:1.45;display:block}
+.fq{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,5vw,80px)}
+details{border-bottom:1px solid var(--ln)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0;font-size:18px;font-weight:700;letter-spacing:-.015em;min-height:44px}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"";width:22px;height:22px;flex:none;background:linear-gradient(var(--ink),var(--ink)) center/12px 2px no-repeat,linear-gradient(var(--ink),var(--ink)) center/2px 12px no-repeat;transition:transform .2s}
+summary::after{content:"";width:28px;height:28px;flex:none;border-radius:50%;background:linear-gradient(#fff,#fff) center/11px 2px no-repeat,linear-gradient(#fff,#fff) center/2px 11px no-repeat,#ffffff12;transition:transform .2s}
 details[open] summary::after{transform:rotate(45deg)}
-summary:focus-visible{outline:3px solid var(--acc);outline-offset:4px;border-radius:6px}
-details p{padding:0 0 20px;color:var(--ink2);max-width:62ch}
-/* final */
-.final{text-align:center}
-.final h2{margin:0 auto;max-width:20ch}
-.final .lead{margin:18px auto 0}
-.final .ctas{justify-content:center}
-footer{border-top:1px solid var(--line);padding-block:28px calc(env(safe-area-inset-bottom,0px) + 100px);font-size:14px;color:var(--mut)}
+summary:focus-visible{outline:3px solid var(--a1);outline-offset:4px;border-radius:8px}
+details p{padding:0 0 22px;color:var(--mu);max-width:62ch}
+.final{text-align:center;overflow:hidden}
+.final h2{margin:0 auto;max-width:18ch;font-size:clamp(38px,5.6vw,72px)}
+.final .lead{margin:20px auto 0}
+footer{border-top:1px solid var(--ln);padding-block:30px calc(env(safe-area-inset-bottom,0px) + 100px);color:var(--mu2);font-size:14px}
 footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
-/* barra fija */
-.stk{position:fixed;left:0;right:0;bottom:0;z-index:9;padding:10px max(16px,env(safe-area-inset-left,0px)) calc(env(safe-area-inset-bottom,0px) + 10px);background:#ffffffee;backdrop-filter:blur(10px);border-top:1px solid var(--line);display:none;transform:translateY(110%);transition:transform .25s}
+.stk{position:fixed;left:0;right:0;bottom:0;z-index:11;padding:10px max(16px,env(safe-area-inset-left,0px)) calc(env(safe-area-inset-bottom,0px) + 10px);background:#07080ae6;backdrop-filter:blur(12px);border-top:1px solid var(--ln);display:none;transform:translateY(110%);transition:transform .25s}
 .stk.on{transform:none}
 .stk .btn{width:100%;min-height:54px}
-/* modal */
-dialog{border:0;padding:0;border-radius:22px;width:min(520px,calc(100% - 24px));max-height:calc(100dvh - 24px);box-shadow:0 40px 100px -20px #000a;color:var(--ink)}
-dialog::backdrop{background:#0d1015a6;backdrop-filter:blur(3px)}
-.mf{padding:26px;display:grid;gap:18px}
+dialog{border:0;padding:0;border-radius:26px;width:min(540px,calc(100% - 24px));max-height:calc(100dvh - 24px);background:var(--s1);color:var(--tx);box-shadow:0 0 0 1px var(--ln2),0 50px 120px -20px #000}
+dialog::backdrop{background:#000000b3;backdrop-filter:blur(4px)}
+.mf{padding:28px;display:grid;gap:20px}
 .mh{display:flex;justify-content:space-between;align-items:start;gap:12px}
-.mh h3{font-size:24px}
-.mh p{color:var(--ink2);font-size:15px;margin-top:6px}
-.x{width:44px;height:44px;border-radius:12px;border:0;background:var(--soft);font-size:22px;cursor:pointer;flex:none}
-.q{display:grid;gap:8px;border:0;padding:0;margin:0}
-.q legend,.q label{font-weight:700;font-size:15px;margin-bottom:2px;padding:0}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips label{font-weight:600;font-size:15px;margin:0}
-.chips input{position:absolute;opacity:0;pointer-events:none}
-.chips span{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:11px;border:1.5px solid var(--line);cursor:pointer}
-.chips input:checked+span{border-color:var(--ink);background:var(--ink);color:#fff}
-.chips input:focus-visible+span{outline:3px solid var(--acc);outline-offset:2px}
-.q input[type=text]{font:500 16px Inter;min-height:48px;border:1.5px solid var(--line);border-radius:11px;padding:0 14px;width:100%}
-.q input[type=text]:focus{outline:3px solid var(--acc2);border-color:var(--acc)}
-.mfoot{display:grid;gap:10px}#qs{display:grid;gap:18px}
+.mh h3{font-size:25px}
+.mh p{color:var(--mu);font-size:15px;margin-top:6px}
+.prog{height:4px;border-radius:4px;background:var(--s3);overflow:hidden}.prog i{display:block;height:100%;width:0;background:var(--grad);transition:width .3s}
+.x{width:44px;height:44px;border-radius:50%;border:0;background:#ffffff12;color:#fff;font-size:22px;cursor:pointer;flex:none}
+#qs{display:grid;gap:20px}
+.qq{display:grid;gap:10px;border:0;padding:0;margin:0}
+.qq legend,.qq>label{font-weight:700;font-size:15.5px;padding:0;margin-bottom:10px}
+.ops{display:flex;flex-wrap:wrap;gap:8px}
+.ops label{margin:0}
+.ops input{position:absolute;opacity:0;pointer-events:none}
+.ops span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:#ffffff0a;box-shadow:inset 0 0 0 1px var(--ln2);cursor:pointer;font-weight:600;font-size:15px;transition:background .15s}
+.ops span:hover{background:#ffffff14}
+.ops input:checked+span{background:#fff;color:#0b0c0e;box-shadow:none}
+.ops input:focus-visible+span{outline:3px solid var(--a1);outline-offset:2px}
+.qq input[type=text]{font:500 16px Geist,sans-serif;min-height:50px;border:0;border-radius:14px;padding:0 16px;width:100%;background:#ffffff0a;color:#fff;box-shadow:inset 0 0 0 1px var(--ln2)}
+.qq input[type=text]:focus{outline:2px solid var(--a1)}
+.mfoot{display:grid;gap:8px}
 .mfoot .btn{width:100%}
-.skip{background:none;border:0;color:var(--mut);font:600 14.5px Inter;text-decoration:underline;cursor:pointer;min-height:44px}
-#aviso{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 92px);transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);background:var(--ink);color:#fff;font-weight:600;font-size:15px;padding:12px 18px;border-radius:12px;box-shadow:0 14px 30px #0005;z-index:20}
+.skip{background:none;border:0;color:var(--mu);font:600 14.5px Geist,sans-serif;text-decoration:underline;cursor:pointer;min-height:44px}
+#aviso{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 92px);transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);background:#fff;color:#0b0c0e;font-weight:600;font-size:15px;padding:13px 18px;border-radius:14px;box-shadow:0 14px 40px #000a;z-index:30}
 [hidden]{display:none!important}
-@media(max-width:1000px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.pains{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:860px){.hg,.offer,.fq{grid-template-columns:minmax(0,1fr)}.nl{display:none}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats div:nth-child(3){border-left:0}.stats div:nth-child(n+3){border-top:1px solid var(--line)}.doc{transform:none}}
-@media(max-width:640px){.pains,.steps,.why,.vs,.flow{grid-template-columns:minmax(0,1fr)}.ctas .btn{width:100%}.stk{display:block}.kpi b{font-size:20px}.seg{display:flex}.tg{display:none}.seg button{flex:1;justify-content:center;padding:0 10px}nav .bp{display:none}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media(max-width:1000px){.steps,.why{grid-template-columns:repeat(2,minmax(0,1fr))}.pains{grid-template-columns:repeat(2,minmax(0,1fr))}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){.calc,.offer,.fq,.vs{grid-template-columns:minmax(0,1fr)}.nl{display:none}.doc{transform:none}}
+@media(max-width:700px){
+ .stage{aspect-ratio:4/5}
+ .scene{grid-template-columns:minmax(0,1fr);padding:7% 7% 0;align-items:start;bottom:0}
+ .phone{justify-self:center;width:46%;transform:rotate(-4deg)}
+ .feed{position:absolute;left:6%;right:6%;bottom:5%;height:30%;max-width:none}
+ .play{place-items:start center;padding:40% 0 0;background:none}
+ .nt .tm{display:none}
+ .ilus{display:none}
+}
+@media(max-width:640px){.pains,.steps,.why,.flow,.stats{grid-template-columns:minmax(0,1fr)}.hcta .btn{width:100%}.stk{display:block}.seg{display:flex}.seg button{flex:1;justify-content:center;padding:0 10px;font-size:14.5px}.tg{display:none}nav .btn{display:none}.play>span{font-size:15px;padding:10px 18px 10px 10px}.play>span b{width:40px;height:40px}.nt{padding:10px 12px}.nt b{font-size:13px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
 
+<div class="bar" id="bar">Diagnóstico + plan de crecimiento a 90 días, gratis</div>
 <nav><div class="w">
- <a class="logo" href="#top"><i><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 13V7m4 6V3m4 10V8m4 5V5" stroke="#ff5b14" stroke-width="2.4" stroke-linecap="round"/></svg></i><span id="marca">Llenazo</span></a>
- <div class="nl"><a href="#metodo">Método</a><a href="#casos">Casos</a><a href="#plan">Plan gratis</a><a href="#preguntas">Preguntas</a></div>
- <button class="btn bp sm go" type="button">Pedir mi plan gratis</button>
+ <a class="logo" href="#top"><i><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 13V8m4 5V4m4 9V7m4 6V2" stroke="#1a0b06" stroke-width="2.6" stroke-linecap="round"/></svg></i><span id="marca">Llenazo</span></a>
+ <div class="nl"><a href="#calculadora">Calculadora</a><a href="#metodo">Método</a><a href="#casos">Casos</a><a href="#preguntas">Preguntas</a></div>
+ <button class="btn sm go" type="button">Pedir mi plan gratis</button>
 </div></nav>
 
-<header class="hero" id="top"><div class="w hg">
- <div>
+<header class="hero" id="top">
+ <div class="glow" style="width:640px;height:420px;background:#ff3d7f;left:50%;top:-120px;transform:translateX(-50%);opacity:.28"></div>
+ <div class="w" style="position:relative">
   <div class="seg" role="group" aria-label="Tipo de negocio">
-   <button type="button" data-seg="tienda" aria-pressed="true"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18l-1.5 9H6.2zM6 6 5 3H2m5 17a1 1 0 1 0 0-.01M18 20a1 1 0 1 0 0-.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span class="tg">Tengo </span>tienda online</span></button>
-   <button type="button" data-seg="local" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h18l-1.5-5h-15zM5 9v11h14V9M10 20v-5h4v5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span><span class="tg">Tengo </span>negocio local</span></button>
+   <button type="button" data-seg="tienda" aria-pressed="true"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18l-1.5 9H6.2zM6 6 5 3H2m5 17a1 1 0 1 0 0-.01M18 20a1 1 0 1 0 0-.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span class="tg">Tengo </span>tienda online</span></button>
+   <button type="button" data-seg="local" aria-pressed="false"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h18l-1.5-5h-15zM5 9v11h14V9M10 20v-5h4v5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span><span class="tg">Tengo </span>negocio local</span></button>
   </div>
   <h1 data-t="h1"></h1>
   <p class="lead" data-t="sub"></p>
-  <div class="ctas">
-   <button class="btn bp go" type="button"><span class="ic"><svg viewBox="0 0 32 32"><use href="#wa"/></svg></span>Quiero mi plan de crecimiento gratis</button>
-   <button class="btn bs" type="button" id="ver-video">Ver el video primero</button>
+
+  <div class="vsl" id="vsl"><div class="stage" id="stage">
+   <div class="grid"></div>
+   <div class="scene">
+    <div class="phone"><div class="scr">
+     <div class="ig"><i></i><span><span id="ig-n">tu.marca</span><small>Publicidad</small></span></div>
+     <div class="media" id="media"></div>
+     <div class="cta-ig"><span id="ig-cta">Comprar ahora</span><span>›</span></div>
+     <div class="lk" id="ig-tx"></div>
+    </div></div>
+    <div class="feed" id="feed"></div>
+   </div>
+   <span class="ilus">Escena ilustrativa</span>
+   <button class="play" id="play" type="button" aria-label="Ver el video"><span><b><svg width="16" height="18" viewBox="0 0 16 18" aria-hidden="true"><path d="M1 1l14 8-14 8z" fill="#1a0b06"/></svg></b><span>Mirá cómo lo hacemos<small data-t="vdur"></small></span></span></button>
+  </div></div>
+
+  <div class="hcta">
+   <button class="btn go" type="button"><span class="ic"><svg viewBox="0 0 32 32"><use href="#wa"/></svg></span>Quiero mi plan de crecimiento gratis</button>
   </div>
-  <ul class="trust"><li>Diagnóstico en una llamada</li><li>El plan es tuyo aunque no trabajemos juntos</li><li>Sin compromiso</li></ul>
+  <ul class="trust"><li>Gratis y sin compromiso</li><li>El plan es tuyo aunque no trabajemos juntos</li><li>Hablás con quien maneja tu cuenta</li></ul>
+  <div class="stats" id="stats" hidden></div>
  </div>
+</header>
 
- <div class="vsl" id="vsl">
-  <div class="tb-h"><span data-t="tbTitle"></span><span class="live">En vivo</span></div>
-  <div class="kpis" id="kpis"></div>
-  <div class="chart"><div class="ct"><span data-t="chartT"></span><span>30 días</span></div><div class="bars" id="bars"></div></div>
-  <div class="rows" id="rows"></div>
-  <span class="ejtag">Tablero de ejemplo</span>
-  <button class="playb" id="play" type="button" aria-label="Ver el video"><span><b><svg width="16" height="18" viewBox="0 0 16 18" aria-hidden="true"><path d="M1 1l14 8-14 8z" fill="#fff"/></svg></b><span class="pt">Mirá cómo lo hacemos<small data-t="vdur">Video de 6 minutos</small></span></span></button>
- </div>
-</div></header>
-
-<div class="w" id="stats-w" hidden><div class="stats" id="stats"></div></div>
+<div class="mq" aria-hidden="true"><div class="tr" id="mq"></div></div>
 
 <section id="dolor"><div class="w">
  <div class="head"><span class="eyb">Si te pasa esto, no es tu culpa</span><h2 data-t="painH"></h2><p class="lead" data-t="painS"></p></div>
  <div class="pains" id="pains"></div>
 </div></section>
 
-<section class="dark" id="metodo"><div class="w">
+<section id="calculadora" style="padding-top:0"><div class="w">
+ <div class="head"><span class="eyb">Hacé la cuenta</span><h2 data-t="calH"></h2><p class="lead" data-t="calS"></p></div>
+ <div class="calc" id="calc"></div>
+</div></section>
+
+<section id="metodo" style="padding-top:0">
+ <div class="glow" style="width:520px;height:380px;background:#ff6a3d;right:-160px;top:10%;opacity:.18"></div>
+ <div class="w" style="position:relative">
  <div class="head"><span class="eyb" id="metodo-nombre">Método Llenazo</span><h2 data-t="metH"></h2><p class="lead" data-t="metS"></p></div>
  <div class="steps" id="steps"></div>
 </div></section>
 
-<section><div class="w">
- <div class="head"><span class="eyb">Por qué trabajar con nosotros</span><h2>Una agencia que se mide como vos: por lo que entra a la caja.</h2></div>
+<section style="padding-top:0"><div class="w">
+ <div class="head"><span class="eyb">Por qué con nosotros</span><h2>Una agencia que se mide como vos: por lo que entra a la caja.</h2></div>
+ <div class="vs"><div class="old"><h3>Lo que ya probaste</h3><ul id="vs-old"></ul></div><div class="new"><h3>Cómo trabajamos</h3><ul id="vs-new"></ul></div></div>
  <div class="why" id="why"></div>
- <div class="vs">
-  <div class="old"><h3>Lo que ya probaste</h3><ul id="vs-old"></ul></div>
-  <div class="new"><h3>Cómo trabajamos</h3><ul id="vs-new"></ul></div>
- </div>
 </div></section>
 
-<section style="background:var(--soft)" id="casos"><div class="w">
+<section id="casos" style="padding-top:0"><div class="w">
  <div class="head"><span class="eyb">Casos</span><h2 data-t="casH"></h2></div>
  <div class="cases" id="cases" tabindex="0" aria-label="Casos"></div>
- <div class="cctl"><span class="lead" style="font-size:15px" id="cas-nota">Deslizá para ver más.</span><div class="arr"><button type="button" id="cprev" aria-label="Caso anterior">←</button><button type="button" id="cnext" aria-label="Caso siguiente">→</button></div></div>
+ <div class="cctl" id="cctl"><button type="button" id="cprev" aria-label="Caso anterior">←</button><button type="button" id="cnext" aria-label="Caso siguiente">→</button></div>
 </div></section>
 
-<section class="dark" id="plan"><div class="w offer">
+<section id="plan" style="padding-top:0"><div class="w"><div class="offer">
  <div>
   <span class="eyb">La oferta</span>
-  <h2>Tu plan de crecimiento a 90 días. Gratis.</h2>
-  <p class="lead">En una llamada miramos tu negocio en serio y te llevás un plan concreto. Si te sirve para hacerlo solo, perfecto. Si querés que lo ejecutemos nosotros, te decimos cómo y cuánto.</p>
+  <h2>Tu plan de crecimiento a 90 días. <span class="hl">Gratis.</span></h2>
+  <p class="lead" style="margin-top:18px">En una llamada miramos tu negocio en serio y te llevás un plan concreto. Si te sirve para hacerlo solo, perfecto. Si querés que lo ejecutemos nosotros, te decimos cómo y cuánto.</p>
   <div class="flow"><div><b>Paso 1</b><span>Tocás el botón y respondés 3 preguntas</span></div><div><b>Paso 2</b><span>Se abre WhatsApp y coordinamos la llamada</span></div><div><b>Paso 3</b><span>Te llevás el plan, trabajemos o no</span></div></div>
-  <button class="btn bp go" type="button"><span class="ic"><svg viewBox="0 0 32 32"><use href="#wa"/></svg></span>Quiero mi plan gratis</button>
-  <p class="lead" style="font-size:15px;margin-top:14px" id="cupos" hidden></p>
+  <button class="btn go" type="button"><span class="ic"><svg viewBox="0 0 32 32"><use href="#wa"/></svg></span>Quiero mi plan gratis</button>
+  <p class="lead" style="font-size:15px;margin-top:16px" id="cupos" hidden></p>
  </div>
- <div class="doc"><div class="dh"><b data-t="docT"></b><span>Gratis</span></div><ol id="doc"></ol></div>
-</div></section>
+ <div class="doc"><div class="dh"><b data-t="docT"></b><span>Gratis</span></div><ol id="doc"></ol><div class="sig"><span>Preparado para vos</span><span>90 días</span></div></div>
+</div></div></section>
 
-<section id="preguntas"><div class="w fq">
+<section id="preguntas" style="padding-top:0"><div class="w fq">
  <div class="head" style="align-content:start"><span class="eyb">Preguntas</span><h2>Lo que nos preguntan antes de arrancar</h2></div>
  <div id="faq"></div>
 </div></section>
 
-<section class="final" style="padding-top:0"><div class="w">
- <h2 data-t="finH"></h2>
- <p class="lead">Pedí tu plan de crecimiento gratis. En una llamada te decimos qué haríamos primero con tu negocio.</p>
- <div class="ctas"><button class="btn bp go" type="button"><span class="ic"><svg viewBox="0 0 32 32"><use href="#wa"/></svg></span>Quiero mi plan de crecimiento gratis</button></div>
-</div></section>
+<section class="final">
+ <div class="glow" style="width:700px;height:400px;background:#ff3d7f;left:50%;bottom:-200px;transform:translateX(-50%);opacity:.3"></div>
+ <div class="w" style="position:relative">
+  <h2 data-t="finH"></h2>
+  <p class="lead">Pedí tu plan de crecimiento gratis. En una llamada te decimos qué haríamos primero con tu negocio.</p>
+  <div class="hcta"><button class="btn go" type="button"><span class="ic"><svg viewBox="0 0 32 32"><use href="#wa"/></svg></span>Quiero mi plan de crecimiento gratis</button></div>
+ </div>
+</section>
 
 <footer><div class="w"><span id="pie"></span><span>Los resultados dependen de cada negocio, su producto, su oferta y su inversión.</span></div></footer>
 
-<div class="stk" id="stk"><button class="btn bp go" type="button"><span class="ic"><svg viewBox="0 0 32 32"><use href="#wa"/></svg></span>Pedir mi plan gratis</button></div>
+<div class="stk" id="stk"><button class="btn go" type="button"><span class="ic"><svg viewBox="0 0 32 32"><use href="#wa"/></svg></span>Pedir mi plan gratis</button></div>
 
 <dialog id="dlg" aria-labelledby="dlg-t">
  <form class="mf" id="fq" method="dialog">
   <div class="mh"><div><h3 id="dlg-t">3 preguntas y abrimos WhatsApp</h3><p>Así llegamos a la llamada con tu caso mirado. Tarda 20 segundos.</p></div><button class="x" type="button" id="cerrar" aria-label="Cerrar">×</button></div>
+  <div class="prog"><i id="prog"></i></div>
   <div id="qs"></div>
-  <div class="mfoot"><button class="btn bp" type="submit"><span class="ic"><svg viewBox="0 0 32 32"><use href="#wa"/></svg></span>Abrir WhatsApp</button><button class="skip" type="button" id="directo">Prefiero escribir directo</button></div>
+  <div class="mfoot"><button class="btn" type="submit"><span class="ic"><svg viewBox="0 0 32 32"><use href="#wa"/></svg></span>Abrir WhatsApp</button><button class="skip" type="button" id="directo">Prefiero escribir directo</button></div>
  </form>
 </dialog>
 <div id="aviso" hidden role="status"></div>
@@ -303,62 +357,61 @@ dialog::backdrop{background:#0d1015a6;backdrop-filter:blur(3px)}
 const CFG = {
   marca: 'Llenazo',
   metodo: 'Método Llenazo',
+  barra: 'Diagnóstico + plan de crecimiento a 90 días, gratis',
   whatsapp: '',            // con 549 adelante, sin + ni espacios. Ej: '5491123456789'
   pixel: '',               // ID del Pixel de Meta (solo números)
-  // Video por tipo de negocio: .mp4 en esta carpeta o link de YouTube. Formato '16:9' o '9:16'.
+  // Video por camino: .mp4 en esta carpeta o link de YouTube. Formato '16:9' o '9:16'.
   videoTienda: '', videoLocal: '', formato: '16:9',
   // Hasta 4 datos REALES de tu agencia. Ej: [['+40', 'marcas acompañadas'], ['5 años', 'en Meta Ads']]
   datos: [],
-  // Cupos reales por mes. 0 = no se muestra.
-  cupos: 0,
+  cupos: 0,                // cupos reales por mes; 0 = no se muestra
   // Casos reales con permiso. seg: 'tienda' o 'local'. foto: captura en la carpeta "casos".
   // ejemplo: true muestra la etiqueta EJEMPLO. Borrá estos y poné los tuyos.
   casos: [
-    { seg: 'tienda', rubro: 'Indumentaria · Tiendanube', antes: 'De $4,1M', despues: 'a $11,8M por mes', como: 'Fábrica de creativos + medición con API de conversiones.', foto: '', ejemplo: true },
-    { seg: 'tienda', rubro: 'Cosmética · Shopify', antes: 'Costo por compra', despues: '−38% en 6 semanas', como: 'Ofertas por paquete y testeo semanal de ganchos.', foto: '', ejemplo: true },
-    { seg: 'local', rubro: 'Estética · Zona Norte', antes: 'De 9 a 31', despues: 'turnos por semana', como: 'Oferta de primera sesión + anuncios a 5 km.', foto: '', ejemplo: true },
-    { seg: 'local', rubro: 'Gimnasio · Caballito', antes: '64 consultas', despues: 'en 14 días', como: 'Clase de prueba + respuestas armadas en WhatsApp.', foto: '', ejemplo: true }
+    { seg: 'tienda', rubro: 'Indumentaria · Tiendanube', titulo: '$4,1M → $11,8M', sub: 'facturación mensual en 4 meses', como: 'Fábrica de creativos + medición con API de conversiones.', foto: '', ejemplo: true },
+    { seg: 'tienda', rubro: 'Cosmética · Shopify', titulo: '−38%', sub: 'costo por compra en 6 semanas', como: 'Ofertas por paquete y testeo semanal de ganchos.', foto: '', ejemplo: true },
+    { seg: 'tienda', rubro: 'Mates y accesorios · Tiendanube', titulo: '+520', sub: 'pedidos en una semana de Hot Sale', como: 'Fecha planificada con 3 semanas de anticipación.', foto: '', ejemplo: true },
+    { seg: 'local', rubro: 'Estética · Zona Norte', titulo: '9 → 31', sub: 'turnos por semana', como: 'Oferta de primera sesión + anuncios a 5 km.', foto: '', ejemplo: true },
+    { seg: 'local', rubro: 'Gimnasio · Caballito', titulo: '64', sub: 'consultas en 14 días', como: 'Clase de prueba + respuestas armadas en WhatsApp.', foto: '', ejemplo: true }
   ]
 };
 /* =============================================================== */
 
 const T = {
   tienda: {
-    h1: 'Más ventas para tu tienda online. Medidas en ganancia, no en likes.',
-    sub: 'Contenido, anuncios en Meta y medición bien hecha, manejados por la persona que lleva tu cuenta. Mirá cómo lo hacemos y pedí tu plan de crecimiento gratis.',
-    tbTitle: 'Tienda · últimos 30 días', chartT: 'Ventas por día', vdur: 'Video de 6 minutos',
-    kpis: [['Ventas', '$18,4M', '+64%'], ['Costo por compra', '$6.900', '−31%'], ['ROAS', '4,1', '+1,2']],
-    rows: [['#1877f2', 'f', 'Campaña · Ganadores', '142 ventas'], ['#ff5b14', '▶', 'Testeo · 12 creativos nuevos', '3 ganadores'], ['#16a34a', '$', 'Ganancia después de pauta', '$7,2M']],
-    painH: 'Invertís cada mes más en anuncios y la ganancia no se mueve.',
-    painS: 'Es lo que más escuchamos de dueños de tiendas que ya venden. Si te identificás con dos o más, hablemos.',
+    h1: 'Escalamos tiendas online con anuncios que dejan ganancia.',
+    sub: 'Contenido, Meta Ads y medición bien hecha, manejados por la persona que lleva tu cuenta. Mirá cómo lo hacemos en 6 minutos.',
+    vdur: 'Video de 6 minutos',
+    ig: { n: 'tu.marca', cta: 'Comprar ahora', tx: '<b>tu.marca</b> El buzo que se agota cada temporada volvió. Envío gratis a todo el país.', prod: 'buzo', tag: '$48.900' },
+    feed: [['#ff6a3d', '$', 'Nueva venta · $48.900', 'Pedido #4821 · Tiendanube', 'ahora'], ['#7b8cff', 'f', 'Gancho 3 está ganando', 'Costo por compra −22% vs. ayer', '2 min'], ['#ff6a3d', '$', 'Nueva venta · $97.800', 'Pedido #4822 · 2 unidades', '4 min'], ['#3ee08f', '↑', 'Ganancia del día', 'Después de pauta y envíos', '9 min']],
+    mq: ['Indumentaria', 'Cosmética', 'Mates', 'Joyería', 'Calzado', 'Deco', 'Suplementos', 'Mascotas', 'Perfumes', 'Tiendanube', 'Shopify', 'Meta Ads'],
+    painH: 'Facturás más que nunca. Y a fin de mes te queda lo mismo.',
+    painS: 'Lo que más escuchamos de dueños de tiendas que ya venden. Si te identificás con dos, hablemos.',
     pains: [
-      ['Gastás más cada mes y la ganancia sigue igual', 'Sube la pauta, sube la facturación… y a fin de mes no queda más plata.'],
+      ['Gastás más cada mes y la ganancia no se mueve', 'Sube la pauta, sube la facturación… y a fin de mes no queda más plata.'],
       ['Tu agencia te reporta clics, no ventas', 'Informes llenos de alcance e impresiones que no te dicen si ganaste o perdiste.'],
-      ['Ya no confiás en el Administrador de anuncios', 'Meta dice una cosa, Tiendanube o Shopify otra, y nadie te explica cuál es la real.'],
-      ['Probás creativos a ciegas y ninguno levanta', 'Un video que funciona dos semanas y después no hay con qué reemplazarlo.'],
-      ['Llegás a Hot Sale y Black Friday improvisando', 'Ofertas, piezas y presupuesto armados el día anterior.'],
+      ['Ya no confiás en el Administrador de anuncios', 'Meta dice una cosa, tu tienda otra, y nadie te explica cuál es la real.'],
+      ['Un anuncio funciona dos semanas y se muere', 'Y después no hay con qué reemplazarlo. Volvés a empezar de cero.'],
+      ['Hot Sale y Black Friday, siempre improvisando', 'Ofertas, piezas y presupuesto armados el día anterior.'],
       ['Tu cuenta la maneja alguien que no conocés', 'Un junior rotando entre veinte clientes, sin tiempo para tu marca.']
     ],
+    calH: '¿Cuánto podés pagar por una venta sin perder plata?',
+    calS: 'Es el número que casi nadie calcula y el que decide si escalar te hace ganar o perder. Movelo con tus datos.',
     metH: 'Cuatro piezas que trabajan juntas. Por eso escala.',
     metS: 'La mayoría de las tiendas no tienen un problema de anuncios: tienen un problema de sistema. Si falta una pieza, la plata se escapa por ahí.',
     steps: [
-      ['El número que manda', 'Arrancamos por tus márgenes: cuánto podés pagar por una venta y seguir ganando. Ese número guía todo.', ['Margen por producto', 'Costo por compra objetivo', 'Ticket y recompra']],
-      ['Medición que no miente', 'Pixel, API de conversiones y UTM bien puestos. Sabés qué venta vino de qué anuncio.', ['Pixel + API de conversiones', 'Tablero en vivo', 'Ventas reales vs. Meta']],
-      ['Fábrica de creativos', 'De una jornada de grabación salen decenas de anuncios: ganchos, ofertas y cierres combinados.', ['Nuevos anuncios cada semana', 'Contenido con tu producto real', 'Ángulos según tu cliente']],
-      ['Escala con margen', 'Subimos lo que deja plata y apagamos lo que no, todos los días. Reunión semanal con números claros.', ['Optimización diaria', 'Fechas clave planificadas', 'Reporte de ganancia']]
+      ['El número que manda', 'Arrancamos por tus márgenes: cuánto podés pagar por una venta y seguir ganando. Ese número guía todo.', ['Margen por producto', 'Costo por compra máximo', 'Ticket y recompra'], 'gauge'],
+      ['Medición que no miente', 'Pixel, API de conversiones y UTM bien puestos. Sabés qué venta vino de qué anuncio.', ['Pixel + API', 'Tablero en vivo', 'Ventas reales vs. Meta'], 'pipe'],
+      ['Fábrica de creativos', 'De una jornada de grabación salen decenas de anuncios: ganchos, ofertas y cierres combinados.', ['Anuncios nuevos cada semana', 'Tu producto real', 'Ángulos por cliente'], 'grid'],
+      ['Escala con margen', 'Subimos lo que deja plata y apagamos lo que no, todos los días. Reunión semanal con números claros.', ['Optimización diaria', 'Fechas clave planificadas', 'Reporte de ganancia'], 'scale']
     ],
-    why: [
-      ['Hablás con quien maneja tu cuenta', 'Nada de pasar por tres personas. La persona que toma las decisiones es la que te contesta el WhatsApp.'],
-      ['Rentabilidad, no ROAS de vitrina', 'Un ROAS lindo con margen negativo no sirve. Medimos lo que queda después de la pauta.'],
-      ['Anuncios nuevos todas las semanas', 'El creativo es lo que más mueve la aguja hoy. Por eso tenemos un sistema para no quedarnos sin.'],
-      ['Números que entendés', 'Un tablero claro y una reunión semanal: qué se hizo, qué funcionó y qué sigue.']
-    ],
+    why: [['Hablás con quien maneja tu cuenta', 'La persona que decide es la que te contesta el WhatsApp.'], ['Rentabilidad, no ROAS de vitrina', 'Medimos lo que queda después de la pauta.'], ['Creativos todas las semanas', 'El anuncio es lo que más mueve la aguja hoy.'], ['Números que entendés', 'Tablero claro y reunión semanal.']],
     old: ['Reportes de alcance y clics', 'Un anuncio que se quema en dos semanas', 'Campañas armadas y abandonadas', 'Atención por mail a los tres días'],
-    nuevo: ['Reporte de ventas y ganancia', 'Creativos nuevos testeándose cada semana', 'Optimización diaria según tu margen', 'WhatsApp directo con quien maneja tu cuenta'],
+    nuevo: ['Reporte de ventas y ganancia real', 'Creativos nuevos testeándose cada semana', 'Optimización diaria según tu margen', 'WhatsApp directo con quien maneja tu cuenta'],
     casH: 'Tiendas que pasaron de vender a escalar con margen',
     docT: 'Plan de crecimiento · Tienda',
-    doc: [['Auditoría de tu cuenta y tu medición', 'Dónde se está yendo la plata hoy.'], ['Tu costo por compra objetivo', 'El número que cada anuncio tiene que respetar.'], ['3 ángulos de anuncio para testear', 'Con ganchos y ofertas pensados para tu producto.'], ['Hoja de ruta a 90 días', 'Qué hacer cada mes para escalar sin perder margen.']],
-    finH: 'Tu tienda ya vende. Hagamos que venda con margen todos los días.',
+    doc: [['Auditoría de tu cuenta y tu medición', 'Dónde se está yendo la plata hoy.'], ['Tu costo por compra máximo', 'El número que cada anuncio tiene que respetar.'], ['3 ángulos de anuncio para testear', 'Con ganchos y ofertas para tu producto.'], ['Hoja de ruta a 90 días', 'Qué hacer cada mes para escalar sin perder margen.']],
+    finH: 'Tu tienda ya vende. Hagamos que gane más cada mes.',
     preg: [
       { id: 'plataforma', t: '¿En qué plataforma está tu tienda?', o: ['Tiendanube', 'Shopify', 'Otra', 'Todavía no tengo'] },
       { id: 'factura', t: '¿Cuánto vende por mes?', o: ['Todavía no vendo', 'Hasta $5M', '$5M a $20M', 'Más de $20M'] },
@@ -367,13 +420,14 @@ const T = {
     msg: 'Hola! Tengo una tienda online y quiero mi plan de crecimiento gratis.'
   },
   local: {
-    h1: 'Que los vecinos de tu zona te escriban por WhatsApp todos los días.',
-    sub: 'Anuncios que solo ve la gente que vive cerca, un WhatsApp que convierte consultas en turnos y números claros cada semana. Mirá cómo lo hacemos y pedí tu plan gratis.',
-    tbTitle: 'Negocio local · últimos 30 días', chartT: 'Mensajes por día', vdur: 'Video de 5 minutos',
-    kpis: [['Mensajes', '412', '+138%'], ['Costo por mensaje', '$540', '−44%'], ['Turnos', '96', '+52']],
-    rows: [['#25d366', 'W', 'Consulta · "¿Tenés turno el jueves?"', 'hace 2 min'], ['#25d366', 'W', 'Consulta · "¿Cuánto sale la primera?"', 'hace 9 min'], ['#ff5b14', '⌖', 'Anuncios a 4 km del local', '12.300 vecinos']],
+    h1: 'Llenamos tu agenda con clientes de tu zona.',
+    sub: 'Anuncios que solo ve la gente que vive cerca, un WhatsApp que convierte consultas en turnos y números claros cada semana. Mirá cómo en 5 minutos.',
+    vdur: 'Video de 5 minutos',
+    ig: { n: 'tu.local', cta: 'Enviar mensaje', tx: '<b>tu.local</b> Primera sesión con descuento para vecinos de la zona. Escribinos y te damos turno esta semana.', prod: 'local', tag: 'A 900 m' },
+    feed: [['#25d366', 'W', '"¿Tenés turno el jueves?"', 'María · a 1,2 km', 'ahora'], ['#25d366', 'W', '"¿Cuánto sale la primera sesión?"', 'Lucas · a 800 m', '3 min'], ['#ff6a3d', '✓', 'Turno confirmado', 'Jueves 18:30 · María', '6 min'], ['#7b8cff', '⌖', 'Anuncio activo a 4 km', '12.300 vecinos alcanzados', '10 min']],
+    mq: ['Estética', 'Gimnasios', 'Odontología', 'Peluquerías', 'Inmobiliarias', 'Gastronomía', 'Talleres', 'Veterinarias', 'Kinesiología', 'Escuelas', 'WhatsApp', 'Meta Ads'],
     painH: 'Atendés bien, los que vienen vuelven. Pero dependés de la suerte.',
-    painS: 'Hay semanas llenas y semanas muertas. Si te identificás con dos o más, hablemos.',
+    painS: 'Hay semanas llenas y semanas muertas. Si te identificás con dos, hablemos.',
     pains: [
       ['Semanas llenas y semanas muertas', 'Nunca sabés cuántos clientes van a entrar la semana que viene.'],
       ['"Promocionaste" y te llegaron likes de lejos', 'Plata que se va en gente que nunca va a pisar tu local.'],
@@ -382,20 +436,17 @@ const T = {
       ['No sabés cuánto te cuesta un cliente', 'Ponés plata en anuncios sin saber si vuelve.'],
       ['Todo depende del boca en boca', 'Funciona, pero no lo controlás ni lo podés acelerar.']
     ],
+    calH: '¿Cuánto te cuesta de verdad un cliente nuevo?',
+    calS: 'Movelo con tus números y fijate si hoy cada cliente te deja plata o te la saca.',
     metH: 'Cuatro piezas que llenan tu agenda. Si falta una, se cae todo.',
     metS: 'Un negocio local no necesita "más presencia". Necesita que la gente de su zona le escriba hoy, y que alguien le conteste bien.',
     steps: [
-      ['La oferta del barrio', 'Una oferta de entrada que haga que el vecino te escriba hoy y no "algún día". Sin regalar tu negocio.', ['Primera visita o sesión', 'Pensada para tu margen', 'Fácil de entender']],
-      ['Anuncios solo para tu zona', 'Instagram y Facebook que ve únicamente la gente que vive o trabaja cerca tuyo.', ['Radio de pocos kilómetros', 'Grabado en tu local', 'Tu gente, tu cara']],
-      ['WhatsApp que vende', 'Respuestas armadas, etiquetas y seguimiento para que ninguna consulta se enfríe.', ['Guion de respuesta', 'Seguimiento a las 24 h', 'Consultas → turnos']],
-      ['Números sobre la mesa', 'Cada semana: cuántos mensajes entraron, cuántos fueron clientes y cuánto costó cada uno.', ['Costo por cliente', 'Reporte semanal', 'Ajustes cada semana']]
+      ['La oferta del barrio', 'Una oferta de entrada que haga que el vecino te escriba hoy y no "algún día". Sin regalar tu negocio.', ['Primera visita o sesión', 'Pensada para tu margen', 'Fácil de entender'], 'gauge'],
+      ['Anuncios solo para tu zona', 'Instagram y Facebook que ve únicamente la gente que vive o trabaja cerca tuyo.', ['Radio de pocos km', 'Grabado en tu local', 'Tu gente, tu cara'], 'pipe'],
+      ['WhatsApp que vende', 'Respuestas armadas, etiquetas y seguimiento para que ninguna consulta se enfríe.', ['Guion de respuesta', 'Seguimiento a las 24 h', 'Consultas → turnos'], 'grid'],
+      ['Números sobre la mesa', 'Cada semana: cuántos mensajes entraron, cuántos fueron clientes y cuánto costó cada uno.', ['Costo por cliente', 'Reporte semanal', 'Ajustes cada semana'], 'scale']
     ],
-    why: [
-      ['Hablás con quien maneja tu cuenta', 'La persona que hace tus anuncios es la que te contesta. Sin intermediarios.'],
-      ['Clientes, no seguidores', 'No medimos likes. Medimos mensajes, turnos y cuánto te costó cada cliente.'],
-      ['Pensado para tu zona', 'Anuncios que solo ve la gente que puede venir a tu local.'],
-      ['Números que entendés', 'Un reporte simple cada semana: qué entró, qué funcionó y qué ajustamos.']
-    ],
+    why: [['Hablás con quien maneja tu cuenta', 'La persona que hace tus anuncios es la que te contesta.'], ['Clientes, no seguidores', 'Medimos mensajes, turnos y costo por cliente.'], ['Pensado para tu zona', 'Anuncios que solo ve quien puede venir.'], ['Números que entendés', 'Un reporte simple cada semana.']],
     old: ['Posteos para "tener presencia"', 'Likes de gente que vive lejos', 'Mensajes sin responder', 'Nadie te dice cuánto costó un cliente'],
     nuevo: ['Anuncios para tu radio de clientes', 'Oferta de entrada que da ganas de escribir', 'WhatsApp con guion y seguimiento', 'Costo por cliente todas las semanas'],
     casH: 'Negocios de barrio que dejaron de depender de la suerte',
@@ -421,13 +472,12 @@ const FAQ = [
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const ICO = ['M12 3v18M3 12h18', 'M4 12l5 5L20 6', 'M12 2l3 7h7l-5.5 4 2 7-6.5-4.5L5.5 20l2-7L2 9h7z', 'M3 3v18h18M7 15l4-4 3 3 6-6'];
+const money = n => (n < 0 ? '−' : '') + '$' + Math.round(Math.abs(n)).toLocaleString('es-AR');
+const quieto = matchMedia('(prefers-reduced-motion:reduce)').matches;
 
-// Marca
-$('#marca').textContent = CFG.marca; $('#metodo-nombre').textContent = CFG.metodo;
+$('#marca').textContent = CFG.marca; $('#metodo-nombre').textContent = CFG.metodo; $('#bar').textContent = CFG.barra;
 $('#pie').textContent = CFG.marca + ' · Crecimiento para tiendas online y negocios locales';
 
-// Pixel
 const pid = String(CFG.pixel).replace(/\D/g, '');
 if (pid) {
   !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
@@ -436,56 +486,94 @@ if (pid) {
   fbq('init', pid); fbq('track', 'PageView');
 }
 const px = (tipo, ev, d) => { if (window.fbq) fbq(tipo, ev, d || {}); };
-
 const aviso = $('#aviso'); let ta;
 const avisar = t => { aviso.textContent = t; aviso.hidden = false; clearTimeout(ta); ta = setTimeout(() => aviso.hidden = true, 3800); };
 
-// Datos y cupos
-if (CFG.datos.length) { $('#stats-w').hidden = false; $('#stats').innerHTML = CFG.datos.slice(0, 4).map(([a, b]) => '<div><b>' + esc(a) + '</b><span>' + esc(b) + '</span></div>').join(''); }
+if (CFG.datos.length) { const s = $('#stats'); s.hidden = false; s.innerHTML = CFG.datos.slice(0, 4).map(([a, b]) => '<div><b>' + esc(a) + '</b><span>' + esc(b) + '</span></div>').join(''); }
 if (CFG.cupos > 0) { const c = $('#cupos'); c.hidden = false; c.textContent = 'Tomamos ' + CFG.cupos + ' negocios nuevos por mes para atender bien a cada uno.'; }
 $('#faq').innerHTML = FAQ.map(([q, a]) => '<details><summary>' + esc(q) + '</summary><p>' + esc(a) + '</p></details>').join('');
 
-// Render según el tipo de negocio
+const PROD = {
+  buzo: '<svg viewBox="0 0 200 200" aria-hidden="true"><ellipse cx="100" cy="180" rx="62" ry="8" fill="#0002"/><path d="M62 40l24-10q14 10 28 0l24 10 30 34-20 20-12-10v84H64V84L52 94 32 74z" fill="#1f2430"/><path d="M86 30q14 10 28 0l4 6q-18 14-36 0z" fill="#2c3342"/><path d="M64 150h72v14H64z" fill="#2c3342"/><path d="M82 96h36v22H82z" fill="#ff6a3d"/><path d="M62 40l24-10q14 10 28 0l24 10" fill="none" stroke="#ffffff22" stroke-width="2"/></svg>',
+  local: '<svg viewBox="0 0 200 200" aria-hidden="true"><ellipse cx="100" cy="182" rx="74" ry="7" fill="#0002"/><rect x="34" y="62" width="132" height="114" fill="#fff"/><path d="M28 62h144l-8 22H36z" fill="#1f2430"/><path d="M36 84q8 10 16 0q8 10 16 0q8 10 16 0q8 10 16 0q8 10 16 0q8 10 16 0q8 10 16 0q8 10 16 0z" fill="#1f2430"/><rect x="44" y="104" width="62" height="56" rx="3" fill="#bfe3ff"/><rect x="116" y="104" width="40" height="72" rx="3" fill="#1f2430"/><circle cx="148" cy="142" r="3" fill="#ffd84a"/><rect x="52" y="116" width="46" height="16" rx="3" fill="#ff3d7f"/><text x="75" y="128" text-anchor="middle" font-size="10" font-weight="800" fill="#fff" font-family="Geist,sans-serif">ABIERTO</text><rect x="58" y="40" width="84" height="16" rx="3" fill="#ff6a3d"/></svg>'
+};
+
+let fi = 0, ft;
+const feed = $('#feed');
+const pasoFeed = () => {
+  const n = [...feed.children]; const k = n.length; if (!k) return;
+  n.forEach((e, j) => { const pos = (j - fi + k) % k; const cnt = innerWidth < 700 ? 2 : 3; const vis = pos < cnt; e.classList.toggle('on', vis); e.style.top = (vis ? pos * (cnt === 2 ? 48 : 30) : 92) + '%'; e.style.zIndex = 5 - pos; e.style.transform = vis ? 'scale(' + (1 - pos * .03) + ')' : 'translateY(30px) scale(.96)'; e.style.opacity = vis ? 1 - pos * .22 : 0; });
+  fi = (fi + 1) % k;
+};
+
+const calcs = {
+  tienda: { f: [['ticket', 'Ticket promedio', 15000, 150000, 1000, 45000, money], ['margen', 'Margen bruto (sin envío ni pauta)', 10, 80, 1, 45, v => v + '%'], ['cpa', 'Lo que te cuesta hoy cada venta en anuncios', 2000, 60000, 500, 14000, money]],
+    run: v => { const max = v.ticket * v.margen / 100; const gan = max - v.cpa; return { big: money(max), lbl: 'es lo máximo que podés pagar por una venta sin perder plata', pct: Math.min(100, v.cpa / max * 100), rows: [['Margen por venta', money(max)], ['Pagás en anuncios por venta', money(v.cpa)], [gan >= 0 ? 'Te queda por venta' : 'Perdés por venta', money(Math.abs(gan))]], ok: gan >= 0, ver: gan >= 0 ? 'Cada venta te deja ' + money(gan) + '. Hay lugar para escalar: el plan te dice cuánto y cómo.' : 'Hoy cada venta te saca ' + money(-gan) + '. Escalar así es perder más rápido: hay que bajar el costo por compra o subir el ticket.' }; } },
+  local: { f: [['valor', 'Lo que te deja un cliente nuevo (primer mes)', 5000, 200000, 1000, 40000, money], ['msj', 'Costo por mensaje en anuncios', 100, 3000, 50, 700, money], ['conv', 'De cada 10 mensajes, ¿cuántos vienen?', 1, 10, 1, 3, v => v + ' de 10']],
+    run: v => { const cpc = v.msj / (v.conv / 10); const gan = v.valor - cpc; return { big: money(cpc), lbl: 'te cuesta hoy cada cliente nuevo', pct: Math.min(100, cpc / v.valor * 100), rows: [['Costo por mensaje', money(v.msj)], ['Mensajes que se vuelven clientes', v.conv * 10 + '%'], [gan >= 0 ? 'Te deja cada cliente' : 'Perdés por cliente', money(Math.abs(gan))]], ok: gan >= 0, ver: gan >= 0 ? 'Cada cliente nuevo te deja ' + money(gan) + '. Con un WhatsApp mejor respondido, ese número sube sin gastar más en anuncios.' : 'Cada cliente te cuesta más de lo que te deja. Primero hay que mejorar la oferta y la respuesta por WhatsApp.' }; } }
+};
+const pintarCalc = s => {
+  const c = calcs[s];
+  $('#calc').innerHTML = '<div class="cin">' + c.f.map(([id, l, mn, mx, st, df]) => '<div class="fld"><label for="c-' + id + '"><span>' + l + '</span><output id="o-' + id + '"></output></label><input type="range" id="c-' + id + '" min="' + mn + '" max="' + mx + '" step="' + st + '" value="' + df + '"></div>').join('') + '<p class="fine">Es una cuenta simple para orientarte, no una promesa de resultados.</p></div>' +
+    '<div class="cout"><div><div class="big" id="c-big"></div><p class="lbl" id="c-lbl"></p></div><div class="meter"><i id="c-m"></i></div><div id="c-rows"></div><div class="verd" id="c-ver"></div><button class="btn go" type="button" style="justify-self:start"><span class="ic"><svg viewBox="0 0 32 32"><use href="#wa"/></svg></span>Quiero el plan con mis números</button></div>';
+  const upd = () => {
+    const v = {}; c.f.forEach(([id, , , , , , fmt]) => { v[id] = +$('#c-' + id).value; $('#o-' + id).textContent = fmt(v[id]); });
+    const r = c.run(v); $('#c-big').textContent = r.big; $('#c-lbl').textContent = r.lbl; $('#c-m').style.width = r.pct + '%';
+    $('#c-rows').innerHTML = r.rows.map(([a, b]) => '<div class="crow"><span>' + a + '</span><b>' + b + '</b></div>').join('');
+    const ve = $('#c-ver'); ve.textContent = r.ver; ve.className = 'verd ' + (r.ok ? 'good' : 'bad');
+  };
+  c.f.forEach(([id]) => $('#c-' + id).addEventListener('input', upd)); upd();
+  $('#calc .go').addEventListener('click', abrir);
+};
+
+const VIS = {
+  gauge: '<div class="gauge"><svg viewBox="0 0 120 66"><defs><linearGradient id="gg"><stop offset="0" stop-color="#ff7a3d"/><stop offset="1" stop-color="#ff3d7f"/></linearGradient></defs><path d="M10 60a50 50 0 0 1 100 0" fill="none" stroke="#1c2029" stroke-width="12" stroke-linecap="round"/><path d="M10 60a50 50 0 0 1 82-38" fill="none" stroke="url(#gg)" stroke-width="12" stroke-linecap="round"/></svg><b>Tope</b></div>',
+  pipe: '<div class="pipe"><span>Anuncio</span><i></i><span>Pixel + API</span><i></i><span>Venta</span></div>',
+  grid: '<div class="cg">' + Array.from({ length: 8 }, (_, i) => '<i' + ([2, 5].includes(i) ? ' class="k"' : '') + '></i>').join('') + '</div>',
+  scale: '<div class="sc">' + [30, 38, 34, 46, 52, 60, 72, 86].map((h, i) => '<i' + (i > 3 ? ' class="g"' : '') + ' style="height:' + h + '%"></i>').join('') + '</div>'
+};
+
 let seg = 'tienda';
 const pintar = s => {
   seg = s; const t = T[s];
   $$('.seg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.seg === s));
   $$('[data-t]').forEach(e => { e.textContent = t[e.dataset.t]; });
-  $('#kpis').innerHTML = t.kpis.map(([a, b, c]) => '<div class="kpi"><span>' + a + '</span><b>' + b + '</b><em>' + c + '</em></div>').join('');
-  const alt = s === 'tienda' ? [38, 44, 41, 50, 47, 58, 63, 61, 72, 78, 74, 86, 92, 100] : [22, 30, 26, 35, 31, 48, 55, 52, 66, 71, 69, 82, 88, 100];
-  $('#bars').innerHTML = alt.map(h => '<i style="height:' + h + '%"></i>').join('');
-  $('#rows').innerHTML = t.rows.map(([c, l, a, b]) => '<div class="row"><span class="dot" style="background:' + c + '22;color:' + c + '">' + l + '</span><span class="t">' + a + '</span><span class="v">' + b + '</span></div>').join('');
-  $('#pains').innerHTML = t.pains.map(([a, b]) => '<div class="pain"><span class="x"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="#b42318" stroke-width="2.2" stroke-linecap="round"/></svg></span><p>' + a + '</p><small>' + b + '</small></div>').join('');
-  $('#steps').innerHTML = t.steps.map(([a, b, l], i) => '<div class="step"><span class="n">' + (i + 1) + '</span><h3>' + a + '</h3><p>' + b + '</p><ul>' + l.map(x => '<li>' + x + '</li>').join('') + '</ul></div>').join('');
-  $('#why').innerHTML = t.why.map(([a, b], i) => '<div class="wc"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="' + ICO[i] + '" fill="none" stroke="#ff5b14" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><h3>' + a + '</h3><p>' + b + '</p></div></div>').join('');
+  $('#ig-n').textContent = t.ig.n; $('#ig-cta').textContent = t.ig.cta; $('#ig-tx').innerHTML = t.ig.tx;
+  $('#media').innerHTML = PROD[t.ig.prod] + '<span class="tagp">' + t.ig.tag + '</span>';
+  feed.innerHTML = t.feed.map(([c, l, a, b, tm]) => '<div class="nt"><span class="ni" style="background:' + c + '26;color:' + c + '">' + l + '</span><div><b>' + a + '</b><span>' + b + '</span></div><span class="tm">' + tm + '</span></div>').join('');
+  fi = 0; clearInterval(ft); pasoFeed(); if (!quieto) ft = setInterval(pasoFeed, 2600);
+  const m = t.mq.map(x => '<span>' + x + '</span>').join(''); $('#mq').innerHTML = m + m;
+  $('#pains').innerHTML = t.pains.map(([a, b], i) => '<div class="pain"><span class="q">0' + (i + 1) + '</span><p>' + a + '</p><small>' + b + '</small></div>').join('');
+  $('#steps').innerHTML = t.steps.map(([a, b, l, v], i) => '<div class="step"><div class="vis">' + VIS[v] + '</div><div class="bd"><span class="n">Paso ' + (i + 1) + '</span><h3>' + a + '</h3><p>' + b + '</p><div class="chips">' + l.map(x => '<span>' + x + '</span>').join('') + '</div></div></div>').join('');
+  $('#why').innerHTML = t.why.map(([a, b]) => '<div><h3>' + a + '</h3><p>' + b + '</p></div>').join('');
   $('#vs-old').innerHTML = t.old.map(x => '<li>' + x + '</li>').join('');
   $('#vs-new').innerHTML = t.nuevo.map(x => '<li>' + x + '</li>').join('');
   $('#doc').innerHTML = t.doc.map(([a, b]) => '<li><span><b>' + a + '</b>' + b + '</span></li>').join('');
-  const cs = CFG.casos.filter(c => c && c.seg === s && (c.antes || c.despues));
+  const cs = CFG.casos.filter(c => c && c.seg === s && c.titulo);
   $('#cases').innerHTML = cs.length ? cs.map(c => '<article class="case">' + (c.foto ? '<img src="' + esc(c.foto) + '" alt="" loading="lazy">' : '') + '<div class="cb">' +
-    (c.ejemplo ? '<span class="ej">EJEMPLO · reemplazar por un caso real</span>' : '') + '<span class="rb">' + esc(c.rubro) + '</span><span class="big">' + esc(c.antes) + '<small>' + esc(c.despues) + '</small></span><p class="how">' + esc(c.como) + '</p></div></article>').join('')
+    (c.ejemplo ? '<span class="ej">EJEMPLO · reemplazar por un caso real</span>' : '') + '<span class="rb">' + esc(c.rubro) + '</span><span class="big">' + esc(c.titulo) + '<small>' + esc(c.sub) + '</small></span><p class="how">' + esc(c.como) + '</p></div></article>').join('')
     : '<p class="lead">Acá van tus casos reales con capturas.</p>';
-  $('.cctl .arr').hidden = cs.length < 2;
+  $('#cctl').hidden = cs.length < 2;
+  pintarCalc(s);
   try { if (location.hash !== '#' + s) history.replaceState(null, '', '#' + s); } catch {}
   resetVideo();
 };
 $$('.seg button').forEach(b => b.addEventListener('click', () => pintar(b.dataset.seg)));
 
-// Casos: flechas y teclado
 const cases = $('#cases');
 const mover = d => { const c = cases.firstElementChild; if (c) cases.scrollBy({ left: d * (c.getBoundingClientRect().width + 14), behavior: 'smooth' }); };
 $('#cprev').addEventListener('click', () => mover(-1)); $('#cnext').addEventListener('click', () => mover(1));
 cases.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); mover(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); mover(-1); } });
 
-// Video
-const vsl = $('#vsl'); const hitos = new Set();
-function resetVideo() { vsl.classList.remove('playing'); vsl.querySelector('.player')?.remove(); hitos.clear(); }
+const stage = $('#stage'); const hitos = new Set();
+function resetVideo() { stage.classList.remove('playing', 'v916'); stage.querySelector('.player')?.remove(); hitos.clear(); }
 const marcar = p => [25, 50, 75, 100].forEach(h => { if (p >= h - .5 && !hitos.has(h)) { hitos.add(h); px('trackCustom', 'VSL_' + h, { segmento: seg }); } });
-const play = () => {
+$('#play').addEventListener('click', () => {
   const src = seg === 'tienda' ? CFG.videoTienda : CFG.videoLocal;
   if (!src) { avisar('Concepto: acá va tu VSL. Grabalo con el guion y cargá el archivo en la configuración.'); return; }
   px('trackCustom', 'VSL_play', { segmento: seg });
-  const box = document.createElement('div'); box.className = 'player' + (CFG.formato === '9:16' ? ' v916' : '');
+  const box = document.createElement('div'); box.className = 'player';
+  if (CFG.formato === '9:16') stage.classList.add('v916');
   const yt = (src.match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/) || [])[1];
   if (yt) box.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + yt + '?autoplay=1&rel=0&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="Video"></iframe>';
   else {
@@ -494,25 +582,25 @@ const play = () => {
     v.addEventListener('ended', () => { marcar(100); abrir(); });
     box.appendChild(v); setTimeout(() => v.play().catch(() => {}), 0);
   }
-  vsl.appendChild(box); vsl.classList.add('playing');
-};
-$('#play').addEventListener('click', play);
-$('#ver-video').addEventListener('click', () => { vsl.scrollIntoView({ behavior: 'smooth', block: 'center' }); play(); });
+  stage.appendChild(box); stage.classList.add('playing');
+});
 
-// Pre-calificación + WhatsApp
 const dlg = $('#dlg'), num = String(CFG.whatsapp).replace(/\D/g, '');
-const abrir = () => {
+function abrir() {
   const t = T[seg];
   $('#qs').innerHTML = t.preg.map(q => q.o
-    ? '<fieldset class="q"><legend>' + q.t + '</legend><div class="chips">' + q.o.map((o, i) => '<label><input type="radio" name="' + q.id + '" value="' + o + '"' + (i ? '' : '') + '><span>' + o + '</span></label>').join('') + '</div></fieldset>'
-    : '<div class="q"><label for="q-' + q.id + '">' + q.t + '</label><input type="text" id="q-' + q.id + '" name="' + q.id + '" placeholder="' + q.txt + '" autocomplete="off"></div>').join('') ;
+    ? '<fieldset class="qq"><legend>' + q.t + '</legend><div class="ops">' + q.o.map(o => '<label><input type="radio" name="' + q.id + '" value="' + o + '"><span>' + o + '</span></label>').join('') + '</div></fieldset>'
+    : '<div class="qq"><label for="q-' + q.id + '">' + q.t + '</label><input type="text" id="q-' + q.id + '" name="' + q.id + '" placeholder="' + q.txt + '" autocomplete="off"></div>').join('');
+  const prog = () => { const fd = new FormData($('#fq')); const n = t.preg.filter(q => String(fd.get(q.id) || '').trim()).length; $('#prog').style.width = n / t.preg.length * 100 + '%'; };
+  $('#qs').oninput = prog; $('#qs').onchange = prog; prog();
   dlg.showModal(); px('trackCustom', 'AbrioFormulario', { segmento: seg });
-};
+}
 let ult = 0;
 const irWA = conDatos => {
   const t = T[seg]; let m = t.msg;
   if (conDatos) {
-    const fd = new FormData($('#fq')); const extra = t.preg.map(q => { const v = String(fd.get(q.id) || '').trim(); return v ? '• ' + q.t.replace(/^¿|\?$/g, '') + ': ' + v : ''; }).filter(Boolean);
+    const fd = new FormData($('#fq'));
+    const extra = t.preg.map(q => { const v = String(fd.get(q.id) || '').trim(); return v ? '• ' + q.t.replace(/^¿|\?$/g, '') + ': ' + v : ''; }).filter(Boolean);
     if (extra.length) m += '\n\n' + extra.join('\n');
   }
   dlg.close();
@@ -526,12 +614,10 @@ $('#directo').addEventListener('click', () => irWA(false));
 $('#cerrar').addEventListener('click', () => dlg.close());
 dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
 
-// Barra fija en celular
 const stk = $('#stk');
 const io = new IntersectionObserver(([e]) => stk.classList.toggle('on', !e.isIntersecting && e.boundingClientRect.top < 0));
-io.observe($('.hero .ctas'));
+io.observe($('.hero .hcta'));
 
-// Arranque: #local o #tienda en el link elige la versión (sirve para anuncios separados)
 pintar(location.hash === '#local' ? 'local' : 'tienda');
 addEventListener('hashchange', () => { const h = location.hash.slice(1); if ((h === 'local' || h === 'tienda') && h !== seg) pintar(h); });
 }
