@@ -1,109 +1,129 @@
-# Guion del VSL · Agencia para negocios locales
+# Guiones del VSL · dos versiones
 
-**Duración:** 5 a 6 minutos. **Formato:** a cámara, vertical 9:16 para el celu y horizontal 16:9 para la compu (se graban las dos o se recorta).
-**Objetivo único:** que el dueño del negocio toque "Quiero mi diagnóstico gratis" y te escriba por WhatsApp.
-**Regla:** todo lo que va entre [CORCHETES] lo completás con TUS datos reales. Si no tenés el dato, se saca la frase. No se inventan números.
+La página tiene dos caminos (Tienda online / Negocio local), y cada uno tiene su video.
+Lo que va entre [CORCHETES] lo completás con TUS datos reales. Si no tenés el dato, sacá la frase: no se inventan números.
 
-Estructura: gancho → para quién es → el problema real → por qué lo que probó no funcionó → el método (mecanismo propio) → prueba → qué pasa cuando escribís → para quién NO es → llamado a la acción.
+**Estructura de los dos:** gancho con dolor concreto → "no es tu culpa" → el error que nadie te dice → el método (las 4 piezas) → prueba → la oferta (plan gratis) → para quién no es → llamado a la acción.
+**Regla de oro:** cada bloque termina con una frase que abre el siguiente ("y acá está lo que nadie te dice…"). Así no se van.
 
 ---
 
-## 1. Gancho (0:00 – 0:20)
+# VERSIÓN A · Tienda online (6 min)
 
-> Si tenés un negocio en [ZONA / CIUDAD] y hay días que el local está vacío o la agenda tiene huecos, quedate 5 minutos.
-> Te voy a mostrar exactamente cómo hacemos para que los vecinos de tu zona te escriban por WhatsApp todos los días, y vas a poder ver si sirve para tu negocio antes de poner un peso.
+## 1. Gancho (0:00 – 0:25)
+> Si tenés una tienda online que ya vende, y cada mes le metés más plata a los anuncios pero a fin de mes no te queda más ganancia, este video es para vos.
+> En los próximos 6 minutos te muestro por qué pasa eso, y el sistema que usamos para que una tienda escale sin perder margen.
 
-**En pantalla:** "¿Tu local tiene días vacíos?" → "Mirá esto antes de pagar otra campaña".
-**Toma:** vos a cámara, primer plano, sin música las primeras 3 segundos (el silencio retiene).
+**En pantalla:** "¿Facturás más pero ganás lo mismo?" · **Toma:** vos a cámara, plano corto, primeras 3 s sin música.
 
-## 2. Para quién es (0:20 – 0:40)
+## 2. No es tu culpa (0:25 – 1:00)
+> Esto no te pasa porque tu producto sea malo ni porque Meta "ya no funcione".
+> Te pasa porque a la mayoría de las tiendas les vendieron anuncios, cuando lo que necesitaban era un sistema.
+> Te armaron campañas, te mandan un reporte con clics e impresiones, y nadie te dice lo único que importa: ¿cuánto ganaste después de pagar la pauta?
 
-> Esto es para dueños de negocios que atienden gente de su zona: [EJEMPLOS DE TUS RUBROS: estéticas, gimnasios, consultorios, inmobiliarias, gastronomía, talleres].
-> Si tu cliente vive a 10, 15 cuadras o a pocos kilómetros, este video es para vos.
+**En pantalla:** captura de un reporte lleno de métricas, tachado → "¿Y la ganancia?"
 
-**En pantalla:** íconos de los rubros + "Si tu cliente vive cerca, es para vos".
+## 3. El error que nadie te dice (1:00 – 1:40)
+> El error número uno que vemos en tiendas de [Tiendanube / Shopify] es este: escalan mirando el ROAS de Meta, sin saber cuánto pueden pagar por una venta.
+> Ejemplo: si tu margen por venta es de $10.000 y Meta te consigue ventas a $12.000, cuanto más escalás, más plata perdés. Y el ROAS en el panel te puede parecer lindo igual.
+> El segundo error: un solo anuncio que funciona dos semanas y después no hay con qué reemplazarlo.
 
-## 3. El problema real (0:40 – 1:30)
+**En pantalla:** cuenta simple: margen $10.000 vs. costo por compra $12.000 → "perdés $2.000 por venta" (es un ejemplo, decilo así).
 
-> La mayoría de los negocios locales no tienen un problema de calidad. Atienden bien, el producto es bueno, los que vienen vuelven.
-> El problema es que dependen del boca en boca y de la suerte. Hay semanas buenas y semanas muertas, y nunca sabés cuál te va a tocar.
-> Y cuando por fin te animás a hacer publicidad, pasa una de estas tres cosas:
-> uno, el sobrino o el community te sube posteos lindos pero no entra nadie;
-> dos, ponés plata en "promocionar publicación", te llegan likes de gente que vive a 800 kilómetros;
-> tres, te llegan mensajes, pero nadie contesta a tiempo y esos clientes se van con la competencia.
-
-**En pantalla:** los 3 errores numerados apareciendo de a uno.
-
-## 4. Por qué lo que probaste no funcionó (1:30 – 2:00)
-
-> No es que la publicidad no sirva para tu rubro. Es que la publicidad sola no alcanza.
-> Un negocio local necesita cuatro piezas trabajando juntas: una oferta que dé ganas de escribir, anuncios que le lleguen solo a la gente de tu zona, un WhatsApp que conteste rápido y bien, y números claros para saber cuánto te cuesta cada cliente.
-> Si falta una, se cae todo. Y casi nadie te arma las cuatro.
-
-**En pantalla:** 4 piezas de rompecabezas; se cae una y se desarma.
-
-## 5. El método (2:00 – 3:15) — el mecanismo propio
-
-> Nosotros trabajamos con un sistema de 4 pasos que llamamos [NOMBRE DEL MÉTODO, ej: "Método Local Lleno"]:
+## 4. El método (1:40 – 3:20)
+> Por eso trabajamos con [NOMBRE DEL MÉTODO], que son cuatro piezas trabajando juntas:
 >
-> **Paso 1 · La oferta del barrio.** Armamos con vos una oferta de entrada que haga que el vecino quiera escribirte hoy y no "algún día". No es regalar el negocio: es darle una razón para probarte.
+> **Uno: el número que manda.** Antes de tocar un anuncio, calculamos con vos cuánto podés pagar por una venta y seguir ganando. Ese número guía todas las decisiones.
 >
-> **Paso 2 · Anuncios solo para tu zona.** Hacemos anuncios en Instagram y Facebook que ve únicamente la gente que vive o trabaja cerca tuyo. Grabamos con tu celular, en tu local, con tu gente: eso es lo que más funciona en negocios locales.
+> **Dos: medición que no miente.** Pixel, API de conversiones y UTM bien configurados. Así sabés qué venta vino de qué anuncio, y Meta aprende con datos limpios.
 >
-> **Paso 3 · WhatsApp que vende.** Cada anuncio termina en tu WhatsApp. Te dejamos respuestas armadas, etiquetas y un seguimiento para que ningún mensaje se pierda y cada consulta tenga más chances de convertirse en turno o en visita.
+> **Tres: fábrica de creativos.** De una jornada de grabación sacamos decenas de anuncios: combinamos ganchos, ofertas y cierres distintos. Cada semana hay anuncios nuevos para probar, y nunca te quedás sin qué escalar.
 >
-> **Paso 4 · Números sobre la mesa.** Cada semana sabés cuántos mensajes entraron, cuántos se convirtieron en clientes y cuánto te costó cada uno. Sin vueltas y sin métricas raras.
+> **Cuatro: escala con margen.** Todos los días subimos lo que deja plata y apagamos lo que no. Y cada semana te mostramos un tablero con ventas, costo por compra y ganancia. En tu idioma.
 
-**En pantalla:** cada paso con su número grande y una imagen real del trabajo (captura de anuncio, captura de WhatsApp ordenado, captura del reporte).
+**En pantalla:** las 4 piezas encastrando; en cada una, una captura real (tablero, Administrador de eventos, carpeta de creativos, reporte).
 
-## 6. Prueba (3:15 – 4:00)
+## 5. Prueba (3:20 – 4:15)
+> No te pido que me creas. Mirá lo que pasó con algunas tiendas con las que trabajamos:
+> [CASO 1: rubro · plataforma · de cuánto a cuánto · en cuánto tiempo · qué cambiamos]
+> [CASO 2]
+> [CASO 3]
+> Los números los ves en las capturas que están en la página, debajo del video.
 
-> No te pido que me creas a mí. Mirá lo que pasó con algunos negocios con los que trabajamos:
-> [CASO 1: rubro + zona + qué tenían antes + qué tienen ahora + en cuánto tiempo. Ej. formato: "Una estética en (zona) pasó de (X) a (Y) turnos por semana en (Z) semanas."]
-> [CASO 2: ídem]
-> [CASO 3: ídem]
-> Esos números son reales y los ves en las capturas que están debajo de este video.
+**En pantalla:** capturas reales (Tiendanube/Shopify o Administrador de anuncios), con datos sensibles tapados y permiso del cliente.
 
-**En pantalla:** captura real de cada caso (con permiso del cliente, datos sensibles tapados).
-**Importante:** solo casos que puedas mostrar. Si un cliente no quiere aparecer, decí el rubro sin el nombre.
+## 6. La oferta (4:15 – 5:10)
+> Te propongo esto: tocá el botón que está debajo del video. Respondés 3 preguntas, se abre WhatsApp y coordinamos una llamada.
+> En esa llamada te armamos tu plan de crecimiento a 90 días: auditoría de tu cuenta y tu medición, tu costo por compra objetivo, 3 ángulos de anuncio para testear y qué hacer cada mes.
+> Es gratis, y el plan es tuyo aunque no trabajemos juntos. Si te sirve para hacerlo solo, perfecto. Si querés que lo ejecutemos nosotros, te decimos cómo y cuánto.
 
-## 7. Qué pasa cuando nos escribís (4:00 – 4:40)
+**En pantalla:** el documento "Plan de crecimiento" con sus 4 puntos.
 
-> Si tocás el botón que está abajo del video, se abre nuestro WhatsApp con un mensaje ya escrito.
-> Te hacemos 3 o 4 preguntas sobre tu negocio, miramos tu Instagram y tu zona, y te decimos con honestidad si podemos ayudarte y qué haríamos primero.
-> El diagnóstico es gratis y sin compromiso. Si no vemos que tu negocio pueda crecer con esto, te lo decimos.
+## 7. Para quién no es (5:10 – 5:35)
+> Esto no es para vos si todavía no validaste tu producto, si buscás resultados mágicos sin invertir, o si no podés despachar más pedidos de los que despachás hoy.
+> [Si es real: Tomamos X tiendas nuevas por mes para poder trabajar bien cada cuenta.]
 
-**En pantalla:** 3 pasos: "Escribís" → "Miramos tu negocio" → "Te decimos qué haríamos".
-
-## 8. Para quién NO es (4:40 – 5:05)
-
-> Esto no es para vos si buscás algo mágico sin mover nada, si no podés atender más clientes de los que ya tenés, o si no estás dispuesto a responder los mensajes que entren.
-> Trabajamos con [CANTIDAD REAL] negocios por mes para poder atender bien a cada uno.
-
-**En pantalla:** "No es para vos si…" con 3 puntos.
-(Si no tenés un límite real de cupos, sacá la última frase.)
-
-## 9. Llamado a la acción (5:05 – 5:30)
-
-> Si tu negocio atiende gente de tu zona y querés dejar de depender de la suerte, tocá el botón verde que está abajo de este video y escribinos "Quiero mi diagnóstico".
-> En [TIEMPO REAL DE RESPUESTA, ej. "el día"] te respondemos y vemos juntos qué haríamos con tu negocio.
+## 8. Llamado a la acción (5:35 – 6:00)
+> Si tu tienda ya vende y querés que escale con margen, tocá el botón de abajo y pedí tu plan.
 > Te espero del otro lado.
 
-**En pantalla:** flecha hacia abajo + "Tocá el botón verde ↓".
+**En pantalla:** "Tocá el botón ↓ Quiero mi plan de crecimiento gratis".
 
 ---
 
-## Tips de grabación
+# VERSIÓN B · Negocio local (5 min)
 
-- **Luz:** de frente, ventana o aro de luz. Nada de contraluz.
-- **Audio:** micrófono corbatero (es lo que más se nota). Sin eco.
-- **Ritmo:** cortes cada 3 a 6 segundos, subtítulos grandes quemados en el video (la mayoría lo mira sin sonido al principio).
-- **Ropa y lugar:** como vas a ver al cliente. Si podés, grabá algún tramo en un local de un cliente real (con permiso).
-- **Primer fotograma:** que sea tu cara con el texto "¿Tu local tiene días vacíos?". Es la portada del video.
-- **Exportá dos versiones:** vertical 9:16 (celu) y horizontal 16:9 (compu), MP4 H.264, menos de 50 MB cada una.
+## 1. Gancho (0:00 – 0:20)
+> Si tenés un negocio en [ZONA] y hay semanas que el local explota y semanas que no entra nadie, quedate 5 minutos.
+> Te muestro cómo hacemos para que los vecinos de tu zona te escriban por WhatsApp todos los días.
 
-## Anuncios para llevar tráfico al VSL (3 ganchos para testear)
+**En pantalla:** "¿Semanas llenas y semanas muertas?"
 
-1. "Si tenés un local en [ZONA] y hay días que no entra nadie, mirá esto."
-2. "El error que hace que tus anuncios le lleguen a gente que vive a 800 km."
-3. "Tu WhatsApp está perdiendo clientes y no te das cuenta. Te muestro por qué."
+## 2. No es tu culpa (0:20 – 0:50)
+> Atendés bien, los que vienen vuelven. Tu problema no es la calidad: es que dependés del boca en boca, y eso no lo controlás.
+> Y cuando probaste publicidad, seguro te pasó una de estas: posteos lindos que no traen a nadie, "promocionar" y likes de gente que vive a 800 km, o mensajes que entran y nadie contesta a tiempo.
+
+## 3. El error que nadie te dice (0:50 – 1:20)
+> Un negocio local no necesita "más presencia". Necesita tres cosas: que la gente de su zona lo vea, una razón para escribir hoy, y que alguien le conteste bien.
+> Si falta una, la plata de los anuncios se va por el agujero.
+
+## 4. El método (1:20 – 2:50)
+> **Uno: la oferta del barrio.** Una oferta de entrada que haga que el vecino te escriba esta semana. Sin regalar tu negocio.
+> **Dos: anuncios solo para tu zona.** Los ve únicamente la gente que vive o trabaja cerca. Grabados en tu local, con tu gente.
+> **Tres: WhatsApp que vende.** Te dejamos respuestas armadas y un seguimiento para que ninguna consulta se enfríe y más mensajes terminen en turno.
+> **Cuatro: números sobre la mesa.** Cada semana sabés cuántos mensajes entraron, cuántos fueron clientes y cuánto te costó cada uno.
+
+## 5. Prueba (2:50 – 3:40)
+> [CASO 1: rubro · zona · antes · después · en cuánto tiempo]
+> [CASO 2]
+> Las capturas están en la página, debajo del video.
+
+## 6. La oferta (3:40 – 4:30)
+> Tocá el botón de abajo, respondé 3 preguntas y se abre nuestro WhatsApp. Coordinamos una llamada y te llevás tu plan a 90 días: diagnóstico de tu zona, tu oferta de entrada, el guion de respuesta para WhatsApp y cuánto invertir cada mes.
+> Gratis, y es tuyo aunque no trabajemos juntos.
+
+## 7. Para quién no es (4:30 – 4:50)
+> No es para vos si no tenés lugar para atender más clientes, o si nadie va a contestar el WhatsApp.
+
+## 8. Llamado a la acción (4:50 – 5:05)
+> Si tu cliente vive cerca tuyo y querés dejar de depender de la suerte, tocá el botón y pedí tu plan. Te espero.
+
+---
+
+## Grabación (para los dos)
+- **Luz de frente** (ventana o aro), nunca contraluz. **Micrófono corbatero**: es lo que más se nota.
+- **Cortes cada 3 a 6 segundos** y **subtítulos grandes quemados**: casi todos arrancan sin sonido.
+- **B-roll real**: tu pantalla con el Administrador de anuncios, un tablero, un WhatsApp ordenado, un local de cliente (con permiso).
+- **Primer fotograma = portada**: tu cara + la frase del gancho.
+- **Exportá MP4 H.264**, horizontal 16:9, menos de 50 MB. Cargalo en la configuración: `videoTienda` y `videoLocal`.
+
+## Anuncios para llevar tráfico (usá el link con #tienda o #local al final)
+**Tienda:**
+1. "Si facturás más que el año pasado pero ganás lo mismo, mirá esto."
+2. "El número que tenés que saber antes de escalar tus anuncios (casi nadie lo calcula)."
+3. "Tu agencia te reporta clics. Te muestro qué tendrías que estar mirando."
+
+**Local:**
+1. "Si tenés un local en [ZONA] y hay semanas que no entra nadie, mirá esto."
+2. "Por qué 'promocionar publicación' te trae likes de gente que vive a 800 km."
+3. "Tu WhatsApp está perdiendo clientes y no te das cuenta."
