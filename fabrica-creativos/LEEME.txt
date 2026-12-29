@@ -24,6 +24,12 @@ PASO A PASO
    A la derecha le pedís cambios a todo el equipo o a un agente puntual.
    PLACA: gráfico animado (oferta, precio, paso, dato, captura) atado a las palabras.
    MULTIPLICAR: arma 10 versiones de un anuncio, cada una cambia una sola cosa.
+   FONDO (en Estilo): desenfocado, color de marca o una foto, y texto que pasa detrás de
+   la persona. Todo en tu compu. Con esto activado, exportar tarda más.
+   OTRA TOMA (en Pieza): si una frase se dijo varias veces, compara trabas, energía, ritmo
+   y si está de frente a cámara. El cerebro recibe esa medición antes de elegir.
+   CRÍTICA: Claude mira el anuncio armado y marca en qué segundo afloja, con el arreglo
+   para aplicar de un clic. Es una opinión, no una medición de retención.
    Atajos: Espacio = play, flechas = cuadro por cuadro, Ctrl+Z = deshacer.
 5. IMÁGENES. Placas en 4:5, 9:16 y 1:1 con las fotos y la marca del cliente.
 6. EXPORTAR. Elegí anuncios y formatos (9:16, 4:5, 1:1, 16:9). El .zip trae los videos

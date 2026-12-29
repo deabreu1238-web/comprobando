@@ -44,7 +44,7 @@ let logoImg = null, logoFor = null;
 async function loadLogo() { if (logoFor === client.logo) return; logoFor = client.logo; logoImg = null; if (!client.logo) return; const i = new Image(); i.src = URL.createObjectURL(client.logo); try { await i.decode(); logoImg = i; } catch {} }
 const FONTS = { 'Inter Tight': 900, Montserrat: 900, Poppins: 800, Anton: 400, 'Archivo Black': 400, Geist: 800 };
 const fontOf = px => FONTS[STY.font] + ' ' + px + 'px "' + STY.font + '",Geist,sans-serif';
-const loadFont = (st = cur && cur.T && cur.T.st) => Promise.all([STY.font, st && st.font].filter(Boolean).map(f => document.fonts.load(`${FONTS[f]} 40px "${f}",Geist`, 'Áñ¿'))).catch(() => {});
+const loadFont = (st = cur && cur.T && cur.T.st) => Promise.all([STY.font, st && st.font].filter(Boolean).map(f => document.fonts.load(`${FONTS[f]} 40px "${f}",Geist`, 'Áñ¿')).concat(fxReady(st))).catch(() => {});
 const ease = x => 1 - (1 - clamp(x, 0, 1)) ** 3;
 const rr = (x, a, b, w, h, r) => { x.beginPath(); x.roundRect(a, b, w, h, r); };
 /* dw = { el, w, h, draw?(ctx,sx,sy,sw,sh,dx,dy,dw,dh) } */
@@ -77,9 +77,9 @@ function compose_(x, W, H, T, t, get) {
   x.fillStyle = '#000'; x.fillRect(0, 0, W, H); const inEnd = STY.end && t >= T.body, g = T.segs.find(g => t < g.t0 + g.b - g.a) || T.segs[T.segs.length - 1]; if (!g) return;
   const o = !inEnd && T.over.find(o => t >= o.a && t < o.b), d = get(o || g, t);
   if (d && d.w) { if (o) { const z = 1 + .06 * (t - o.a) / (o.b - o.a); cover(x, W, H, d, z, .5, .5, .5); } else drawSeg(x, W, H, d, g, Math.min(t, T.body - .001)); }
-  const p = T.parts.find(p => t < p.b) || T.parts[T.parts.length - 1];
+  const p = T.parts.find(p => t < p.b) || T.parts[T.parts.length - 1], hid = !o && !inEnd && d && d.w && (STY.bg !== 'real' || STY.behind) && drawFx(x, W, H, T, t, g, p, !T.cards.some(k => t >= k.a && t < k.b));
   if (inEnd) { const a = t - T.body, k = ease(a / .3); x.globalAlpha = k * .9; x.fillStyle = STY.color; x.fillRect(0, 0, W, H); x.globalAlpha = k; const ink = inkOn(STY.color); let y = H * .42; if (logoImg) { const w = W * .42, h = Math.min(H * .2, w * logoImg.naturalHeight / logoImg.naturalWidth), ww = h * logoImg.naturalWidth / logoImg.naturalHeight; x.drawImage(logoImg, (W - ww) / 2, y - h - W * .04, ww, h); } const fs = Math.round(Math.min(W, H) * .085); x.font = fontOf(fs); x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = ink; wrap(x, STY.endText || client.brief.cta || p.text || client.name, W * .8).forEach((l, i) => x.fillText(l, W / 2, y + W * .05 + i * fs * 1.2)); x.globalAlpha = 1; }
-  else { if (STY.cap !== 'sin') { const c = T.caps.find(c => t >= c.a - .02 && t < c.end); if (c) drawCap(x, W, H, c, t); } const k = T.cards.find(k => t >= k.a && t < k.b); if (k) drawCard(x, W, H, k, t); else if (p && p.text) drawTitle(x, W, H, p.text, p.a === 0 ? t + .3 : t - p.a, T.st && T.st.tpos || p.clip.tpos || STY.tpos); }
+  else { if (STY.cap !== 'sin') { const c = T.caps.find(c => t >= c.a - .02 && t < c.end); if (c) drawCap(x, W, H, c, t); } const k = T.cards.find(k => t >= k.a && t < k.b); if (k) drawCard(x, W, H, k, t); else if (p && p.text && !hid) drawTitle(x, W, H, p.text, p.a === 0 ? t + .3 : t - p.a, T.st && T.st.tpos || p.clip.tpos || STY.tpos); }
   if (STY.bar && T.total) { const h = Math.max(5, H * .006); x.fillStyle = '#ffffff38'; x.fillRect(0, 0, W, h); x.fillStyle = STY.color; x.fillRect(0, 0, W * clamp(t / T.total, 0, 1), h); }
   if (logoImg && !inEnd) { const w = W * .16, h = w * logoImg.naturalHeight / logoImg.naturalWidth, m = W * .045; x.globalAlpha = .92; x.drawImage(logoImg, STY.lpos.includes('r') ? W - w - m : m, STY.lpos.includes('t') ? m + H * .01 : H - h - m - (H / W > 1.5 ? H * .2 : 0), w, h); x.globalAlpha = 1; }
 }
@@ -153,13 +153,13 @@ async function* framesOf(src, times) { // un cuadro por instante pedido; { d, fr
   for (const t of times) { const d = await withEye(src, async e => { await seekTo(e, t); return dv(e); }); yield { d, free() {} }; }
 }
 async function renderAd(ad, fmt, onP, ctl) {
-  const K = await getCodecs(); if (!K) throw new Error('Este navegador no puede exportar. Usá Chrome o Edge actualizados en la compu.'); await loadLogo(); await loadFont(ad.st);
+  const K = await getCodecs(); if (!K) throw new Error('Este navegador no puede exportar. Usá Chrome o Edge actualizados en la compu.'); await loadLogo(); await loadFont(ad.st); if (fxOn(ad.st) && !SEG) throw new Error('No pude cargar el recorte de fondo. Recargá la página o poné el fondo Original.');
   const T = timeline(ad), [W, H] = FMT[fmt], can = new OffscreenCanvas(W, H), x = can.getContext('2d', { alpha: false }), total = Math.max(1, Math.round(T.total * FPS));
   const au = await mix(T); if (ctl.stop) return null; const out = new MB.Output({ format: new MB.Mp4OutputFormat({ fastStart: 'in-memory' }), target: new MB.BufferTarget() }), vs = new MB.CanvasSource(can, { codec: K.v, bitrate: 9e6, keyFrameInterval: 2 }); out.addVideoTrack(vs, { frameRate: FPS }); let as = null; if (K.a) { as = new MB.AudioBufferSource({ codec: K.a, bitrate: 160000 }); out.addAudioTrack(as); } await out.start();
   if (as) { await as.add(au); as.close(); }
   const at = (g, f) => g.a + f / FPS - g.t0, gen = new Map(), last = new Map(), fr = Array.from({ length: total }, (_, f) => f), segAt = f => { const t = Math.min(f / FPS, T.body - 1e-4); return T.segs.find(g => t < g.t0 + g.b - g.a) || T.segs[T.segs.length - 1]; }, ovAt = f => T.over.find(o => f / FPS >= o.a && f / FPS < o.b && f / FPS < T.body); const need = new Map(); fr.forEach(f => { const g = segAt(f), k = ovAt(f) || g; if (!need.has(k)) need.set(k, []); if (f / FPS < T.body) need.get(k).push(k.clip ? clamp(at(g, f), 0, g.b) : k.src.img ? 0 : (k.from + f / FPS - k.a) % Math.max(.1, k.src.dur - .05)); });
   try { for (const f of fr) { if (ctl.stop) { await out.cancel(); return null; } const k = ovAt(f) || segAt(f); if (!gen.has(k)) { for (const [o, g] of gen) if (o !== k && !(o.clip === undefined) && o.t0 + o.b - o.a <= f / FPS) { await g.return(); gen.delete(o); } gen.set(k, framesOf(k.src, need.get(k))); } if (f / FPS < T.body) { const r = await gen.get(k).next(); if (!r.done && r.value.d) last.set(k, r.value.d); }
-      compose(x, W, H, T, f / FPS, () => last.get(k)); await vs.add(f / FPS, 1 / FPS); if (f % 6 === 0) { onP(f / total); if (f % 24 === 0) await new Promise(r => { const c = new MessageChannel(); c.port1.onmessage = r; c.port2.postMessage(0); }); } }
+      compose(x, W, H, T, f / FPS, () => last.get(k)); if (!SEG && fxOn(ad.st)) throw new Error('Se cortó el recorte de fondo. Recargá la página y exportá de nuevo.'); await vs.add(f / FPS, 1 / FPS); if (f % 6 === 0) { onP(f / total); if (f % 24 === 0) await new Promise(r => { const c = new MessageChannel(); c.port1.onmessage = r; c.port2.postMessage(0); }); } }
   } finally { for (const g of gen.values()) await g.return(); }
   vs.close(); await out.finalize(); return new Blob([out.target.buffer], { type: 'video/mp4' });
 }

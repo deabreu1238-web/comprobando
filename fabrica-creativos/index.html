@@ -53,12 +53,13 @@
   <div class="cw"><canvas id="cv" width="648" height="1152"></canvas><div class="safe" id="safe" hidden><i style="top:0;height:14%"></i><i style="bottom:0;height:35%"></i></div></div>
  </div>
  <div class="insp">
-  <div class="itabs" id="itabs"><button type="button" data-p="pieza">Pieza</button><button type="button" data-p="estilo">Estilo</button><button type="button" data-p="pedir">Pedir cambios</button></div>
+  <div class="itabs" id="itabs"><button type="button" data-p="pieza">Pieza</button><button type="button" data-p="estilo">Estilo</button><button type="button" data-p="critica">Crítica</button><button type="button" data-p="pedir">Pedir</button></div>
   <div class="words" id="words" data-panel="pieza"></div>
   <form class="ask" id="ask" data-panel="pedir"><div class="askh"><label for="askT">Pedile un cambio a</label><select id="who" aria-label="Agente"><option value="todos">todo el equipo</option><option value="ganchos">cazador de ganchos</option><option value="guion">guionista</option><option value="visual">editor visual</option><option value="copy">copywriter</option><option value="legal">revisor de políticas</option><option value="frio">público frío (opina)</option></select></div><div class="chat" id="chat"></div><textarea id="askT" rows="2" placeholder="Ej: haceme 3 ganchos más agresivos, sin mencionar el precio"></textarea><div class="qk" id="qk"></div><button class="btn pri" type="submit">Pedir</button></form>
   <div id="style" data-panel="estilo"></div>
+  <div id="critica" data-panel="critica"></div>
  </div>
-  <div class="tp"><button class="playb" id="play" type="button" aria-label="Reproducir"><svg viewBox="0 0 24 24"><path id="playI" d="M7 4l13 8-13 8z"/></svg></button><span id="clock">0:00,0</span><div class="tline" id="tline"><div id="tparts"></div><canvas id="film" aria-hidden="true"></canvas><i id="thead"></i></div><button class="ib" id="undo" type="button" disabled title="Deshacer (Ctrl+Z)" aria-label="Deshacer"><svg viewBox="0 0 24 24"><path d="M8 5L3 10l5 5M3 10h11a6 6 0 010 12h-3"/></svg></button></div>
+  <div class="tp"><button class="playb" id="play" type="button" aria-label="Reproducir"><svg viewBox="0 0 24 24"><path id="playI" d="M7 4l13 8-13 8z"/></svg></button><span id="clock">0:00,0</span><div class="tline" id="tline"><div id="tparts"></div><canvas id="film" aria-hidden="true"></canvas><div id="crms"></div><i id="thead"></i></div><button class="ib" id="undo" type="button" disabled title="Deshacer (Ctrl+Z)" aria-label="Deshacer"><svg viewBox="0 0 24 24"><path d="M8 5L3 10l5 5M3 10h11a6 6 0 010 12h-3"/></svg></button></div>
 </section>
 
 <section class="view" id="v-imagenes" hidden>
@@ -85,6 +86,6 @@
 <dialog id="dlg"></dialog><dialog id="tele" aria-label="Teleprompter"></dialog>
 <div id="pool" aria-hidden="true"></div><div class="toast" id="toast" role="status" hidden></div>
 <script src="lib/mediabunny.js"></script>
-<script src="js/core.js"></script><script src="js/media.js"></script><script src="js/brain.js"></script><script src="js/render.js"></script><script src="js/multi.js"></script><script src="js/team.js"></script><script src="js/plan.js"></script><script src="js/foto.js"></script><script src="js/flow.js"></script><script src="js/ui.js"></script>
+<script src="js/core.js"></script><script src="js/media.js"></script><script src="js/brain.js"></script><script src="js/render.js"></script><script src="js/multi.js"></script><script src="js/team.js"></script><script src="js/plan.js"></script><script src="js/foto.js"></script><script src="js/pro.js"></script><script src="js/flow.js"></script><script src="js/ui.js"></script>
 </body>
 </html>

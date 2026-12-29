@@ -15,7 +15,7 @@ let toastT; const toast = m => { const e = $('#toast'); e.textContent = m; e.hid
 
 const ROLES = { g: { n: 'Ganchos', s: 'Gancho', k: 'G', c: '#ff6a3d' }, c: { n: 'Cuerpos', s: 'Cuerpo', k: 'C', c: '#8b9bff' }, k: { n: 'Cierres', s: 'Cierre', k: 'K', c: '#3ee08f' } };
 const FMT = { '9x16': [1080, 1920, 'Reels y Stories'], '4x5': [1080, 1350, 'Feed'], '1x1': [1080, 1080, 'Cuadrado'], '16x9': [1920, 1080, 'Horizontal'] };
-const STYLE = { fmt: '9x16', fit: 'cover', face: true, zoom: 'dinamico', cuts: true, cap: 'resaltado', capY: 60, capS: 7, mayus: false, font: 'Inter Tight', tpos: 'top', tsty: 'caja', tsize: 6.5, color: '#ff6a3d', bar: true, safe: true, lpos: 'tr', end: false, endText: '', denoise: true, sfx: true, sfxVol: 35, mvol: 14, prefix: '' };
+const STYLE = { fmt: '9x16', fit: 'cover', face: true, zoom: 'dinamico', cuts: true, cap: 'resaltado', capY: 60, capS: 7, mayus: false, font: 'Inter Tight', tpos: 'top', tsty: 'caja', tsize: 6.5, bg: 'real', behind: false, color: '#ff6a3d', bar: true, safe: true, lpos: 'tr', end: false, endText: '', denoise: true, sfx: true, sfxVol: 35, mvol: 14, prefix: '' };
 const BRIEF = { marca: '', oferta: '', cta: '', publico: '', tono: '', prohibido: '' };
 
 /* ---------- base de datos local ---------- */

@@ -23,6 +23,7 @@ const fmt = (...k) => '\n\nRespondé SOLO con un JSON válido: {"resumen":"tu co
 
 async function runTeam(report, onChange) {
   brainCtl = new AbortController(); const signal = brainCtl.signal; await capsReady; if (!SAMPLE) throw { code: 'no_sample' };
+  try { await rankTakes(report, signal); } catch (e) { if (signal.aborted) throw { code: 'cancelled' }; console.warn('tomas', e); }
   const L = agentSet(), P = phraseList(); team = Object.fromEntries(L.map(a => [a, { s: 'espera', say: '' }])); const paintT = () => { onChange(); const n = L.filter(a => /listo|falló|omitido/.test(team[a].s)).length, w = L.filter(a => team[a].s === 'trabajando').map(a => AGENTS[a][0]); report(w.length ? 'Trabajando: ' + w.join(', ') : 'Coordinando el equipo', (n + .4 * w.length) / (L.length + .4)); }; paintT();
   const { imgs, note } = await brainImages(); const ctx = contextText();
   let busy = 0, dead = null; const queue = [], slot = async () => { if (busy >= 2) await new Promise(r => queue.push(r)); busy++; }, free = () => { busy--; const n = queue.shift(); if (n) n(); }; // de a dos, para no chocar con el límite de llamadas
