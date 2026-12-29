@@ -1,0 +1,23 @@
+FÁBRICA DE CREATIVOS
+
+Dos formas de usarla:
+ A) Desde el link de Claude: subís, combinás y exportás. Cada descarga te pide confirmar.
+ B) En tu compu (recomendado para muchos videos): abrí index.html con Chrome o Edge.
+    Funciona sin internet, nada se sube a ningún lado.
+
+CÓMO SE USA
+1. Subí tus crudos en cada columna: Ganchos, Cuerpos (opcional) y Cierres.
+2. Tocá la miniatura de un clip para recortarlo: arrastrá las manijas naranjas
+   o usá las teclas I (empieza acá) y O (termina acá). Espacio = play.
+3. En cada gancho escribí el texto. Una línea por variante: 3 líneas = 3 creativos.
+4. Elegí formato (9:16 para Reels y Stories), estilo del texto, logo y música.
+5. Abajo aparecen todas las combinaciones. Tocá "Ver" para revisar cualquiera.
+6. Elegí cuáles querés y tocá Exportar. Después "Descargar todo (.zip)".
+
+IMPORTANTE
+- La exportación se graba en tiempo real: 10 creativos de 15 segundos tardan unos
+  3 minutos. Dejá la pestaña abierta y a la vista mientras exporta.
+- Los nombres de los archivos llevan el código de cada parte (G1a-C2-K1), así en
+  Meta sabés qué gancho ganó.
+- Los videos no se guardan: si recargás la página, volvé a subirlos. Los ajustes sí.
+- Si un video no carga, exportalo en MP4 (H.264) desde el celu o CapCut.
