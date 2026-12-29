@@ -10,7 +10,7 @@ function ranges(c) {
 const dur = c => ranges(c).reduce((t, r) => t + r.b - r.a, 0);
 
 /* ---------- anuncios ---------- */
-const variants = c => { const t = lines(c.texts); return c.role === 'g' && t.length > 1 ? t.map((x, i) => ({ clip: c, v: i, text: x, label: labelOf(c) + 'abcdefgh'[i] })) : [{ clip: c, v: 0, text: t[0] || '', label: labelOf(c) }]; };
+const variants = c => { const t = lines(c.texts).slice(0, 8); return c.role === 'g' && t.length > 1 ? t.map((x, i) => ({ clip: c, v: i, text: x, label: labelOf(c) + 'abcdefgh'[i] })) : [{ clip: c, v: 0, text: t[0] || '', label: labelOf(c) }]; };
 const adOf = (parts, rec) => ({ key: parts.map(p => p.clip.id + ':' + p.v).join('|'), label: parts.map(p => p.label).join('-'), parts, rec: rec || null });
 function ads() {
   const pick = (id, v) => { const c = id && clipOf(id); if (!c) return null; const l = variants(c); return l[Math.min(v || 0, l.length - 1)]; };
@@ -47,14 +47,14 @@ function cover(x, W, H, d, z, cx, cy, ay) { const s = Math.max(W / d.w, H / d.h)
 function drawSeg(x, W, H, d, g, t) {
   const q = clamp((t - g.t0) / (g.b - g.a), 0, 1), f = STY.face ? g.face : null, far = Math.abs(Math.log((d.w / d.h) / (W / H))) > .12;
   let z = 1; if (STY.zoom === 'dinamico') z = (g.n % 2 ? 1.14 : 1) * (1 + .035 * q); else if (STY.zoom === 'suave') z = 1 + .05 * q; if (f && f.h > .42) z = Math.min(z, 1.05);
-  if (STY.fit === 'blur' && far) { x.save(); if ('filter' in x) x.filter = 'blur(' + Math.round(W * .035) + 'px) brightness(.5)'; cover(x, W, H, d, 1.15, .5, .5, .5); x.restore(); const s = Math.min(W / d.w, H / d.h), w = d.w * s, h = d.h * s; put(x, d, 0, 0, d.w, d.h, (W - w) / 2, (H - h) / 2, w, h); return; }
+  if ((g.clip.fit || STY.fit) === 'blur' && far) { x.save(); if ('filter' in x) x.filter = 'blur(' + Math.round(W * .035) + 'px) brightness(.5)'; cover(x, W, H, d, 1.15, .5, .5, .5); x.restore(); const s = Math.min(W / d.w, H / d.h), w = d.w * s, h = d.h * s; put(x, d, 0, 0, d.w, d.h, (W - w) / 2, (H - h) / 2, w, h); return; }
   cover(x, W, H, d, z, f ? f.x : .5, f ? f.y : .5, f ? .4 : .5);
 }
 function wrap(x, text, max) { const o = []; let c = ''; for (const w of text.split(/\s+/)) { const t = c ? c + ' ' + w : w; if (c && x.measureText(t).width > max) { o.push(c); c = w; } else c = t; } if (c) o.push(c); return o; }
 const inkOn = hex => { const n = parseInt(hex.slice(1), 16), l = .299 * (n >> 16) + .587 * (n >> 8 & 255) + .114 * (n & 255); return l > 150 ? '#0b0b0c' : '#fff'; };
-function drawTitle(x, W, H, text, age) {
+function drawTitle(x, W, H, text, age, pos = STY.tpos) {
   const fs = Math.round(Math.min(W, H * 1.1) * STY.tsize / 100), lh = fs * 1.26, tall = H / W > 1.5; x.font = fontOf(fs); x.textAlign = 'center'; x.textBaseline = 'middle'; const L = wrap(x, text, W * .82), h = L.length * lh;
-  let y = STY.tpos === 'top' ? H * (tall ? .155 : .08) : STY.tpos === 'center' ? H * .42 - h / 2 : H * (tall ? .63 : .92) - h; const k = ease(age / .28); x.save(); x.translate(W / 2, y + h / 2); x.scale(.86 + .14 * k, .86 + .14 * k); x.globalAlpha = clamp(age / .12, 0, 1); x.translate(-W / 2, -(y + h / 2));
+  let y = pos === 'top' ? H * (tall ? .155 : .08) : pos === 'center' ? H * .42 - h / 2 : Math.min(H * (tall ? .63 : .92), STY.cap === 'sin' ? H : H * STY.capY / 100 - Math.min(W, H) * STY.capS / 100 * 1.25) - h; const k = ease(age / .28); x.save(); x.translate(W / 2, y + h / 2); x.scale(.86 + .14 * k, .86 + .14 * k); x.globalAlpha = clamp(age / .12, 0, 1); x.translate(-W / 2, -(y + h / 2));
   L.forEach((l, i) => { const Y = y + i * lh + lh / 2, w = x.measureText(l).width, p = fs * .36; if (STY.tsty === 'borde') { x.lineJoin = 'round'; x.lineWidth = fs * .22; x.strokeStyle = '#000'; x.strokeText(l, W / 2, Y); x.fillStyle = '#fff'; } else { x.fillStyle = STY.tsty === 'marca' ? STY.color : '#fff'; rr(x, W / 2 - w / 2 - p, Y - lh / 2 - .5, w + p * 2, lh + 1, fs * .2); x.fill(); x.fillStyle = STY.tsty === 'marca' ? inkOn(STY.color) : '#0b0b0c'; } x.fillText(l, W / 2, Y + fs * .05); }); x.restore();
 }
 function drawCap(x, W, H, c, t) {
@@ -72,7 +72,7 @@ function compose(x, W, H, T, t, get) {
   if (d && d.w) { if (o) { const z = 1 + .06 * (t - o.a) / (o.b - o.a); cover(x, W, H, d, z, .5, .5, .5); } else drawSeg(x, W, H, d, g, Math.min(t, T.body - .001)); }
   const p = T.parts.find(p => t < p.b) || T.parts[T.parts.length - 1];
   if (inEnd) { const a = t - T.body, k = ease(a / .3); x.globalAlpha = k * .9; x.fillStyle = STY.color; x.fillRect(0, 0, W, H); x.globalAlpha = k; const ink = inkOn(STY.color); let y = H * .42; if (logoImg) { const w = W * .42, h = Math.min(H * .2, w * logoImg.naturalHeight / logoImg.naturalWidth), ww = h * logoImg.naturalWidth / logoImg.naturalHeight; x.drawImage(logoImg, (W - ww) / 2, y - h - W * .04, ww, h); } const fs = Math.round(Math.min(W, H) * .085); x.font = fontOf(fs); x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = ink; wrap(x, STY.endText || client.brief.cta || p.text || client.name, W * .8).forEach((l, i) => x.fillText(l, W / 2, y + W * .05 + i * fs * 1.2)); x.globalAlpha = 1; }
-  else { if (STY.cap !== 'sin') { const c = T.caps.find(c => t >= c.a - .02 && t < c.end); if (c) drawCap(x, W, H, c, t); } if (p && p.text) drawTitle(x, W, H, p.text, p.a === 0 ? t + .3 : t - p.a); }
+  else { if (STY.cap !== 'sin') { const c = T.caps.find(c => t >= c.a - .02 && t < c.end); if (c) drawCap(x, W, H, c, t); } if (p && p.text) drawTitle(x, W, H, p.text, p.a === 0 ? t + .3 : t - p.a, p.clip.tpos || STY.tpos); }
   if (STY.bar && T.total) { const h = Math.max(5, H * .006); x.fillStyle = '#ffffff38'; x.fillRect(0, 0, W, h); x.fillStyle = STY.color; x.fillRect(0, 0, W * clamp(t / T.total, 0, 1), h); }
   if (logoImg && !inEnd) { const w = W * .16, h = w * logoImg.naturalHeight / logoImg.naturalWidth, m = W * .045; x.globalAlpha = .92; x.drawImage(logoImg, STY.lpos.includes('r') ? W - w - m : m, STY.lpos.includes('t') ? m + H * .01 : H - h - m - (H / W > 1.5 ? H * .2 : 0), w, h); x.globalAlpha = 1; }
 }
@@ -140,4 +140,4 @@ async function renderAd(ad, fmt, onP, ctl) {
   } finally { for (const g of gen.values()) await g.return(); }
   vs.close(); await out.finalize(); return new Blob([out.target.buffer], { type: 'video/mp4' });
 }
-function srt(T) { const f = t => { const h = t / 3600 | 0, m = t / 60 % 60 | 0, s = t % 60; return [h, m, s | 0].map(v => String(v).padStart(2, '0')).join(':') + ',' + String(Math.round(s % 1 * 1000) % 1000).padStart(3, '0'); }; return T.caps.map((c, i) => `${i + 1}\n${f(c.a)} --> ${f(c.end)}\n${c.ws.map(w => w.t).join(' ')}\n`).join('\n'); }
+function srt(T) { const f = t => { const ms = Math.max(0, Math.round(t * 1000)), s = Math.floor(ms / 1000); return [Math.floor(s / 3600), Math.floor(s / 60) % 60, s % 60].map(v => String(v).padStart(2, '0')).join(':') + ',' + String(ms % 1000).padStart(3, '0'); }; return T.caps.map((c, i) => `${i + 1}\n${f(c.a)} --> ${f(c.end)}\n${c.ws.map(w => w.t).join(' ')}\n`).join('\n'); }

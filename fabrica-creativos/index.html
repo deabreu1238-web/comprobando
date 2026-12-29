@@ -26,12 +26,12 @@
    <div class="srcs" id="srcRaw"></div>
    <label class="drop" id="dropAp"><input type="file" id="inAp" accept="video/*,image/png,image/jpeg,image/webp,.mov,.mp4" multiple><b>Tomas de apoyo (opcional)</b><span>Producto, local, capturas, fotos. El cerebro las mira y las pone donde corresponde.</span></label>
    <div class="srcs thumbs" id="srcAp"></div>
-   <div class="trs" id="trs"></div>
+   <div class="team" id="team" hidden></div><div class="trs" id="trs"></div>
   </div>
   <div class="side">
    <h2>Datos para el cerebro</h2>
    <div class="form" id="brief"></div>
-   <label class="chk"><input type="checkbox" id="double" checked><span>Doble revisión: un segundo pase corrige ganchos flojos y cortes mal hechos. Tarda el doble.</span></label>
+   <div class="mode"><b>Quién lo trabaja</b><div class="seg" id="mode"><button type="button" data-mode="equipo">Equipo completo</button><button type="button" data-mode="rapido">Rápido</button></div><p class="hint" id="modeH"></p><label class="chk" id="resL"><input type="checkbox" id="research"><span>Sumar investigación de mercado en la web. Se busca por rubro, sin nombrar al cliente.</span></label></div>
    <button class="btn pri big" id="goBrain" type="button">Armar los anuncios</button>
    <p class="hint" id="brainHint">Subí el crudo y tocá el botón: transcribe, piensa y arma todo solo.</p>
    <details id="manual"><summary>Usar el cerebro copiando y pegando</summary><p class="hint">Copiá el pedido, pegalo en un chat de Claude y traé la respuesta.</p><button class="btn sm" id="cpAsk" type="button">Copiar pedido</button><textarea id="paste" rows="4" aria-label="Respuesta de Claude" placeholder="Pegá acá la respuesta"></textarea><button class="btn sm" id="usePaste" type="button">Aplicar respuesta</button></details>
@@ -50,14 +50,14 @@
   <div class="words" id="words"></div>
  </div>
  <div class="insp">
-  <form class="ask" id="ask"><label for="askT">Pedile un cambio al cerebro</label><div class="chat" id="chat"></div><textarea id="askT" rows="2" placeholder="Ej: haceme 3 ganchos más agresivos, sin mencionar el precio"></textarea><div class="qk" id="qk"></div><button class="btn pri" type="submit">Pedir</button></form>
+  <form class="ask" id="ask"><div class="askh"><label for="askT">Pedile un cambio a</label><select id="who" aria-label="Agente"><option value="todos">todo el equipo</option><option value="ganchos">cazador de ganchos</option><option value="guion">guionista</option><option value="visual">editor visual</option><option value="copy">copywriter</option><option value="legal">revisor de políticas</option><option value="frio">público frío (opina)</option></select></div><div class="chat" id="chat"></div><textarea id="askT" rows="2" placeholder="Ej: haceme 3 ganchos más agresivos, sin mencionar el precio"></textarea><div class="qk" id="qk"></div><button class="btn pri" type="submit">Pedir</button></form>
   <div id="style"></div>
  </div>
 </section>
 
 <section class="view" id="v-exportar" hidden>
  <div class="exh"><div><h2 id="exT"></h2><p class="hint" id="exS"></p></div><div class="fm" id="exF"></div><button class="btn pri big" id="exGo" type="button">Exportar</button></div>
- <div class="tb"><button class="btn sm" data-sel="rec" type="button">Recomendados</button><button class="btn sm" data-sel="all" type="button">Todos</button><button class="btn sm" data-sel="none" type="button">Ninguno</button><label class="nm">Nombre de archivo <input id="prefix" autocomplete="off"></label><button class="btn sm" id="zip" type="button" hidden>Descargar entrega (.zip)</button></div>
+ <div class="tb"><button class="btn sm" data-sel="rec" type="button">Recomendados</button><button class="btn sm" data-sel="all" type="button">Todos</button><button class="btn sm" data-sel="none" type="button">Ninguno</button><label class="nm">Nombre de archivo <input id="prefix" autocomplete="off"></label><button class="btn sm" id="zip" type="button" hidden>Descargar entrega (.zip)</button><button class="btn sm" id="zipOld" type="button" hidden></button></div>
  <div class="grid" id="grid"></div>
 </section>
 
@@ -72,6 +72,6 @@
 <dialog id="dlg"></dialog>
 <div id="pool" aria-hidden="true"></div><div class="toast" id="toast" role="status" hidden></div>
 <script src="lib/mediabunny.js"></script>
-<script src="js/core.js"></script><script src="js/media.js"></script><script src="js/brain.js"></script><script src="js/render.js"></script><script src="js/ui.js"></script>
+<script src="js/core.js"></script><script src="js/media.js"></script><script src="js/brain.js"></script><script src="js/render.js"></script><script src="js/team.js"></script><script src="js/ui.js"></script>
 </body>
 </html>

@@ -19,11 +19,14 @@ const STYLE = { fmt: '9x16', fit: 'cover', face: true, zoom: 'dinamico', cuts: t
 const BRIEF = { marca: '', oferta: '', cta: '', publico: '', tono: '', prohibido: '' };
 
 /* ---------- base de datos local ---------- */
+let READONLY = false;
+// una sola pestaña guarda: dos abiertas se pisan el trabajo. Espera un momento por si es una recarga.
+const lockReady = new Promise(res => { try { if (!navigator.locks) return res(); const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 1500); navigator.locks.request('fabrica-creativos', { signal: ctl.signal }, () => { clearTimeout(t); res(); return new Promise(() => {}); }).catch(e => { READONLY = !!e && e.name === 'AbortError'; res(); }); } catch { res(); } });
 const DB = { db: null,
   open() { return this.p ||= new Promise(res => { try { const r = indexedDB.open('fabrica-creativos', 1); r.onupgradeneeded = () => ['clients', 'projects', 'files'].forEach(n => r.result.createObjectStore(n)); r.onsuccess = () => { this.db = r.result; res(true); }; r.onerror = () => res(false); r.onblocked = () => res(false); } catch { res(false); } }); },
   async run(store, mode, fn) { if (!await this.open()) return null; return new Promise((res, rej) => { const t = this.db.transaction(store, mode), q = fn(t.objectStore(store)); t.oncomplete = () => res(q && q.result); t.onerror = t.onabort = () => rej(t.error); }); },
   get(s, k) { return this.run(s, 'readonly', o => o.get(k)); }, all(s) { return this.run(s, 'readonly', o => o.getAll()); },
-  put(s, k, v) { return this.run(s, 'readwrite', o => o.put(v, k)); }, del(s, k) { return this.run(s, 'readwrite', o => o.delete(k)); } };
+  put(s, k, v) { if (READONLY) return Promise.resolve(); return this.run(s, 'readwrite', o => o.put(v, k)); }, del(s, k) { if (READONLY) return Promise.resolve(); return this.run(s, 'readwrite', o => o.delete(k)); } };
 
 /* ---------- estado ---------- */
 let clients = [], projects = [], client = null, project = null;
@@ -36,25 +39,32 @@ const newProject = (clientId, name) => ({ id: uid(), clientId, name, note: '', s
 let saveT = null;
 const setSaved = s => { const e = $('#saved'); if (e) e.textContent = s; };
 function touch() { setSaved('Guardando…'); clearTimeout(saveT); saveT = setTimeout(saveNow, 700); }
-async function saveNow() { clearTimeout(saveT); try { if (client) await DB.put('clients', client.id, client); if (project) { project.at = Date.now(); await DB.put('projects', project.id, project); } setSaved(DB.db ? 'Guardado en este navegador' : 'Sin guardado en este navegador'); } catch { setSaved('No se pudo guardar: falta espacio'); } }
-addEventListener('pagehide', () => saveNow());
+let filesW = 0;
+const putFile = (id, f) => { filesW++; setSaved('Guardando video…'); if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); return DB.put('files', id, f).catch(() => toast('"' + f.name + '" anda, pero no entra en el guardado de este navegador: si recargás vas a tener que subirlo de nuevo.')).finally(() => { filesW--; saveNow(); }); };
+async function saveNow() { clearTimeout(saveT); if (READONLY) return setSaved('Abierta en otra pestaña: acá no se guarda'); try { const w = []; if (client) w.push(DB.put('clients', client.id, client)); if (project) { project.at = Date.now(); w.push(DB.put('projects', project.id, project)); } await Promise.all(w); setSaved(filesW ? 'Guardando video…' : DB.db ? 'Guardado en este navegador' : 'Sin guardado en este navegador'); } catch { setSaved('No se pudo guardar: falta espacio'); } }
+addEventListener('pagehide', () => saveNow()); document.addEventListener('visibilitychange', () => { if (document.hidden && client) saveNow(); });
 
 /* ---------- deshacer ---------- */
 const undoS = [];
-const mark = () => { undoS.push(JSON.stringify(project.clips)); if (undoS.length > 60) undoS.shift(); $('#undo').disabled = false; };
-function undo() { const s = undoS.pop(); if (!s) return; project.clips = JSON.parse(s); $('#undo').disabled = !undoS.length; changed(); }
+const snap = () => JSON.stringify({ clips: project.clips, recs: project.recs, sel: project.sel, extra: project.extra || [], strat: project.strat, w: project.srcs.map(s => [s.id, s.words && s.words.map(w => w.k ? [w.t, 1] : w.t)]) });
+const mark = () => { undoS.push(snap()); if (undoS.length > 60) undoS.shift(); $('#undo').disabled = false; };
+function undo() {
+  const j = undoS.pop(); if (!j) return; const { w, ...o } = JSON.parse(j); Object.assign(project, o);
+  for (const [id, ws] of w) { const s = srcOf(id); if (ws && s && s.words && s.words.length === ws.length) ws.forEach((v, i) => { const x = s.words[i]; if (Array.isArray(v)) { x.t = v[0]; x.k = true; } else { x.t = v; delete x.k; } }); }
+  slots = null; $('#undo').disabled = !undoS.length; changed(); }
 
 const srcOf = id => project && project.srcs.find(s => s.id === id);
 const clipOf = id => project && project.clips.find(c => c.id === id);
 const byRole = r => project.clips.filter(c => c.role === r);
-const labelOf = c => ROLES[c.role].k + (byRole(c.role).indexOf(c) + 1);
+// número fijo por pieza: el código de un anuncio ya exportado no cambia aunque borres otras
+const labelOf = c => { if (!c.no) { const l = byRole(c.role), k = ROLES[c.role].k; let n = Math.max(0, ...l.map(x => x.no || 0), ...Object.keys(project.codes || {}).filter(x => x[0] === k).map(x => +x.slice(1))); (l.includes(c) ? l : [c]).forEach(x => { x.no ||= ++n; }); } return ROLES[c.role].k + c.no; };
 
 /* ---------- capacidades de Claude ---------- */
-let DL = null, SAMPLE = null, IMGS = 0;
+let DL = null, SAMPLE = null, IMGS = 0, WEBS = false;
 const capsReady = (async () => {
   if (!(window.claude && window.claude.use)) return;
   try { DL = await window.claude.use('downloads'); } catch {}
   try { SAMPLE = await window.claude.use('sample'); } catch {}
-  if (SAMPLE) try { const l = await SAMPLE.limits(); IMGS = l.images ? l.images.maxCount : 0; } catch {}
+  if (SAMPLE) try { const l = await SAMPLE.limits(); IMGS = l.images ? l.images.maxCount : 0; WEBS = !!l.webSearch; } catch {}
 })();
 const loadScript = src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => no(new Error('No se pudo cargar ' + src)); document.head.append(s); });

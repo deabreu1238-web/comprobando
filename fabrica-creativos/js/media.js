@@ -18,14 +18,14 @@ const thumbAt = (src, t) => src.img ? Promise.resolve(src.thumb) : withEye(src, 
 function mount(src, file) { const url = URL.createObjectURL(file), r = { file, url }; rt.set(src.id, r); if (src.img) { r.img = new Image(); r.img.src = url; } return r; }
 function unmount(id) { const r = rt.get(id); if (!r) return; [r.eye, ...(r.els || [])].forEach(v => v && v.remove()); if (r.input) try { r.input.dispose(); } catch {} setTimeout(() => URL.revokeObjectURL(r.url), 2000); rt.delete(id); }
 async function addSource(file, kind) {
-  const src = { id: uid(), name: file.name, kind, img: isImg(file), dur: 0, w: 0, h: 0, thumb: '', words: null, phr: [], faces: [], state: 'cargando' };
+  const P = project, src = { id: uid(), name: file.name, size: file.size, kind, img: isImg(file), dur: 0, w: 0, h: 0, thumb: '', words: null, phr: [], faces: [], state: 'cargando' };
   const r = mount(src, file);
   try {
     if (src.img) { await r.img.decode(); src.w = r.img.naturalWidth; src.h = r.img.naturalHeight; src.dur = 5; src.thumb = shot(r.img, src.w, src.h).toDataURL('image/jpeg', .7); }
     else { const v = await eye(src); if (!v.videoWidth) throw 0; src.w = v.videoWidth; src.h = v.videoHeight; let d = v.duration; if (!isFinite(d)) { v.currentTime = 1e7; await once(v, 'seeked', 6000); d = v.duration; } if (!isFinite(d) || !d) throw 0; src.dur = d; src.thumb = await thumbAt(src, d * .3); }
   } catch { unmount(src.id); toast('No pude leer "' + file.name + '". Exportalo en MP4 (H.264) desde el celu o CapCut y probá de nuevo.'); return null; }
-  src.state = 'listo'; project.srcs.push(src);
-  DB.put('files', src.id, file).catch(() => toast('"' + file.name + '" anda, pero no entra en el guardado de este navegador: si recargás vas a tener que subirlo de nuevo.'));
+  src.state = 'listo'; P.srcs.push(src);
+  putFile(src.id, file);
   touch(); return src;
 }
 
@@ -98,21 +98,27 @@ const cores = navigator.hardwareConcurrency || 4, mem = navigator.deviceMemory |
 let workers = []; let seqW = 0;
 function spawn(onDl) {
   const w = { pend: new Map(), w: new Worker(URL.createObjectURL(new Blob([WORKER], { type: 'text/javascript' })), { type: 'module' }) };
-  w.ready = new Promise((res, rej) => { w.w.onmessage = ({ data: m }) => { if (m.type === 'dl') onDl && onDl(m.got); else if (m.type === 'ok') res(w); else if (m.type === 'err' && m.id == null) rej(new Error(m.msg)); else { const p = w.pend.get(m.id); w.pend.delete(m.id); if (p) m.type === 'err' ? p[1](new Error(m.msg)) : p[0](m.chunks); } }; w.w.onerror = e => rej(new Error(e.message || 'No se pudo iniciar la transcripción')); });
+  w.ready = new Promise((res, rej) => { w.no = rej; w.w.onmessage = ({ data: m }) => { if (m.type === 'dl') onDl && onDl(m.got); else if (m.type === 'ok') res(w); else if (m.type === 'err' && m.id == null) rej(new Error(m.msg)); else { const p = w.pend.get(m.id); w.pend.delete(m.id); if (p) m.type === 'err' ? p[1](new Error(m.msg)) : p[0](m.chunks); } }; w.w.onerror = e => rej(new Error(e.message || 'No se pudo iniciar la transcripción')); });
   w.asr = pcm => new Promise((res, rej) => { const id = ++seqW; w.pend.set(id, [res, rej]); w.w.postMessage({ type: 'asr', id, pcm }, [pcm.buffer]); });
   w.w.postMessage({ type: 'load', hosted, base: BASE, lib: hosted ? BASE + 'lib/transformers.js' : CDN_T });
   return w;
 }
+let trStop = null;
+function stopTr() { if (!trStop) return; trStop.stop = true; workers.forEach(w => { w.pend.forEach(p => p[1]({ code: 'cancelled' })); w.w.terminate(); if (w.no) w.no({ code: 'cancelled' }); }); workers = []; }
 async function transcribe(src, report) {
-  report('Leyendo el audio', 0); const pcm = await pcm16(src, p => report('Leyendo el audio', p * .08));
+  const ctl = trStop = { stop: false }, halt = () => { if (ctl.stop) throw { code: 'cancelled' }; };
+  try { await transcribe_(src, report, halt); halt(); } catch (e) { if (ctl.stop) throw { code: 'cancelled' }; throw e; } finally { if (trStop === ctl) trStop = null; }
+}
+async function transcribe_(src, report, halt) {
+  report('Leyendo el audio', 0); const pcm = await pcm16(src, p => { halt(); report('Leyendo el audio', p * .08); }); halt();
   const total = pcm.length / 16000, { reg, en } = vad(pcm), wins = windows(reg, en, total);
   if (!wins.length) { src.words = []; src.phr = []; src.state = 'sin voz'; return; }
   if (!workers.length) { const w = spawn(g => report('Bajando el modelo de voz (solo la primera vez)', .08, Math.min(80, Math.round(g / 1e6)) + ' de 80 MB')); workers.push(w); try { await w.ready; } catch (e) { workers = []; throw e; } }
   while (workers.length < Math.min(NW, wins.length)) { const w = spawn(); w.ready.catch(() => { workers = workers.filter(x => x !== w); }); workers.push(w); }
   const todo = wins.map((w, i) => [i, w]), got = [], all = wins.reduce((s, w) => s + w[1] - w[0], 0); let done = 0; const t0 = performance.now();
   report('Transcribiendo', .1);
-  const work = async w => { try { await w.ready; } catch { return; } while (todo.length) { const [i, [a, b]] = todo.shift(); const ch = await w.asr(pcm.slice(Math.floor(a * 16000), Math.floor(b * 16000))); got[i] = ch.map(c => ({ t: String(c.text).trim(), s: a + (c.timestamp[0] ?? 0), e: a + (c.timestamp[1] ?? c.timestamp[0] ?? 0), lim: b })); done += b - a; const el = (performance.now() - t0) / 1000; report('Transcribiendo', .1 + .9 * done / all, done < all ? 'faltan unos ' + fmtM(el / done * (all - done)) : ''); } };
-  await Promise.all(workers.map(work));
+  const work = async w => { try { await w.ready; } catch { return; } while (todo.length) { halt(); const [i, [a, b]] = todo.shift(), cut = () => pcm.slice(Math.floor(a * 16000), Math.floor(b * 16000)); let ch; try { ch = await w.asr(cut()); } catch (e) { halt(); ch = await w.asr(cut()); } got[i] = ch.map(c => ({ t: String(c.text).trim(), s: a + (c.timestamp[0] ?? 0), e: a + (c.timestamp[1] ?? c.timestamp[0] ?? 0), lim: b })); done += b - a; const el = (performance.now() - t0) / 1000; report('Transcribiendo', .1 + .9 * done / all, done < all ? 'faltan unos ' + fmtM(el / done * (all - done)) : ''); } };
+  await Promise.all(workers.map(work)); halt(); if (todo.length) throw new Error('se cortó antes de terminar. Tocá "Armar los anuncios" para reintentar');
   src.words = tidy(got.flat().filter(Boolean), reg); src.phr = phrases(src.words, en); src.state = pl(src.phr.length, 'frase'); src.score = undefined;
 }
 function tidy(ws, reg) {
