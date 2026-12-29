@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Fábrica de creativos</title>
-<meta name="claude:search" content="Editor de video para anuncios: subís tus clips crudos en tres columnas (ganchos, cuerpos y cierres), los recortás, les ponés textos y la herramienta arma todas las combinaciones posibles y las exporta en MP4 en lote. Interfaz oscura de editor, con vista previa vertical, zonas seguras de Reels, barra de progreso, logo y música. Parecido a un generador de variantes o a un editor tipo CapCut para pruebas de creativos.">
+<meta name="claude:search" content="Editor de anuncios en video con cerebro creativo: subís el video crudo entero de una grabación, la herramienta lo transcribe en el navegador, Claude elige los mejores ganchos, cuerpos y cierres, y arma todas las combinaciones con cortes dinámicos, subtítulos y textos en pantalla, listas para exportar en MP4. También permite armar a mano con clips sueltos. Interfaz oscura de editor con vista previa vertical y zonas seguras de Reels.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800;900&family=Inter+Tight:wght@800;900&display=swap" rel="stylesheet">
 <style>
@@ -24,19 +24,64 @@ p{margin:0}
 .brand p{color:var(--mu);font-size:13.5px}
 .tag{font-size:12.5px;font-weight:600;color:var(--mu);background:var(--p2);border-radius:999px;padding:5px 11px;box-shadow:inset 0 0 0 1px var(--ln)}
 .tag.warn{color:#ffcf8a}
-.app{display:grid;grid-template-columns:330px minmax(0,1fr) 310px;grid-template-areas:"lib stage style" "combos combos combos";gap:12px;padding:12px clamp(12px,2vw,24px) 40px;max-width:1680px;margin:0 auto}
+.app{display:grid;grid-template-columns:330px minmax(0,1fr) 310px;grid-template-areas:"brain brain brain" "lib stage style" "combos combos combos";gap:12px;padding:12px clamp(12px,2vw,24px) 40px;max-width:1680px;margin:0 auto}
 .panel{background:var(--p1);border-radius:18px;box-shadow:inset 0 0 0 1px var(--ln)}
+/* cerebro */
+.auto{grid-area:brain;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:12px;padding:16px;background:radial-gradient(70% 120% at 100% 0%,#ff6a3d1f,transparent 60%),radial-gradient(50% 100% at 0% 100%,#ff3d7f14,transparent 60%),var(--p1)}
+.auto h2{font-size:clamp(20px,2.2vw,26px);font-weight:800;line-height:1.15}
+.auto .sub{color:var(--mu);font-size:14.5px;margin-top:6px;max-width:60ch}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}
+.steps span{font-size:12.5px;font-weight:700;border-radius:999px;padding:4px 10px;background:var(--p3);color:var(--mu)}
+.steps span.on{background:#ff6a3d26;color:#ffb199}
+.steps span.ok{background:#3ee08f1f;color:#9ff0c6}
+.bigdrop{display:grid;place-items:center;text-align:center;gap:6px;border:1.5px dashed #ff6a3d77;border-radius:16px;padding:22px 16px;background:#ff6a3d0a;cursor:pointer;position:relative;transition:background .15s}
+.bigdrop:hover,.bigdrop.over{background:#ff6a3d17}
+.bigdrop b{font-size:16px}
+.bigdrop span{color:var(--mu);font-size:13.5px}
+.bigdrop input{position:absolute;width:1px;height:1px;opacity:0}
+.bigdrop:focus-within{outline:2px solid var(--ac)}
+.brief{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.brief label{display:grid;gap:4px;font-size:12.5px;font-weight:600;color:var(--mu)}
+.brief input{min-height:38px;background:var(--bg);border:0;border-radius:9px;padding:0 10px;box-shadow:inset 0 0 0 1px var(--ln);font-size:14px;color:var(--tx);font-weight:500}
+.brief input:focus{outline:0;box-shadow:inset 0 0 0 1.5px var(--ac)}
+.srcs{display:grid;gap:6px;margin-top:12px}
+.src{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--p2);border-radius:12px;padding:8px 10px;box-shadow:inset 0 0 0 1px var(--ln)}
+.src img{width:40px;height:40px;border-radius:8px;object-fit:cover;background:#000}
+.src b{font-size:14px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.src small{color:var(--mu);font-size:12.5px}
+.right{display:grid;gap:10px;align-content:start}
+.status{background:var(--p2);border-radius:14px;padding:12px 14px;display:grid;gap:8px;box-shadow:inset 0 0 0 1px var(--ln)}
+.status>div:first-child{display:flex;justify-content:space-between;gap:10px;font-size:14px;flex-wrap:wrap}
+.status small{color:var(--mu)}
+.tr{max-height:300px;overflow:auto;display:grid;gap:2px;background:var(--bg);border-radius:12px;padding:6px;box-shadow:inset 0 0 0 1px var(--ln)}
+.ln{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:8px;align-items:start;padding:6px 8px;border-radius:8px;font-size:14px}
+.ln:hover{background:var(--p2)}
+.ln time{color:var(--mu2);font-size:12px;font-variant-numeric:tabular-nums;padding-top:2px}
+.ln.out{opacity:.45}
+.ln.out span{text-decoration:line-through}
+.ln .tags{display:flex;gap:3px;flex-wrap:wrap;justify-content:flex-end}
+.res{display:grid;gap:10px}
+.res .sum{font-size:15px}
+.res .sum b{color:#ffb199}
+.warnbox{background:#ffb4501a;color:#ffd9a3;border-radius:12px;padding:10px 12px;font-size:13.5px}
+.warnbox b{color:#ffcf8a}
+.copys{display:grid;gap:6px}
+.copy{background:var(--p2);border-radius:12px;padding:10px 12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:start;box-shadow:inset 0 0 0 1px var(--ln);font-size:14px}
+.copy small{display:block;color:var(--mu);font-weight:700;font-size:12px;margin-top:4px}
+details.man{background:var(--p2);border-radius:12px;padding:10px 12px;box-shadow:inset 0 0 0 1px var(--ln)}
+details.man summary{cursor:pointer;font-weight:600;font-size:14px}
+details.man textarea{width:100%;min-height:110px;background:var(--bg);border:0;border-radius:9px;padding:8px 10px;box-shadow:inset 0 0 0 1px var(--ln);font-size:13px;margin-top:8px}
+/* columnas */
 .lib{grid-area:lib;display:grid;gap:12px;align-content:start}
 .stage{grid-area:stage;padding:14px;display:flex;flex-direction:column;gap:12px;align-items:center;min-height:420px}
 .style{grid-area:style;padding:16px;display:grid;gap:18px;align-content:start}
 .combos{grid-area:combos;padding:16px}
-/* columnas */
 .lane{padding:12px;display:grid;gap:10px}
 .lane>header{display:flex;align-items:center;gap:10px}
 .lane>header b{font-size:15.5px;font-weight:700}
 .lane>header .n{font-size:12.5px;font-weight:700;border-radius:999px;padding:1px 8px;background:var(--p3);color:var(--mu)}
 .dot{width:10px;height:10px;border-radius:50%;flex:none}
-.add{margin-left:auto;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:10px;background:var(--p3);font-weight:600;font-size:13.5px;cursor:pointer;box-shadow:inset 0 0 0 1px var(--ln)}
+.add{margin-left:auto;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:10px;background:var(--p3);font-weight:600;font-size:13.5px;cursor:pointer;box-shadow:inset 0 0 0 1px var(--ln);position:relative}
 .add:hover{background:#2d323c}
 .add input{position:absolute;width:1px;height:1px;opacity:0}
 .add:focus-within{outline:2px solid var(--ac)}
@@ -48,6 +93,7 @@ p{margin:0}
 .th{grid-row:span 2;width:72px;height:72px;border-radius:9px;overflow:hidden;background:#000;border:0;padding:0;position:relative}
 .th img{width:100%;height:100%;object-fit:cover;display:block}
 .th span{position:absolute;left:4px;bottom:4px;font-size:11px;font-weight:700;background:#000c;border-radius:5px;padding:0 5px}
+.th em{position:absolute;right:4px;top:4px;font-style:normal;font-size:10.5px;font-weight:800;background:var(--grad);color:#1a0b06;border-radius:5px;padding:0 5px}
 .row1{display:flex;gap:6px;align-items:center}
 .nm{flex:1;background:transparent;border:0;border-radius:6px;padding:3px 4px;font-weight:600;font-size:14px}
 .nm:hover,.nm:focus{background:var(--p3)}
@@ -56,6 +102,7 @@ p{margin:0}
 .mt{font-size:12.5px;color:var(--mu);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .mt select{background:var(--p3);border:0;border-radius:6px;padding:2px 4px;font-size:12.5px}
 .mt label{display:inline-flex;gap:4px;align-items:center;cursor:pointer}
+.why{grid-column:1/-1;font-size:12.5px;color:var(--mu);border-left:2px solid var(--ac);padding-left:8px}
 .card textarea,.card .tx{grid-column:1/-1;width:100%;background:var(--bg);border:0;border-radius:8px;padding:8px 10px;font-size:14px;resize:vertical;box-shadow:inset 0 0 0 1px var(--ln)}
 .card textarea{min-height:58px}
 .card textarea:focus,.card .tx:focus{outline:0;box-shadow:inset 0 0 0 1.5px var(--ac)}
@@ -72,22 +119,24 @@ canvas{display:block;max-width:100%;max-height:min(64vh,760px);width:auto;height
 .tpi{flex:1;display:grid}
 .tpi b{font-size:14.5px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tpi span{font-size:13px;color:var(--mu);font-variant-numeric:tabular-nums}
-.pb{height:4px;background:var(--p3);border-radius:4px;overflow:hidden;margin-top:6px}.pb i{display:block;height:100%;width:0;background:var(--grad)}
+.pb{height:4px;background:var(--p3);border-radius:4px;overflow:hidden;margin-top:6px}.pb i{display:block;height:100%;width:0;background:var(--grad);transition:width .2s}
 .trim{width:100%;max-width:640px;display:grid;gap:10px;background:var(--p2);border-radius:14px;padding:12px;box-shadow:inset 0 0 0 1px var(--ln)}
-.trim>div:first-child{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--mu)}
+.trim>div:first-child{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--mu);flex-wrap:wrap}
 .trim>div:first-child b{color:var(--tx)}
 .tl{position:relative;height:44px;background:var(--bg);border-radius:9px;cursor:pointer;touch-action:none;overflow:hidden}
 .tl .fs{position:absolute;inset:0;display:flex;opacity:.55}
 .tl .fs img{pointer-events:none;-webkit-user-drag:none;user-select:none;flex:1;min-width:0;object-fit:cover;height:100%}
-.rg{position:absolute;top:0;bottom:0;background:#ff6a3d2e;border-block:2px solid var(--ac)}
+.rg{position:absolute;top:0;bottom:0;background:#ff6a3d2e;border-block:2px solid var(--ac);pointer-events:none}
 .hd{position:absolute;top:0;bottom:0;width:14px;margin-left:-7px;background:var(--ac);border-radius:4px;cursor:ew-resize;touch-action:none}
 .hd::after{content:"";position:absolute;left:5px;top:14px;bottom:14px;width:4px;border-inline:1.5px solid #1a0b06}
 .ph{position:absolute;top:-2px;bottom:-2px;width:2px;background:#fff;margin-left:-1px;pointer-events:none}
-.tb{display:flex;gap:8px;flex-wrap:wrap}
+.multi{font-size:13.5px;color:var(--mu)}
+.tb{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 14px;border-radius:10px;border:0;background:var(--p3);font-weight:600;font-size:14px;box-shadow:inset 0 0 0 1px var(--ln)}
 .btn:hover{background:#2d323c}
 .btn.pri{background:var(--grad);color:#1a0b06;font-weight:800;box-shadow:0 10px 30px -12px #ff4d5f}
-.btn.pri:disabled{opacity:.45;cursor:not-allowed}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.big{min-height:52px;padding:0 22px;font-size:16px;border-radius:14px}
 .btn.sm{min-height:34px;padding:0 10px;font-size:13px}
 kbd{font:600 11px Geist,sans-serif;background:var(--bg);border-radius:4px;padding:1px 5px;color:var(--mu)}
 /* estilo */
@@ -101,7 +150,7 @@ kbd{font:600 11px Geist,sans-serif;background:var(--bg);border-radius:4px;paddin
 .seg input:checked+span{background:var(--p3);color:var(--tx);box-shadow:inset 0 0 0 1px var(--ln2)}
 .seg input:focus-visible+span{outline:2px solid var(--ac)}
 .chk{display:flex;align-items:center;gap:10px;font-size:14px;cursor:pointer;min-height:32px}
-.chk input{width:18px;height:18px;accent-color:var(--ac)}
+.chk input{width:18px;height:18px;accent-color:var(--ac);flex:none}
 input[type=range]{width:100%;accent-color:var(--ac)}
 .rl{display:flex;justify-content:space-between;font-size:13px;color:var(--mu)}
 .rl output{color:var(--tx);font-weight:600}
@@ -125,32 +174,60 @@ hr{border:0;border-top:1px solid var(--ln);margin:0}
 .r.on{box-shadow:inset 0 0 0 1.5px var(--ac)}
 .r input{width:18px;height:18px;accent-color:var(--ac)}
 .pills{display:flex;gap:4px}
-.pill{font-size:12px;font-weight:800;border-radius:6px;padding:2px 7px;color:#0b0c0f}
+.pill{font-size:12px;font-weight:800;border-radius:6px;padding:2px 7px;color:#0b0c0f;white-space:nowrap}
 .r .hk{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .r .hk small{color:var(--mu);margin-left:6px}
 .r .du{font-size:13px;color:var(--mu);font-variant-numeric:tabular-nums}
-.r .ac{display:flex;gap:6px}
-.done{font-size:12px;font-weight:700;color:var(--k);align-self:center}
+.r .ac{display:flex;gap:6px;align-items:center}
+.done{font-size:12px;font-weight:700;color:var(--k)}
 .empty{color:var(--mu);padding:18px;text-align:center;border:1.5px dashed var(--ln2);border-radius:12px}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#fff;color:#0b0c0f;font-weight:600;padding:12px 16px;border-radius:12px;box-shadow:0 14px 40px #000a;z-index:20;max-width:calc(100% - 32px)}
 #pool{position:fixed;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none;overflow:hidden}
-body.busy .lib,body.busy .style,body.busy .trim{pointer-events:none;opacity:.5}
-@media(max-width:1180px){.app{grid-template-columns:minmax(0,1fr) 300px;grid-template-areas:"stage style" "lib lib" "combos combos"}.lib{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:860px){.app{grid-template-columns:minmax(0,1fr);grid-template-areas:"stage" "lib" "style" "combos"}.lib{grid-template-columns:minmax(0,1fr)}canvas{max-height:58vh}}
-@media(max-width:560px){.r{grid-template-columns:auto minmax(0,1fr) auto;row-gap:6px}.r .pills{grid-column:2/-1;grid-row:1}.r .hk{grid-column:1/-1}.r .du{grid-column:1/2}.r .ac{grid-column:2/-1;justify-content:flex-end}.brand p{display:none}}
+body.busy .lib,body.busy .style,body.busy .trim,body.busy .auto{pointer-events:none;opacity:.5}
+@media(max-width:1180px){.app{grid-template-columns:minmax(0,1fr) 300px;grid-template-areas:"brain brain" "stage style" "lib lib" "combos combos"}.lib{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:860px){.app{grid-template-columns:minmax(0,1fr);grid-template-areas:"brain" "stage" "lib" "style" "combos"}.auto{grid-template-columns:minmax(0,1fr)}.lib{grid-template-columns:minmax(0,1fr)}canvas{max-height:58vh}}
+@media(max-width:560px){.brief{grid-template-columns:minmax(0,1fr)}.r{grid-template-columns:auto minmax(0,1fr) auto;row-gap:6px}.r .pills{grid-column:2/-1;grid-row:1}.r .hk{grid-column:1/-1}.r .du{grid-column:1/2}.r .ac{grid-column:2/-1;justify-content:flex-end}.brand p{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
 
 <header class="top">
- <div class="brand"><i><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h10v14H4zM14 9l6-3v12l-6-3" fill="none" stroke="#1a0b06" stroke-width="2.4" stroke-linejoin="round"/></svg></i><div><h1>Fábrica de creativos</h1><p>Subí tus crudos, combiná ganchos, cuerpos y cierres y exportá todas las versiones de una.</p></div></div>
+ <div class="brand"><i><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h10v14H4zM14 9l6-3v12l-6-3" fill="none" stroke="#1a0b06" stroke-width="2.4" stroke-linejoin="round"/></svg></i><div><h1>Fábrica de creativos</h1><p>Del crudo entero a decenas de anuncios: transcribe, elige lo mejor, corta, subtitula y exporta.</p></div></div>
  <span class="tag" id="fmtTag">Exporta en MP4</span>
 </header>
 
 <main class="app">
+ <section class="panel auto" id="auto" aria-label="Cerebro creativo">
+  <div>
+   <h2>Soltá el crudo entero. El cerebro arma los ads.</h2>
+   <p class="sub">Transcribe la grabación acá mismo, detecta los mejores ganchos, el cuerpo y los cierres, descarta tomas falladas y muletillas, y arma todas las combinaciones con subtítulos.</p>
+   <div class="steps" id="steps"><span data-s="1">1 · Subir crudo</span><span data-s="2">2 · Transcribir</span><span data-s="3">3 · Cerebro creativo</span><span data-s="4">4 · Revisar y exportar</span></div>
+   <label class="bigdrop" id="bigdrop"><input type="file" id="rawIn" accept="video/*,.mov,.mp4,.webm,.m4v" multiple><b>Subí el crudo de grabación</b><span>Uno o varios videos. Arrastralos acá o tocá para elegir.</span></label>
+   <div class="srcs" id="srcs"></div>
+   <div class="brief">
+    <label>Marca o producto<input id="bMarca" placeholder="Ej: Tienda de mates Pampa" autocomplete="off"></label>
+    <label>Oferta<input id="bOferta" placeholder="Ej: 20% off y envío gratis" autocomplete="off"></label>
+    <label>Llamado a la acción<input id="bCta" placeholder="Ej: Escribinos por WhatsApp" autocomplete="off"></label>
+    <label>Público<input id="bPublico" placeholder="Ej: dueños de tiendas online" autocomplete="off"></label>
+   </div>
+  </div>
+  <div class="right">
+   <div class="status" id="status"><div><b id="stT">Esperando el crudo</b><small id="stE"></small></div><div class="pb"><i id="stB"></i></div><small id="stH">La transcripción se hace en tu navegador: el video no se sube a ningún lado.</small></div>
+   <div class="tb"><button class="btn pri big" type="button" id="brainBtn" disabled>Armar los ads con el cerebro creativo</button><button class="btn" type="button" id="brainStop" hidden>Frenar</button></div>
+   <div class="res" id="res" hidden></div>
+   <details class="man" id="manual" hidden><summary>No tengo el cerebro acá: hacerlo copiando y pegando en Claude</summary>
+    <p style="font-size:13.5px;color:var(--mu);margin-top:8px">1) Copiá el pedido. 2) Pegalo en un chat con Claude. 3) Pegá acá la respuesta y tocá Aplicar.</p>
+    <div class="tb" style="margin-top:8px"><button class="btn sm" type="button" id="copyPrompt">Copiar pedido</button></div>
+    <textarea id="pasteIn" placeholder="Pegá acá la respuesta de Claude (el JSON)" aria-label="Respuesta de Claude"></textarea>
+    <div class="tb" style="margin-top:8px"><button class="btn sm pri" type="button" id="applyPaste">Aplicar respuesta</button></div>
+   </details>
+   <div class="tr" id="tr" hidden></div>
+  </div>
+ </section>
+
  <section class="lib" id="lib" aria-label="Clips">
-  <div class="demo-note" id="demoNote"><span>Estos son clips de ejemplo para que veas cómo funciona. Subí tus crudos en cada columna.</span><button type="button" id="clearDemo">Sacar ejemplos</button></div>
+  <div class="demo-note" id="demoNote"><span>Estos son clips de ejemplo para que veas cómo funciona. Subí un crudo arriba o tus clips en cada columna.</span><button type="button" id="clearDemo">Sacar ejemplos</button></div>
  </section>
 
  <section class="panel stage" aria-label="Vista previa">
@@ -161,8 +238,11 @@ body.busy .lib,body.busy .style,body.busy .trim{pointer-events:none;opacity:.5}
   </div>
   <div class="trim" id="trim" hidden>
    <div><span>Recorte de <b id="trName"></b></span><span id="trInfo"></span></div>
-   <div class="tl" id="tl"><div class="fs" id="fs"></div><div class="rg" id="rg"></div><div class="hd" id="hIn" tabindex="0" role="slider" aria-label="Inicio del recorte"></div><div class="hd" id="hOut" tabindex="0" role="slider" aria-label="Fin del recorte"></div><div class="ph" id="ph"></div></div>
-   <div class="tb"><button class="btn sm" type="button" id="mkIn">Empieza acá <kbd>I</kbd></button><button class="btn sm" type="button" id="mkOut">Termina acá <kbd>O</kbd></button><button class="btn sm" type="button" id="trReset">Usar el clip entero</button></div>
+   <div id="trSingle">
+    <div class="tl" id="tl"><div class="fs" id="fs"></div><div class="rg" id="rg"></div><div class="hd" id="hIn" tabindex="0" role="slider" aria-label="Inicio del recorte"></div><div class="hd" id="hOut" tabindex="0" role="slider" aria-label="Fin del recorte"></div><div class="ph" id="ph"></div></div>
+    <div class="tb" style="margin-top:10px"><button class="btn sm" type="button" id="mkIn">Empieza acá <kbd>I</kbd></button><button class="btn sm" type="button" id="mkOut">Termina acá <kbd>O</kbd></button><button class="btn sm" type="button" id="trReset">Usar el clip entero</button></div>
+   </div>
+   <div id="trMulti" class="tb"><span class="multi" id="trMultiT"></span><button class="btn sm" type="button" id="trJoin">Unir en un solo tramo para recortar</button></div>
   </div>
  </section>
 
@@ -173,6 +253,9 @@ body.busy .lib,body.busy .style,body.busy .trim{pointer-events:none;opacity:.5}
   <div class="grp"><span>Encuadre</span><div class="seg">
    <label><input type="radio" name="fit" id="fitC" value="cover" checked><span>Llenar</span></label><label><input type="radio" name="fit" id="fitB" value="blur"><span>Entero + fondo</span></label></div></div>
   <div class="grp"><span>Calidad</span><select id="q"><option value="1">1080p (recomendado para Meta)</option><option value="0.6667">720p (más liviano)</option></select></div>
+  <hr>
+  <label class="chk"><input type="checkbox" id="subs" checked>Subtítulos automáticos</label>
+  <label class="chk"><input type="checkbox" id="cuts" checked>Cortes dinámicos (saca las pausas)</label>
   <hr>
   <div class="grp"><span>Texto en pantalla</span><div class="seg">
    <label><input type="radio" name="tpos" id="tpT" value="top" checked><span>Arriba</span></label><label><input type="radio" name="tpos" id="tpC" value="center"><span>Centro</span></label><label><input type="radio" name="tpos" id="tpB" value="bottom"><span>Abajo</span></label></div>
@@ -187,7 +270,7 @@ body.busy .lib,body.busy .style,body.busy .trim{pointer-events:none;opacity:.5}
   <div class="grp"><span>Audio</span>
    <div class="rl"><span>Volumen de los clips</span><output id="volO"></output></div><input type="range" id="vol" min="0" max="150" step="5" value="100">
    <div class="file"><label class="add" style="margin:0">Música de fondo<input type="file" id="musicIn" accept="audio/*"></label><span class="fn" id="musicName">Sin música</span><button class="ib" type="button" id="musicDel" aria-label="Quitar música" hidden>✕</button></div>
-   <div class="rl"><span>Volumen de la música</span><output id="mvolO"></output></div><input type="range" id="mvol" min="0" max="100" step="5" value="25">
+   <div class="rl"><span>Volumen de la música</span><output id="mvolO"></output></div><input type="range" id="mvol" min="0" max="100" step="5" value="15">
   </div>
   <hr>
   <div class="grp"><span>Logo o marca de agua</span>
@@ -200,9 +283,9 @@ body.busy .lib,body.busy .style,body.busy .trim{pointer-events:none;opacity:.5}
 
  <section class="panel combos" aria-label="Combinaciones">
   <div class="ch"><h2>Combinaciones <span id="cnt"></span></h2>
-   <div class="tb"><button class="btn sm" type="button" id="selAll">Elegir todas</button><button class="btn sm" type="button" id="selNone">Ninguna</button><button class="btn sm" type="button" id="zipBtn" hidden>Descargar todo (.zip)</button><button class="btn pri" type="button" id="exp">Exportar</button></div></div>
+   <div class="tb"><button class="btn sm" type="button" id="selBest">Las 10 mejores</button><button class="btn sm" type="button" id="selAll">Todas</button><button class="btn sm" type="button" id="selNone">Ninguna</button><button class="btn sm" type="button" id="zipBtn" hidden>Descargar todo (.zip)</button><button class="btn pri" type="button" id="exp">Exportar</button></div></div>
   <p class="formula" id="formula"></p>
-  <div class="prog" id="prog" hidden><div><b id="pgT"></b><small id="pgE"></small></div><div class="pb"><i id="pgB"></i></div><div class="tb"><button class="btn sm" type="button" id="cancel">Cancelar</button><small style="color:var(--mu);align-self:center">Dejá esta pestaña abierta y a la vista mientras exporta: se graba en tiempo real.</small></div></div>
+  <div class="prog" id="prog" hidden><div><b id="pgT"></b><small id="pgE"></small></div><div class="pb"><i id="pgB"></i></div><div class="tb"><button class="btn sm" type="button" id="cancel">Cancelar</button><small style="color:var(--mu)">Dejá esta pestaña abierta y a la vista mientras exporta: se graba en tiempo real.</small></div></div>
   <div class="rows" id="rows"></div>
  </section>
 </main>
@@ -215,9 +298,11 @@ body.busy .lib,body.busy .style,body.busy .trim{pointer-events:none;opacity:.5}
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const fmtT = t => { t = Math.max(0, t || 0); const m = Math.floor(t / 60), s = t - m * 60; return m + ':' + (s < 10 ? '0' : '') + s.toFixed(1).replace('.', ','); };
+const fmtM = t => { t = Math.max(0, Math.round(t || 0)); return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); };
+const pl = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
 const lines = s => String(s || '').split('\n').map(x => x.trim()).filter(Boolean);
 const toastEl = $('#toast'); let tt;
-const toast = m => { toastEl.textContent = m; toastEl.hidden = false; clearTimeout(tt); tt = setTimeout(() => toastEl.hidden = true, 4200); };
+const toast = m => { toastEl.textContent = m; toastEl.hidden = false; clearTimeout(tt); tt = setTimeout(() => toastEl.hidden = true, 4500); };
 
 const ROLES = {
   g: { n: 'Ganchos', s: 'Gancho', k: 'G', c: '#ff6a3d', hint: 'Los primeros 3 segundos. Subí varios: es lo que más se testea.' },
@@ -230,16 +315,17 @@ const MIME = ['video/mp4;codecs=avc1.640028,mp4a.40.2', 'video/mp4;codecs=avc1.4
 const EXT = MIME.startsWith('video/mp4') ? 'mp4' : 'webm';
 const fmtTag = $('#fmtTag');
 if (!MIME) { fmtTag.textContent = 'Este navegador no puede exportar video'; fmtTag.classList.add('warn'); }
-else if (!/avc1/.test(MIME) && EXT === 'mp4') { fmtTag.textContent = 'Exporta en MP4 (VP9) · para H.264 usá Chrome o Edge'; }
+else if (!/avc1/.test(MIME) && EXT === 'mp4') fmtTag.textContent = 'Exporta en MP4 (VP9) · para H.264 usá Chrome o Edge';
 else if (EXT === 'webm') { fmtTag.textContent = 'Exporta en WebM · para MP4 usá Chrome actualizado'; fmtTag.classList.add('warn'); }
 
 /* ---------- estado ---------- */
-const DEF = { fmt: '9x16', fit: 'cover', q: '1', tpos: 'top', tsty: 'caja', tsize: 6.5, color: '#ff6a3d', bar: true, safe: true, vol: 100, mvol: 25, lpos: 'tr', prefix: 'creativo' };
+const DEF = { fmt: '9x16', fit: 'cover', q: '1', tpos: 'top', tsty: 'caja', tsize: 6.5, color: '#ff6a3d', bar: true, safe: true, vol: 100, mvol: 15, lpos: 'tr', prefix: 'creativo', subs: true, cuts: true, bMarca: '', bOferta: '', bCta: '', bPublico: '' };
 let cfg = { ...DEF };
 try { Object.assign(cfg, JSON.parse(localStorage.getItem('fabrica-creativos') || '{}')); } catch {}
 const saveCfg = () => { try { localStorage.setItem('fabrica-creativos', JSON.stringify(cfg)); } catch {} };
 let clips = [], uid = 0, sel = new Set(), known = new Set(), results = new Map();
 let music = null, logo = null, view = null, busy = false;
+let sources = [], segs = [], brain = null;   // crudos, frases transcriptas, respuesta del cerebro
 
 /* ---------- audio y medios ---------- */
 let AC = null, recDest = null, monitor = null;
@@ -247,14 +333,16 @@ const audio = () => {
   if (!AC) { try { AC = new (window.AudioContext || window.webkitAudioContext)(); recDest = AC.createMediaStreamDestination(); monitor = AC.createGain(); monitor.connect(AC.destination); } catch { AC = null; } }
   if (AC && AC.state === 'suspended') AC.resume().catch(() => {});
 };
-const pool = $('#pool'), media = new Map();
-const mkEl = (tag, url) => { const el = document.createElement(tag); el.src = url; el.preload = 'auto'; el.playsInline = true; el.setAttribute('playsinline', ''); pool.appendChild(el); return el; };
+const poolEl = $('#pool');
+const mkEl = (tag, url) => { const el = document.createElement(tag); el.src = url; el.preload = 'auto'; el.playsInline = true; el.setAttribute('playsinline', ''); poolEl.appendChild(el); return el; };
 const wire = m => { if (AC && !m.gain) { try { const s = AC.createMediaElementSource(m.el); m.gain = AC.createGain(); s.connect(m.gain); m.gain.connect(recDest); m.gain.connect(monitor); } catch {} } return m; };
-const mediaFor = c => { let m = media.get(c.id); if (!m) { m = { el: mkEl('video', c.url) }; media.set(c.id, m); } return wire(m); };
+const pools = new Map();   // url -> [m0, m1]
+const pel = (url, k) => { let p = pools.get(url); if (!p) { p = []; pools.set(url, p); } if (!p[k]) p[k] = { el: mkEl('video', url) }; return wire(p[k]); };
+const dropPool = url => { const p = pools.get(url); if (p) { p.forEach(m => m && m.el.remove()); pools.delete(url); } };
 const waitEv = (el, ev, ms) => new Promise(r => { let done = false; const f = () => { if (done) return; done = true; el.removeEventListener(ev, f); r(); }; el.addEventListener(ev, f); setTimeout(f, ms); });
 const seek = async (el, t) => {
   if (el.readyState < 1) await waitEv(el, 'loadedmetadata', 8000);
-  if (Math.abs(el.currentTime - t) > 0.01) { const p = waitEv(el, 'seeked', 4000); el.currentTime = t; await p; }
+  if (Math.abs(el.currentTime - t) > 0.01) { const p = waitEv(el, 'seeked', 5000); el.currentTime = t; await p; }
   if (el.readyState < 2) await waitEv(el, 'loadeddata', 4000);
 };
 
@@ -290,7 +378,7 @@ function drawText(text) {
   const W = cv.width, H = cv.height, fs = Math.round(W * cfg.tsize / 100), lh = fs * 1.28;
   ctx.font = '800 ' + fs + 'px "Inter Tight",Geist,sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   const ls = wrap(text, W * .82), hT = ls.length * lh, vert = cfg.fmt === '9x16';
-  let y0 = cfg.tpos === 'top' ? H * (vert ? .17 : .08) : cfg.tpos === 'center' ? H / 2 - hT / 2 : H * (vert ? .62 : .9) - hT;
+  let y0 = cfg.tpos === 'top' ? H * (vert ? .17 : .08) : cfg.tpos === 'center' ? H * .4 - hT / 2 : H * (vert ? .62 : .9) - hT;
   if (cfg.tpos === 'bottom' && vert) y0 = Math.min(y0, H * .63 - hT);
   ls.forEach((l, i) => {
     const y = y0 + i * lh + lh / 2, w = ctx.measureText(l).width, px = fs * .38;
@@ -299,9 +387,21 @@ function drawText(text) {
     ctx.fillStyle = cfg.tsty === 'marca' ? '#fff' : '#0b0c0f'; ctx.fillText(l, W / 2, y + fs * .04);
   });
 }
+function drawCap(text) {
+  const W = cv.width, H = cv.height, fs = Math.round(W * .064), lh = fs * 1.18, vert = cfg.fmt === '9x16';
+  ctx.font = '900 ' + fs + 'px "Inter Tight",Geist,sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  const ls = wrap(text, W * .8), hT = ls.length * lh;
+  const yBase = cfg.tpos === 'bottom' ? H * (vert ? .44 : .5) : H * (vert ? .6 : .8);
+  ls.forEach((l, i) => {
+    const y = yBase - hT / 2 + i * lh + lh / 2;
+    ctx.lineJoin = 'round'; ctx.lineWidth = fs * .22; ctx.strokeStyle = '#000'; ctx.strokeText(l, W / 2, y);
+    ctx.fillStyle = '#fff'; ctx.fillText(l, W / 2, y);
+  });
+}
 function frame(p, local, global, total) {
   const W = cv.width, H = cv.height;
-  if (p.clip.kind === 'demo') drawDemo(p.clip, local); else { const m = media.get(p.clip.id); if (m) drawEl(m.el); }
+  if (p.clip.kind === 'demo') drawDemo(p.clip, local); else if (p.el) drawEl(p.el);
+  if (cfg.subs && p.clip.capL) { const c = p.clip.capL.find(x => local >= x.a && local < x.b); if (c) drawCap(c.text); }
   if (p.text) drawText(p.text);
   if (cfg.bar && total > 0) { const bh = Math.max(6, Math.round(H * .007)); ctx.fillStyle = '#ffffff40'; ctx.fillRect(0, 0, W, bh); ctx.fillStyle = cfg.color; ctx.fillRect(0, 0, W * Math.min(1, global / total), bh); }
   if (logo && logo.img.complete && logo.img.naturalWidth) {
@@ -312,26 +412,36 @@ function frame(p, local, global, total) {
 }
 const resize = () => { const [W, H] = dims(); if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; } $('#safe').hidden = !(cfg.safe && cfg.fmt === '9x16'); };
 
-/* ---------- motor de reproducción y grabación ---------- */
+/* ---------- motor: tramos, pre-carga y grabación ---------- */
 let runId = 0, playing = false;
-const dur = c => Math.max(.1, c.out - c.in);
+const dur = c => c.ranges.reduce((a, r) => a + (r[1] - r[0]), 0);
 const setPlaying = v => { playing = v; $('#icPlay').hidden = v; $('#icStop').hidden = !v; $('#play').setAttribute('aria-label', v ? 'Detener' : 'Reproducir'); };
-function stopAll() { runId++; media.forEach(m => { try { m.el.pause(); } catch {} }); if (music) try { music.el.pause(); } catch {} setPlaying(false); }
-function playPart(p, t0, total, my, onProg) {
+function stopAll() { runId++; pools.forEach(p => p.forEach(m => { try { m && m.el.pause(); } catch {} })); if (music) try { music.el.pause(); } catch {} setPlaying(false); }
+function plan(parts) {
+  const cnt = {}, items = []; let g = 0;
+  parts.forEach(p => {
+    let l = 0;
+    if (p.clip.kind === 'demo') { const d = dur(p.clip); items.push({ p, demo: true, a: 0, b: d, t0: g, l0: 0 }); g += d; return; }
+    for (const [a, b] of p.clip.ranges) { const u = p.clip.url, k = cnt[u] = ((cnt[u] ?? -1) + 1) % 2; items.push({ p, a, b, m: pel(u, k), t0: g, l0: l }); g += b - a; l += b - a; }
+  });
+  return { items, total: g };
+}
+function playItem(it, total, my, onProg, onStart) {
   return new Promise(res => {
-    const c = p.clip, d = dur(c);
-    if (c.kind === 'demo') {
-      const st = performance.now();
-      const tick = () => { if (my !== runId) return res(); const e = (performance.now() - st) / 1000; if (e >= d) return res(); frame(p, e, t0 + e, total); onProg && onProg(t0 + e, total, e); requestAnimationFrame(tick); };
+    const d = it.b - it.a, fp = { clip: it.p.clip, text: it.p.text, el: it.m && it.m.el };
+    if (it.demo) {
+      const st = performance.now(); onStart();
+      const tick = () => { if (my !== runId) return res(); const e = (performance.now() - st) / 1000; if (e >= d) return res(); frame(fp, it.l0 + e, it.t0 + e, total); onProg && onProg(it.t0 + e, total, it); requestAnimationFrame(tick); };
       tick(); return;
     }
-    const el = media.get(c.id).el; let started = performance.now();
-    el.play().catch(() => {});
+    const m = it.m, el = m.el; if (m.gain) m.gain.gain.value = it.p.clip.mute ? 0 : cfg.vol / 100;
+    const st = performance.now();
+    el.play().then(onStart, onStart);
     const tick = () => {
       if (my !== runId) { el.pause(); return res(); }
-      const e = el.currentTime - c.in;
-      if (el.currentTime >= c.out - 0.03 || el.ended || (el.paused && performance.now() - started > 1500 && e > d - .2)) { el.pause(); return res(); }
-      frame(p, Math.max(0, e), t0 + Math.max(0, e), total); onProg && onProg(t0 + Math.max(0, e), total, e);
+      const e = el.currentTime - it.a;
+      if (el.currentTime >= it.b - 0.025 || el.ended || (el.paused && performance.now() - st > 2000)) { el.pause(); return res(); }
+      const le = Math.max(0, Math.min(d, e)); frame(fp, it.l0 + le, it.t0 + le, total); onProg && onProg(it.t0 + le, total, it);
       requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);
@@ -339,23 +449,30 @@ function playPart(p, t0, total, my, onProg) {
 }
 async function run(parts, { record = false, onProg } = {}) {
   stopAll(); const my = runId; audio(); resize();
-  const total = parts.reduce((a, p) => a + dur(p.clip), 0);
-  for (const p of parts) if (p.clip.kind !== 'demo') { const m = mediaFor(p.clip); if (m.gain) m.gain.gain.value = p.clip.mute ? 0 : cfg.vol / 100; await seek(m.el, p.clip.in); if (my !== runId) return null; }
+  const { items, total } = plan(parts);
+  if (!items.length) return null;
+  const prep = it => it.demo ? Promise.resolve() : seek(it.m.el, it.a);
+  await prep(items[0]); if (my !== runId) return null;
   if (monitor) monitor.gain.value = record ? 0 : 1;
-  frame(parts[0], 0, 0, total);
+  frame({ clip: items[0].p.clip, text: items[0].p.text, el: items[0].m && items[0].m.el }, 0, 0, total);
   let rec = null, chunks = [], vstream = null;
   if (record) {
     vstream = cv.captureStream(30);
     const tracks = [...vstream.getVideoTracks(), ...(recDest ? recDest.stream.getAudioTracks() : [])];
-    const W = cv.width;
-    rec = new MediaRecorder(new MediaStream(tracks), { mimeType: MIME, videoBitsPerSecond: W >= 1080 ? 10e6 : 6e6, audioBitsPerSecond: 160e3 });
+    rec = new MediaRecorder(new MediaStream(tracks), { mimeType: MIME, videoBitsPerSecond: cv.width >= 1080 ? 10e6 : 6e6, audioBitsPerSecond: 160e3 });
     rec.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
     rec.start(500);
   }
   if (music) { wire(music); if (music.gain) music.gain.gain.value = cfg.mvol / 100; try { music.el.currentTime = 0; } catch {} music.el.play().catch(() => {}); }
   setPlaying(true);
-  let t0 = 0;
-  for (const p of parts) { if (my !== runId) break; await playPart(p, t0, total, my, onProg); t0 += dur(p.clip); }
+  let next = null;
+  for (let i = 0; i < items.length && my === runId; i++) {
+    if (next) await next;
+    const nx = items[i + 1];
+    next = null;
+    await playItem(items[i], total, my, onProg, () => { if (nx && !next) next = prep(nx); });
+    if (nx && !next) next = prep(nx);
+  }
   if (music) try { music.el.pause(); } catch {}
   const ok = my === runId;
   if (ok) setPlaying(false);
@@ -367,12 +484,38 @@ async function run(parts, { record = false, onProg } = {}) {
   return ok;
 }
 
+/* ---------- subtítulos ---------- */
+const segById = id => segs.find(s => s.id === id);
+function capChunks(text, t0, t1) {
+  const words = String(text).trim().split(/\s+/).filter(Boolean), groups = []; let cur = [];
+  for (const w of words) { cur.push(w); const s = cur.join(' '); if (cur.length >= 4 || s.length >= 20 || /[.,!?;:]$/.test(w)) { groups.push(s); cur = []; } }
+  if (cur.length) groups.push(cur.join(' '));
+  const tot = groups.reduce((a, g) => a + g.length + 3, 0) || 1; let t = t0;
+  return groups.map(g => { const d = (t1 - t0) * (g.length + 3) / tot; const r = { a: t, b: t + d, text: g.replace(/[.,;:]$/, '') }; t += d; return r; });
+}
+function buildCaps(c) {
+  c.capL = null; if (!c.segIds || !c.segIds.length) return;
+  const out = [];
+  for (const id of c.segIds) {
+    const s = segById(id); if (!s) continue;
+    for (const ch of capChunks(s.text, s.s, s.e)) {
+      let off = 0;
+      for (const [a, b] of c.ranges) {
+        const x = Math.max(a, ch.a), y = Math.min(b, ch.b);
+        if (y - x > 0.05) out.push({ a: off + x - a, b: off + y - a, text: ch.text });
+        off += b - a;
+      }
+    }
+  }
+  c.capL = out;
+}
+
 /* ---------- combinaciones ---------- */
 function variants(role) {
   const list = clips.filter(c => c.role === role);
   return list.flatMap((c, i) => {
-    if (role === 'g') { const t = lines(c.texts); if (t.length > 1) return t.map((x, j) => ({ clip: c, text: x, label: 'G' + (i + 1) + 'abcdefghijklmnopqrstuvwxyz'[j] })); return [{ clip: c, text: t[0] || '', label: 'G' + (i + 1) }]; }
-    return [{ clip: c, text: (c.texts || '').trim(), label: ROLES[role].k + (i + 1) }];
+    if (role === 'g') { const t = lines(c.texts); if (t.length > 1) return t.map((x, j) => ({ clip: c, text: x, label: 'G' + (i + 1) + 'abcdefghijklmnopqrstuvwxyz'[j], score: (c.score || 5) - j * .1 })); return [{ clip: c, text: t[0] || '', label: 'G' + (i + 1), score: c.score || 5 }]; }
+    return [{ clip: c, text: (c.texts || '').trim(), label: ROLES[role].k + (i + 1), score: c.score || 5 }];
   });
 }
 function combos() {
@@ -380,23 +523,23 @@ function combos() {
   if (!L.length) return [];
   let acc = [[]];
   for (const l of L) { const n = []; for (const a of acc) for (const v of l) { n.push([...a, v]); if (n.length >= 400) break; } acc = n; }
-  return acc.map(parts => ({ key: parts.map(p => p.clip.id + ':' + p.label + ':' + p.text).join('|'), label: parts.map(p => p.label).join(' · '), parts, dur: parts.reduce((a, p) => a + dur(p.clip), 0) }));
+  return acc.map(parts => ({ key: parts.map(p => p.clip.id + ':' + p.label + ':' + p.text).join('|'), label: parts.map(p => p.label).join(' · '), parts, dur: parts.reduce((a, p) => a + dur(p.clip), 0), score: parts.reduce((a, p) => a + p.score, 0) }));
 }
 const slug = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\w-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40);
 const fileName = c => (slug(cfg.prefix) || 'creativo') + '_' + c.parts.map(p => p.label).join('-') + '_' + cfg.fmt + '.' + EXT;
 
-/* ---------- interfaz: columnas ---------- */
+/* ---------- columnas ---------- */
 const lib = $('#lib');
 lib.insertAdjacentHTML('beforeend', Object.entries(ROLES).map(([r, o]) => '<div class="panel lane" data-role="' + r + '"><header><span class="dot" style="background:' + o.c + '"></span><b>' + o.n + '</b><span class="n" data-n="' + r + '">0</span><label class="add">+ Subir<input type="file" accept="video/*,.mov,.mp4,.webm" multiple data-up="' + r + '" aria-label="Subir ' + o.n.toLowerCase() + '"></label></header><div class="cards" data-cards="' + r + '"></div><p class="drop" data-drop="' + r + '">' + o.hint + '<br>Arrastrá los videos acá o tocá Subir.</p></div>').join(''));
-
+const isTrimmed = c => c.ranges.length > 1 || c.ranges[0][0] > 0.05 || c.ranges[0][1] < c.full - 0.05;
 function cardHTML(c) {
-  const o = ROLES[c.role];
   return '<article class="card' + (view && view.type === 'clip' && view.id === c.id ? ' sel' : '') + '" data-id="' + c.id + '">' +
-    '<button class="th" type="button" data-act="ver" aria-label="Ver y recortar ' + esc(c.name) + '"><img alt="" src="' + c.thumb + '"><span>' + fmtT(dur(c)) + '</span></button>' +
+    '<button class="th" type="button" data-act="ver" aria-label="Ver y recortar ' + esc(c.name) + '"><img alt="" src="' + c.thumb + '"><span>' + fmtT(dur(c)) + '</span>' + (c.score ? '<em>' + esc(c.score) + '/10</em>' : '') + '</button>' +
     '<div class="row1"><input class="nm" data-f="name" value="' + esc(c.name) + '" aria-label="Nombre del clip"><button class="ib" type="button" data-act="del" aria-label="Borrar clip">✕</button></div>' +
     '<div class="mt"><select data-f="role" aria-label="Tipo de clip">' + Object.entries(ROLES).map(([r, x]) => '<option value="' + r + '"' + (r === c.role ? ' selected' : '') + '>' + x.s + '</option>').join('') + '</select>' +
-    (c.in > 0.05 || c.out < c.full - 0.05 ? '<span>Recortado ' + fmtT(c.in) + '–' + fmtT(c.out) + '</span>' : '<span>Entero · ' + fmtT(c.full) + '</span>') +
+    '<span>' + (c.ranges.length > 1 ? c.ranges.length + ' tramos' : isTrimmed(c) ? 'Recortado' : 'Entero') + ' · ' + fmtT(dur(c)) + '</span>' +
     (c.kind === 'demo' ? '' : '<label><input type="checkbox" data-f="mute"' + (c.mute ? ' checked' : '') + '>Sin audio</label>') + '</div>' +
+    (c.why ? '<p class="why">' + esc(c.why) + '</p>' : '') +
     (c.role === 'g'
       ? '<textarea data-f="texts" rows="2" placeholder="Texto del gancho. Una línea por variante: cada línea es un creativo distinto." aria-label="Textos del gancho">' + esc(c.texts) + '</textarea>'
       : '<input class="tx" data-f="texts" value="' + esc(c.texts) + '" placeholder="Texto en pantalla (opcional)" aria-label="Texto en pantalla">') +
@@ -414,41 +557,42 @@ function renderLib() {
 const byId = id => clips.find(c => c.id === +id);
 lib.addEventListener('input', e => {
   const card = e.target.closest('.card'); if (!card) return; const c = byId(card.dataset.id), f = e.target.dataset.f; if (!c || !f) return;
-  if (f === 'name') c.name = e.target.value;
-  else if (f === 'texts') c.texts = e.target.value;
-  else if (f === 'mute') c.mute = e.target.checked;
-  else return;
+  if (f === 'name') c.name = e.target.value; else if (f === 'texts') c.texts = e.target.value; else if (f === 'mute') c.mute = e.target.checked; else return;
   changed(false);
 });
 lib.addEventListener('change', e => {
+  const r = e.target.dataset.up; if (r) { addFiles([...e.target.files], r); e.target.value = ''; return; }
   const card = e.target.closest('.card'); if (!card) return; const c = byId(card.dataset.id);
   if (c && e.target.dataset.f === 'role') { c.role = e.target.value; changed(true); }
 });
 lib.addEventListener('click', e => {
   const b = e.target.closest('[data-act]'); if (!b) return; const c = byId(b.closest('.card').dataset.id); if (!c) return;
-  if (b.dataset.act === 'del') { clips = clips.filter(x => x !== c); const m = media.get(c.id); if (m) { m.el.remove(); media.delete(c.id); } if (c.url) setTimeout(() => URL.revokeObjectURL(c.url), 2000); if (view && view.id === c.id) view = null; changed(true); }
+  if (b.dataset.act === 'del') { clips = clips.filter(x => x !== c); if (c.own && !clips.some(x => x.url === c.url)) { dropPool(c.url); setTimeout(() => URL.revokeObjectURL(c.url), 2000); } if (view && view.id === c.id) view = null; changed(true); }
   if (b.dataset.act === 'ver') showClip(c);
 });
 $('#clearDemo').addEventListener('click', () => { clips = clips.filter(c => c.kind !== 'demo'); if (view && view.type === 'clip' && !byId(view.id)) view = null; changed(true); });
-
-/* subir archivos */
-lib.addEventListener('change', e => { const r = e.target.dataset.up; if (r) { addFiles([...e.target.files], r); e.target.value = ''; } });
 $$('.lane').forEach(l => {
   l.addEventListener('dragover', e => { e.preventDefault(); l.classList.add('over'); });
   l.addEventListener('dragleave', e => { if (!l.contains(e.relatedTarget)) l.classList.remove('over'); });
-  l.addEventListener('drop', e => { e.preventDefault(); l.classList.remove('over'); addFiles([...e.dataTransfer.files].filter(f => /^video\//.test(f.type) || /\.(mp4|mov|webm|m4v)$/i.test(f.name)), l.dataset.role); });
+  l.addEventListener('drop', e => { e.preventDefault(); l.classList.remove('over'); addFiles([...e.dataTransfer.files].filter(isVid), l.dataset.role); });
 });
+const isVid = f => /^video\//.test(f.type) || /\.(mp4|mov|webm|m4v)$/i.test(f.name);
 async function probe(url) {
-  const v = document.createElement('video'); v.muted = true; v.preload = 'auto'; v.playsInline = true; v.src = url; pool.appendChild(v);
+  const v = document.createElement('video'); v.muted = true; v.preload = 'auto'; v.playsInline = true; v.src = url; poolEl.appendChild(v);
   try {
-    await new Promise((res, rej) => { v.onloadedmetadata = res; v.onerror = () => rej(new Error('formato')); setTimeout(() => rej(new Error('tiempo')), 15000); });
+    await new Promise((res, rej) => { v.onloadedmetadata = res; v.onerror = () => rej(new Error('formato')); setTimeout(() => rej(new Error('tiempo')), 20000); });
     let d = v.duration;
-    if (!isFinite(d)) { v.currentTime = 1e7; await waitEv(v, 'seeked', 5000); d = v.duration; v.currentTime = 0; }
-    const shots = [], N = 8, tc = document.createElement('canvas'), tx = tc.getContext('2d');
+    if (!isFinite(d)) { v.currentTime = 1e7; await waitEv(v, 'seeked', 6000); d = v.duration; v.currentTime = 0; }
+    const shots = [], N = 10, tc = document.createElement('canvas'), tx = tc.getContext('2d');
     const ar = v.videoWidth / v.videoHeight || 1; tc.height = 120; tc.width = Math.round(120 * ar);
     for (let i = 0; i < N; i++) { const p = waitEv(v, 'seeked', 3000); v.currentTime = Math.min(d - .05, d * (i + .5) / N); await p; tx.drawImage(v, 0, 0, tc.width, tc.height); shots.push(tc.toDataURL('image/jpeg', .6)); }
-    return { dur: d, w: v.videoWidth, h: v.videoHeight, thumb: shots[Math.min(2, N - 1)], strip: shots };
-  } finally { v.remove(); }
+    return { dur: d, w: v.videoWidth, h: v.videoHeight, thumb: shots[Math.min(2, N - 1)], strip: shots, v };
+  } catch (e) { v.remove(); throw e; }
+}
+async function grab(v, t) {
+  const p = waitEv(v, 'seeked', 3000); v.currentTime = Math.max(0, t); await p;
+  const tc = document.createElement('canvas'), ar = v.videoWidth / v.videoHeight || 1; tc.height = 120; tc.width = Math.round(120 * ar);
+  tc.getContext('2d').drawImage(v, 0, 0, tc.width, tc.height); return tc.toDataURL('image/jpeg', .65);
 }
 async function addFiles(files, role) {
   if (!files.length) return;
@@ -457,20 +601,20 @@ async function addFiles(files, role) {
   for (const f of files) {
     const url = URL.createObjectURL(f);
     try {
-      const info = await probe(url);
+      const info = await probe(url); info.v.remove();
       if (!info.w) throw new Error('formato');
-      clips.push({ id: ++uid, role, kind: 'file', url, name: f.name.replace(/\.[^.]+$/, '').slice(0, 40), full: info.dur, in: 0, out: info.dur, texts: '', mute: false, thumb: info.thumb, strip: info.strip, w: info.w, h: info.h });
+      clips.push({ id: ++uid, role, kind: 'file', own: true, url, name: f.name.replace(/\.[^.]+$/, '').slice(0, 40), full: info.dur, ranges: [[0, info.dur]], texts: '', mute: false, thumb: info.thumb, strip: info.strip });
       ok++; changed(true);
-    } catch (err) { URL.revokeObjectURL(url); toast('No pude leer "' + f.name + '". Probá exportarlo en MP4 (H.264) desde el celu o CapCut.'); }
+    } catch { URL.revokeObjectURL(url); toast('No pude leer "' + f.name + '". Probá exportarlo en MP4 (H.264) desde el celu o CapCut.'); }
   }
   if (ok) toast(ok + (ok > 1 ? ' videos cargados en ' : ' video cargado en ') + ROLES[role].n.toLowerCase() + '.');
 }
 
-/* ---------- combinaciones: lista ---------- */
+/* ---------- lista de combinaciones ---------- */
 const rowsEl = $('#rows');
 function renderCombos() {
   const list = combos();
-  list.forEach(c => { if (!known.has(c.key)) { known.add(c.key); sel.add(c.key); } });
+  list.forEach(c => { if (!known.has(c.key)) { known.add(c.key); if (list.length <= 24) sel.add(c.key); } });
   const keys = new Set(list.map(c => c.key)); [...sel].forEach(k => { if (!keys.has(k)) sel.delete(k); });
   const nG = clips.filter(c => c.role === 'g').length, vG = variants('g').length, nC = clips.filter(c => c.role === 'c').length, nK = clips.filter(c => c.role === 'k').length;
   const chosen = list.filter(c => sel.has(c.key)), secs = chosen.reduce((a, c) => a + c.dur + 1.5, 0);
@@ -479,12 +623,11 @@ function renderCombos() {
   if (nG) parts.push('<b>' + nG + ' gancho' + (nG > 1 ? 's' : '') + '</b>' + (vG > nG ? ' (' + vG + ' con las variantes de texto)' : ''));
   if (nC) parts.push('<b>' + nC + ' cuerpo' + (nC > 1 ? 's' : '') + '</b>');
   if (nK) parts.push('<b>' + nK + ' cierre' + (nK > 1 ? 's' : '') + '</b>');
-  $('#formula').innerHTML = list.length ? parts.join(' × ') + ' = <b>' + list.length + ' creativos</b>' + (list.length >= 400 ? ' (máximo 400)' : '') + ' · elegidos ' + chosen.length + ', se exportan en unos ' + Math.max(1, Math.round(secs / 60)) + ' min' : 'Subí al menos un clip para ver las combinaciones.';
+  $('#formula').innerHTML = list.length ? parts.join(' × ') + ' = <b>' + list.length + ' creativos</b>' + (list.length >= 400 ? ' (máximo 400)' : '') + ' · elegidos ' + chosen.length + (chosen.length ? ', se exportan en unos ' + Math.max(1, Math.round(secs / 60)) + ' min' : '') : 'Subí un crudo arriba o clips en cada columna para ver las combinaciones.';
   const exp = $('#exp'); exp.textContent = busy ? 'Exportando…' : 'Exportar ' + chosen.length + (chosen.length === 1 ? ' creativo' : ' creativos'); exp.disabled = busy || !chosen.length || !MIME;
   rowsEl.innerHTML = list.length ? list.map((c, i) => {
-    const hk = c.parts.find(p => p.text);
-    const r = results.get(c.key);
-    return '<div class="r' + (view && view.type === 'combo' && view.key === c.key ? ' on' : '') + '" data-i="' + i + '"><input type="checkbox" data-k="' + i + '"' + (sel.has(c.key) ? ' checked' : '') + ' aria-label="Elegir ' + esc(c.label) + '">' +
+    const hk = c.parts.find(p => p.text), r = results.get(c.key);
+    return '<div class="r' + (view && view.type === 'combo' && view.key === c.key ? ' on' : '') + '"><input type="checkbox" data-k="' + i + '"' + (sel.has(c.key) ? ' checked' : '') + ' aria-label="Elegir ' + esc(c.label) + '">' +
       '<span class="pills">' + c.parts.map(p => '<span class="pill" style="background:' + ROLES[p.clip.role].c + '">' + esc(p.label) + '</span>').join('') + '</span>' +
       '<span class="hk">' + (hk ? esc(hk.text) : '<span style="color:var(--mu)">Sin texto</span>') + '<small>' + esc(c.parts.map(p => p.clip.name).join(' + ')) + '</small></span>' +
       '<span class="du">' + fmtT(c.dur) + '</span>' +
@@ -496,84 +639,97 @@ function renderCombos() {
 rowsEl.addEventListener('change', e => { const i = e.target.dataset.k; if (i == null) return; const c = rowsEl._list[i]; if (e.target.checked) sel.add(c.key); else sel.delete(c.key); renderCombos(); });
 rowsEl.addEventListener('click', e => {
   const v = e.target.closest('[data-ver]'), d = e.target.closest('[data-dl]');
-  if (v) { const c = rowsEl._list[v.dataset.ver]; showCombo(c, true); }
+  if (v) showCombo(rowsEl._list[v.dataset.ver], true);
   if (d) { const c = rowsEl._list[d.dataset.dl], r = results.get(c.key); if (r) save(r.name, r.blob); }
 });
 $('#selAll').addEventListener('click', () => { combos().forEach(c => sel.add(c.key)); renderCombos(); });
 $('#selNone').addEventListener('click', () => { sel.clear(); renderCombos(); });
+$('#selBest').addEventListener('click', () => { sel.clear(); combos().sort((a, b) => b.score - a.score).slice(0, 10).forEach(c => sel.add(c.key)); renderCombos(); });
 
 /* ---------- vista previa ---------- */
 const nowName = $('#nowName'), nowTime = $('#nowTime'), nowBar = $('#nowBar');
 const showProg = (t, T) => { nowTime.textContent = fmtT(t) + ' / ' + fmtT(T); nowBar.style.width = (T ? Math.min(100, t / T * 100) : 0) + '%'; };
+const hookText = c => c.role === 'g' ? (lines(c.texts)[0] || '') : (c.texts || '').trim();
+const comboName = c => c.label + (c.parts.find(p => p.text) ? ' — ' + c.parts.find(p => p.text).text : '');
 function currentParts() {
   if (!view) return null;
-  if (view.type === 'clip') { const c = byId(view.id); if (!c) return null; return [{ clip: c, text: c.role === 'g' ? (lines(c.texts)[0] || '') : (c.texts || '').trim() }]; }
+  if (view.type === 'clip') { const c = byId(view.id); return c ? [{ clip: c, text: hookText(c) }] : null; }
   const c = combos().find(x => x.key === view.key); return c ? c.parts : null;
 }
 async function still() {
   const parts = currentParts(); resize();
   if (!parts) { ctx.fillStyle = '#000'; ctx.fillRect(0, 0, cv.width, cv.height); nowName.textContent = 'Vista previa'; showProg(0, 0); return; }
   const p = parts[0], total = parts.reduce((a, x) => a + dur(x.clip), 0);
-  if (p.clip.kind !== 'demo') { const m = mediaFor(p.clip); await seek(m.el, view.type === 'clip' && view.t != null ? view.t : p.clip.in); }
-  frame(p, 0, 0, total); showProg(0, total);
+  let el = null, local = 0;
+  if (p.clip.kind !== 'demo') {
+    const m = pel(p.clip.url, 0); el = m.el;
+    const t = view.type === 'clip' && view.t != null ? view.t : p.clip.ranges[0][0];
+    await seek(el, t); local = Math.max(0, t - p.clip.ranges[0][0]);
+  }
+  frame({ clip: p.clip, text: p.text, el }, local, 0, total); showProg(0, total);
 }
 function showCombo(c, autoplay) {
   if (busy) return;
-  stopAll(); view = { type: 'combo', key: c.key }; $('#trim').hidden = true; nowName.textContent = c.label + (c.parts.find(p => p.text) ? ' — ' + c.parts.find(p => p.text).text : '');
+  stopAll(); view = { type: 'combo', key: c.key }; $('#trim').hidden = true; nowName.textContent = comboName(c);
   renderLib(); renderCombos();
   if (autoplay) play(); else still();
 }
 function showClip(c) {
   if (busy) return;
-  stopAll(); view = { type: 'clip', id: c.id, t: c.in }; nowName.textContent = ROLES[c.role].s + ': ' + c.name;
-  const tr = $('#trim'); tr.hidden = false; $('#trName').textContent = c.name;
+  stopAll(); view = { type: 'clip', id: c.id, t: c.ranges[0][0] }; nowName.textContent = ROLES[c.role].s + ': ' + c.name;
+  $('#trim').hidden = false; $('#trName').textContent = c.name;
   $('#fs').innerHTML = (c.strip || [c.thumb]).map(s => '<img alt="" draggable="false" src="' + s + '">').join('');
   paintTrim(); renderLib(); renderCombos(); still();
 }
 async function play() {
   if (playing) { stopAll(); return; }
   const parts = currentParts(); if (!parts) { toast('Elegí un clip o una combinación para ver.'); return; }
-  const total = parts.reduce((a, x) => a + dur(x.clip), 0);
-  await run(parts, { onProg: (t, T, e) => { showProg(t, T); if (view && view.type === 'clip') { view.t = parts[0].clip.in + Math.max(0, e); paintPh(); } } });
+  await run(parts, { onProg: (t, T, it) => { showProg(t, T); if (view && view.type === 'clip' && it && !it.demo) { view.t = it.m.el.currentTime; paintPh(); } } });
 }
 $('#play').addEventListener('click', play);
 
 /* recorte */
 const tl = $('#tl');
 const clipNow = () => view && view.type === 'clip' ? byId(view.id) : null;
-function paintPh() { const c = clipNow(); if (c) $('#ph').style.left = (view.t / c.full * 100) + '%'; }
+function paintPh() { const c = clipNow(); if (c) $('#ph').style.left = (Math.min(view.t, c.full) / c.full * 100) + '%'; }
 function paintTrim() {
   const c = clipNow(); if (!c) return;
-  $('#hIn').style.left = (c.in / c.full * 100) + '%'; $('#hOut').style.left = (c.out / c.full * 100) + '%';
-  $('#rg').style.left = (c.in / c.full * 100) + '%'; $('#rg').style.width = ((c.out - c.in) / c.full * 100) + '%';
-  $('#trInfo').textContent = 'Usás ' + fmtT(c.out - c.in) + ' de ' + fmtT(c.full);
-  $('#hIn').setAttribute('aria-valuetext', fmtT(c.in)); $('#hOut').setAttribute('aria-valuetext', fmtT(c.out));
+  const multi = c.ranges.length > 1;
+  $('#trSingle').hidden = multi; $('#trMulti').hidden = !multi;
+  $('#trInfo').textContent = 'Usás ' + fmtT(dur(c)) + ' de ' + fmtT(c.full);
+  if (multi) { $('#trMultiT').textContent = 'Este clip tiene ' + c.ranges.length + ' tramos con cortes dinámicos entre frases.'; return; }
+  const [a, b] = c.ranges[0];
+  $('#hIn').style.left = (a / c.full * 100) + '%'; $('#hOut').style.left = (b / c.full * 100) + '%';
+  $('#rg').style.left = (a / c.full * 100) + '%'; $('#rg').style.width = ((b - a) / c.full * 100) + '%';
+  $('#hIn').setAttribute('aria-valuetext', fmtT(a)); $('#hOut').setAttribute('aria-valuetext', fmtT(b));
   paintPh();
 }
 const tAt = x => { const c = clipNow(), r = tl.getBoundingClientRect(); return Math.max(0, Math.min(c.full, (x - r.left) / r.width * c.full)); };
 let drag = null, stillQ = null;
-const scrubTo = t => { const c = clipNow(); if (!c) return; view.t = t; paintPh(); if (c.kind === 'demo') { frame({ clip: c, text: '' }, t - c.in, 0, 0); return; } clearTimeout(stillQ); stillQ = setTimeout(async () => { const m = mediaFor(c); await seek(m.el, t); const p = currentParts(); if (p) frame(p[0], t - c.in, 0, 0); }, 30); };
-const trimEdit = () => { paintTrim(); results.clear(); renderLib(); renderCombos(); };
-tl.addEventListener('pointerdown', e => {
-  const c = clipNow(); if (!c) return; e.preventDefault(); stopAll(); tl.setPointerCapture(e.pointerId);
-  drag = e.target.id === 'hIn' ? 'in' : e.target.id === 'hOut' ? 'out' : 'ph'; move(e);
-});
+const scrubTo = t => {
+  const c = clipNow(); if (!c) return; view.t = t; paintPh();
+  if (c.kind === 'demo') { frame({ clip: c, text: '' }, t, 0, 0); return; }
+  clearTimeout(stillQ); stillQ = setTimeout(async () => { const m = pel(c.url, 0); await seek(m.el, t); frame({ clip: c, text: hookText(c), el: m.el }, t - c.ranges[0][0], 0, 0); }, 30);
+};
+const trimEdit = () => { const c = clipNow(); if (c) buildCaps(c); paintTrim(); results.clear(); renderLib(); renderCombos(); };
+tl.addEventListener('pointerdown', e => { const c = clipNow(); if (!c) return; e.preventDefault(); stopAll(); tl.setPointerCapture(e.pointerId); drag = e.target.id === 'hIn' ? 'in' : e.target.id === 'hOut' ? 'out' : 'ph'; move(e); });
 const move = e => {
-  if (!drag) return; const c = clipNow(); if (!c) return; const t = tAt(e.clientX);
-  if (drag === 'in') { c.in = Math.min(t, c.out - .2); scrubTo(c.in); paintTrim(); }
-  else if (drag === 'out') { c.out = Math.max(t, c.in + .2); scrubTo(c.out); paintTrim(); }
+  if (!drag) return; const c = clipNow(); if (!c) return; const t = tAt(e.clientX), r = c.ranges[0];
+  if (drag === 'in') { r[0] = Math.min(t, r[1] - .2); scrubTo(r[0]); paintTrim(); }
+  else if (drag === 'out') { r[1] = Math.max(t, r[0] + .2); scrubTo(r[1]); paintTrim(); }
   else scrubTo(t);
 };
 tl.addEventListener('pointermove', move);
 tl.addEventListener('pointercancel', () => { if (drag === 'in' || drag === 'out') trimEdit(); drag = null; });
 tl.addEventListener('pointerup', () => { if (drag === 'in' || drag === 'out') trimEdit(); drag = null; });
-const mark = w => { const c = clipNow(); if (!c) return; const t = view.t ?? c.in; if (w === 'in') c.in = Math.min(t, c.out - .2); else c.out = Math.max(t, c.in + .2); trimEdit(); };
+const mark = w => { const c = clipNow(); if (!c || c.ranges.length > 1) return; const r = c.ranges[0], t = view.t ?? r[0]; if (w === 'in') r[0] = Math.min(t, r[1] - .2); else r[1] = Math.max(t, r[0] + .2); trimEdit(); };
 $('#mkIn').addEventListener('click', () => mark('in')); $('#mkOut').addEventListener('click', () => mark('out'));
-$('#trReset').addEventListener('click', () => { const c = clipNow(); if (c) { c.in = 0; c.out = c.full; trimEdit(); } });
+$('#trReset').addEventListener('click', () => { const c = clipNow(); if (c) { c.ranges = [[0, c.full]]; trimEdit(); } });
+$('#trJoin').addEventListener('click', () => { const c = clipNow(); if (c) { c.ranges = [[c.ranges[0][0], c.ranges[c.ranges.length - 1][1]]]; trimEdit(); } });
 ['hIn', 'hOut'].forEach(id => $('#' + id).addEventListener('keydown', e => {
   const c = clipNow(); if (!c || !['ArrowLeft', 'ArrowRight'].includes(e.key)) return; e.preventDefault();
-  const d = (e.key === 'ArrowRight' ? 1 : -1) * (e.shiftKey ? 1 : .1);
-  if (id === 'hIn') { c.in = Math.max(0, Math.min(c.in + d, c.out - .2)); scrubTo(c.in); } else { c.out = Math.min(c.full, Math.max(c.out + d, c.in + .2)); scrubTo(c.out); }
+  const r = c.ranges[0], d = (e.key === 'ArrowRight' ? 1 : -1) * (e.shiftKey ? 1 : .1);
+  if (id === 'hIn') { r[0] = Math.max(0, Math.min(r[0] + d, r[1] - .2)); scrubTo(r[0]); } else { r[1] = Math.min(c.full, Math.max(r[1] + d, r[0] + .2)); scrubTo(r[1]); }
   trimEdit();
 }));
 addEventListener('keydown', e => {
@@ -587,26 +743,25 @@ addEventListener('keydown', e => {
 const radios = ['fmt', 'fit', 'tpos', 'tsty'];
 function paintStyle() {
   radios.forEach(n => { const r = $('input[name="' + n + '"][value="' + cfg[n] + '"]'); if (r) r.checked = true; });
-  $('#q').value = cfg.q; $('#tsize').value = cfg.tsize; $('#color').value = cfg.color; $('#bar').checked = cfg.bar; $('#safeT').checked = cfg.safe;
+  $('#q').value = cfg.q; $('#tsize').value = cfg.tsize; $('#color').value = cfg.color; $('#bar').checked = cfg.bar; $('#safeT').checked = cfg.safe; $('#subs').checked = cfg.subs; $('#cuts').checked = cfg.cuts;
   $('#vol').value = cfg.vol; $('#mvol').value = cfg.mvol; $('#lpos').value = cfg.lpos; $('#prefix').value = cfg.prefix;
   $('#tsizeO').textContent = cfg.tsize; $('#volO').textContent = cfg.vol + '%'; $('#mvolO').textContent = cfg.mvol + '%';
   $('#nameEx').textContent = 'Ej: ' + (slug(cfg.prefix) || 'creativo') + '_G1a-C1-K2_' + cfg.fmt + '.' + EXT;
+  ['bMarca', 'bOferta', 'bCta', 'bPublico'].forEach(k => { $('#' + k).value = cfg[k] || ''; });
 }
 $('#style').addEventListener('input', e => {
   const t = e.target;
   if (radios.includes(t.name)) cfg[t.name] = t.value;
-  else if (t.id === 'q') cfg.q = t.value;
-  else if (t.id === 'tsize') cfg.tsize = +t.value;
-  else if (t.id === 'color') cfg.color = t.value;
-  else if (t.id === 'bar') cfg.bar = t.checked;
+  else if (['q', 'color', 'lpos', 'prefix'].includes(t.id)) cfg[t.id] = t.value;
+  else if (['tsize', 'vol', 'mvol'].includes(t.id)) cfg[t.id] = +t.value;
+  else if (['bar', 'subs'].includes(t.id)) cfg[t.id] = t.checked;
   else if (t.id === 'safeT') cfg.safe = t.checked;
-  else if (t.id === 'vol') { cfg.vol = +t.value; }
-  else if (t.id === 'mvol') { cfg.mvol = +t.value; if (music && music.gain) music.gain.gain.value = cfg.mvol / 100; }
-  else if (t.id === 'lpos') cfg.lpos = t.value;
-  else if (t.id === 'prefix') cfg.prefix = t.value;
+  else if (t.id === 'cuts') { cfg.cuts = t.checked; if (brain) applyBrain(brain, true); }
   else return;
+  if (t.id === 'mvol' && music && music.gain) music.gain.gain.value = cfg.mvol / 100;
   saveCfg(); paintStyle(); results.clear(); renderCombos(); if (!playing) still();
 });
+$('#auto').addEventListener('input', e => { const k = e.target.id; if (['bMarca', 'bOferta', 'bCta', 'bPublico'].includes(k)) { cfg[k] = e.target.value; saveCfg(); } });
 $('#musicIn').addEventListener('change', e => {
   const f = e.target.files[0]; e.target.value = ''; if (!f) return;
   if (music) { music.el.remove(); URL.revokeObjectURL(music.url); }
@@ -623,11 +778,16 @@ $('#logoIn').addEventListener('change', e => {
 });
 $('#logoDel').addEventListener('click', () => { if (logo) URL.revokeObjectURL(logo.url); logo = null; $('#logoName').textContent = 'Sin logo'; $('#logoDel').hidden = true; results.clear(); renderCombos(); if (!playing) still(); });
 
-/* ---------- guardar archivos ---------- */
-let DL = null;
-(async () => { try { if (window.claude && window.claude.use) DL = await window.claude.use('downloads'); } catch { DL = null; } })();
+/* ---------- capacidades de Claude (descargas y cerebro) ---------- */
+let DL = null, SAMPLE = null;
+const capsReady = (async () => {
+  if (!(window.claude && window.claude.use)) return;
+  try { DL = await window.claude.use('downloads'); } catch { DL = null; }
+  try { SAMPLE = await window.claude.use('sample'); } catch { SAMPLE = null; }
+})();
 const inFrame = (() => { try { return window.self !== window.top; } catch { return true; } })();
 async function save(name, blob) {
+  await capsReady;
   if (DL) {
     try { await DL.save({ filename: name, data: blob }); toast('Guardado: ' + name); }
     catch (e) { if (e && e.code === 'declined') return; if (e && e.code === 'rate_limited') { toast('Ya hay una descarga esperando tu confirmación.'); return; } toast('No se pudo guardar (' + ((e && (e.code || e.message)) || 'error') + '). Abrí la herramienta desde el archivo descargado.'); }
@@ -655,9 +815,10 @@ async function makeZip(files) {
   e.setUint32(0, 0x06054b50, true); e.setUint16(8, files.length, true); e.setUint16(10, files.length, true); e.setUint32(12, cs, true); e.setUint32(16, off, true);
   return new Blob([...parts, ...cen, e.buffer], { type: 'application/zip' });
 }
+const today = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
 $('#zipBtn').addEventListener('click', async () => {
   const b = $('#zipBtn'); b.disabled = true; b.textContent = 'Armando el zip…';
-  try { const z = await makeZip([...results.values()].map(r => ({ name: r.name, blob: r.blob }))); const d = new Date(); await save('creativos-' + d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0') + '.zip', z); }
+  try { await save('creativos-' + today() + '.zip', await makeZip([...results.values()].map(r => ({ name: r.name, blob: r.blob })))); }
   finally { b.disabled = false; b.textContent = 'Descargar todo (.zip)'; }
 });
 
@@ -673,11 +834,13 @@ $('#exp').addEventListener('click', async () => {
   for (let i = 0; i < list.length && !cancelled; i++) {
     const c = list[i]; view = { type: 'combo', key: c.key }; nowName.textContent = 'Exportando ' + c.label;
     $('#pgT').textContent = 'Exportando ' + (i + 1) + ' de ' + list.length + ' · ' + c.label;
-    const blob = await run(c.parts, { record: true, onProg: (t, tot) => { showProg(t, tot); const g = (doneT + t) / T; $('#pgB').style.width = g * 100 + '%'; $('#pgE').textContent = 'Faltan unos ' + fmtT(T - doneT - t + (list.length - i) * 1.5).replace(/,\d$/, '') + ' min:seg'; } });
+    const blob = await run(c.parts, { record: true, onProg: (t, tot) => { showProg(t, tot); $('#pgB').style.width = (doneT + t) / T * 100 + '%'; $('#pgE').textContent = 'Faltan unos ' + fmtM(T - doneT - t + (list.length - i) * 1.5); } });
     doneT += c.dur;
     if (blob && !cancelled) { results.set(c.key, { blob, name: fileName(c) }); made++; renderCombos(); }
   }
-  busy = false; document.body.classList.remove('busy'); $('#prog').hidden = true; { const c = combos().find(x => x.key === (view && view.key)); if (c) nowName.textContent = c.label; } renderCombos();
+  busy = false; document.body.classList.remove('busy'); $('#prog').hidden = true;
+  { const c = combos().find(x => x.key === (view && view.key)); if (c) nowName.textContent = comboName(c); }
+  renderCombos();
   toast(cancelled ? 'Exportación cancelada. ' + made + ' listos.' : made + (made === 1 ? ' creativo listo.' : ' creativos listos.') + (made > 1 ? ' Bajalos todos con "Descargar todo".' : ''));
   if (made === 1 && !cancelled) { const r = [...results.values()].pop(); save(r.name, r.blob); }
 });
@@ -686,16 +849,340 @@ $('#exp').addEventListener('click', async () => {
 function changed(structural) {
   results.clear();
   if (structural) renderLib();
+  const list = combos();
+  if (view && view.type === 'combo' && !list.some(c => c.key === view.key)) view = null;
+  if (!view && list[0]) view = { type: 'combo', key: list[0].key };
   renderCombos();
-  if (!view) { const f = combos()[0]; if (f) view = { type: 'combo', key: f.key }; }
-  if (view && view.type === 'combo' && !combos().some(c => c.key === view.key)) { const f = combos()[0]; view = f ? { type: 'combo', key: f.key } : null; }
-  if (view && view.type === 'combo') { const c = combos().find(x => x.key === view.key); nowName.textContent = c.label + (c.parts.find(p => p.text) ? ' — ' + c.parts.find(p => p.text).text : ''); }
+  if (view && view.type === 'combo') { const c = list.find(x => x.key === view.key); if (c) nowName.textContent = comboName(c); }
   if (!playing && !busy) still();
 }
 
+/* =================== CEREBRO CREATIVO =================== */
+const stT = $('#stT'), stE = $('#stE'), stB = $('#stB'), stH = $('#stH');
+const setStatus = (t, e, pct, h) => { stT.textContent = t; stE.textContent = e || ''; stB.style.width = Math.max(0, Math.min(100, pct || 0)) + '%'; if (h != null) stH.textContent = h; };
+const setStep = n => $$('#steps span').forEach(s => { const k = +s.dataset.s; s.className = k < n ? 'ok' : k === n ? 'on' : ''; });
+setStep(1);
+
+/* transcripción en un worker, con el modelo alojado junto a la página o descargado de Hugging Face */
+const BASE = new URL('./', location.href).href;
+const CDN = 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.6/dist/transformers.min.js';
+const hostedP = (async () => { if (!/^https?:/.test(location.protocol)) return false; try { const r = await fetch(BASE + 'modelo/config.json', { cache: 'force-cache' }); return r.ok; } catch { return false; } })();
+const WORKER = `
+let asr = null;
+const post = m => self.postMessage(m);
+self.onmessage = async e => {
+  const m = e.data;
+  try {
+    if (m.type === 'load') {
+      const T = await import(m.lib); const { pipeline, env } = T;
+      env.allowLocalModels = false;
+      if (m.hosted) {
+        env.useBrowserCache = false; env.useCustomCache = true;
+        const MAP = { 'onnx/encoder_model_quantized.onnx': ['modelo/onnx/encoder.wasm'], 'onnx/decoder_model_merged_quantized.onnx': ['modelo/onnx/decoder.part0.wasm', 'modelo/onnx/decoder.part1.wasm'] };
+        let loaded = 0; const TOTAL = 79900000;
+        env.customCache = {
+          async match(key) {
+            const u = typeof key === 'string' ? key : key.url; const mm = u.match(/\\/resolve\\/[^/]+\\/(.+)$/); if (!mm) return undefined;
+            const parts = MAP[mm[1]] || ['modelo/' + mm[1]]; const bufs = [];
+            for (const p of parts) {
+              const r = await fetch(m.base + p); if (!r.ok) throw new Error('No pude bajar el modelo de voz (' + r.status + ' en ' + p + '). Recargá la página.');
+              const rd = r.body.getReader(); const ch = [];
+              for (;;) { const { done, value } = await rd.read(); if (done) break; ch.push(value); loaded += value.length; post({ type: 'dl', loaded, total: TOTAL }); }
+              bufs.push(new Blob(ch));
+            }
+            return new Response(new Blob(bufs));
+          },
+          async put() {}
+        };
+        env.backends.onnx.wasm.wasmPaths = { mjs: m.base + 'ort/ort.mjs.js', wasm: m.base + 'ort/ort.wasm' };
+      }
+      env.backends.onnx.wasm.numThreads = 1;
+      const files = {};
+      asr = await pipeline('automatic-speech-recognition', 'onnx-community/whisper-base', {
+        dtype: { encoder_model: 'q8', decoder_model_merged: 'q8' }, device: 'wasm',
+        progress_callback: m.hosted ? undefined : d => { if (d.status === 'progress' && d.total) { files[d.file] = [d.loaded, d.total]; let a = 0, b = 0; for (const k in files) { a += files[k][0]; b += files[k][1]; } post({ type: 'dl', loaded: a, total: Math.max(b, 79900000) }); } }
+      });
+      post({ type: 'loaded' });
+    }
+    if (m.type === 'asr') {
+      const out = await asr(m.pcm, { language: 'spanish', task: 'transcribe', return_timestamps: true });
+      post({ type: 'asr', id: m.id, chunks: out.chunks || [{ timestamp: [0, null], text: out.text || '' }] });
+    }
+  } catch (err) { post({ type: 'error', id: m.id, message: String((err && err.message) || err) }); }
+};`;
+let W = null, wReady = null, wSeq = 0; const wPend = new Map();
+function worker() {
+  if (wReady) return wReady;
+  wReady = (async () => {
+    const hosted = await hostedP;
+    W = new Worker(URL.createObjectURL(new Blob([WORKER], { type: 'text/javascript' })), { type: 'module' });
+    return new Promise((res, rej) => {
+      W.onmessage = e => {
+        const m = e.data;
+        if (m.type === 'dl') setStatus('Descargando el modelo de voz', Math.round(m.loaded / 1e6) + ' de ' + Math.round(m.total / 1e6) + ' MB', m.loaded / m.total * 100, 'Solo la primera vez. Después queda listo.');
+        else if (m.type === 'loaded') res();
+        else if (m.type === 'error' && m.id == null) rej(new Error(m.message));
+        else if (wPend.has(m.id)) { const p = wPend.get(m.id); wPend.delete(m.id); m.type === 'error' ? p.rej(new Error(m.message)) : p.res(m.chunks); }
+      };
+      W.onerror = e => rej(new Error(e.message || 'worker'));
+      W.postMessage({ type: 'load', hosted, base: BASE, lib: hosted ? BASE + 'lib/transformers.js' : CDN });
+    });
+  })();
+  wReady.catch(() => { wReady = null; });
+  return wReady;
+}
+const asrCall = pcm => new Promise((res, rej) => { const id = ++wSeq; wPend.set(id, { res, rej }); W.postMessage({ type: 'asr', id, pcm }, [pcm.buffer]); });
+
+/* audio a 16 kHz mono y detección de voz */
+async function decode16k(file) {
+  const ab = await file.arrayBuffer();
+  const ac = new OfflineAudioContext(1, 16000, 16000);
+  const buf = await ac.decodeAudioData(ab);
+  if (buf.numberOfChannels === 1) return buf.getChannelData(0);
+  const out = new Float32Array(buf.length); for (let c = 0; c < buf.numberOfChannels; c++) { const d = buf.getChannelData(c); for (let i = 0; i < d.length; i++) out[i] += d[i] / buf.numberOfChannels; }
+  return out;
+}
+function vad(pcm) {
+  const FL = 320, n = Math.floor(pcm.length / FL), en = new Float32Array(n);
+  for (let i = 0; i < n; i++) { let s = 0; for (let j = i * FL; j < (i + 1) * FL; j++) s += pcm[j] * pcm[j]; en[i] = 10 * Math.log10(s / FL + 1e-10); }
+  const sorted = Float32Array.from(en).sort(), pc = q => sorted[Math.min(n - 1, Math.floor(q * n))];
+  const noise = pc(.1), loud = pc(.95), thr = noise + Math.max(8, (loud - noise) * .32);
+  const sp = new Uint8Array(n); for (let i = 0; i < n; i++) sp[i] = en[i] > thr ? 1 : 0;
+  const regs = []; let i = 0;
+  while (i < n) { if (!sp[i]) { i++; continue; } let j = i; while (j < n && sp[j]) j++; regs.push([i, j]); i = j; }
+  const merged = []; for (const r of regs) { const l = merged[merged.length - 1]; if (l && r[0] - l[1] < 13) l[1] = r[1]; else merged.push([...r]); }
+  return { regions: merged.filter(r => r[1] - r[0] >= 6).map(r => [r[0] * .02, r[1] * .02]), en };
+}
+function windows(regions, en, total) {
+  const out = []; let cur = null;
+  for (const [a, b] of regions) {
+    if (!cur) { cur = [Math.max(0, a - .25), b]; continue; }
+    if (b + .25 - cur[0] <= 28) cur[1] = b; else { out.push([cur[0], Math.min(total, cur[1] + .3)]); cur = [Math.max(0, a - .25), b]; }
+  }
+  if (cur) out.push([cur[0], Math.min(total, cur[1] + .3)]);
+  const fin = [];
+  for (const w of out) {
+    let [a, b] = w;
+    while (b - a > 29) { const lo = Math.floor((a + 20) / .02), hi = Math.floor((a + 28) / .02); let k = lo; for (let x = lo; x < hi; x++) if (en[x] < en[k]) k = x; fin.push([a, k * .02]); a = k * .02; }
+    fin.push([a, b]);
+  }
+  return fin;
+}
+function snap(s, e, regions) {
+  let bs = s, be = e, ds = .6, de = .6;
+  for (const [a, b] of regions) { if (Math.abs(a - s) < ds) { ds = Math.abs(a - s); bs = a; } if (Math.abs(b - e) < de) { de = Math.abs(b - e); be = b; } }
+  return [bs, Math.max(be, bs + .3)];
+}
+const trKey = f => 'fab-tr3-' + f.name + '-' + f.size + '-' + f.lastModified;
+
+/* crudos */
+const srcsEl = $('#srcs');
+function renderSrcs() {
+  srcsEl.innerHTML = sources.map(s => '<div class="src"><img alt="" src="' + s.thumb + '"><div><b>' + esc(s.name) + '</b><small>' + fmtM(s.dur) + ' · ' + esc(s.state) + '</small></div><button class="ib" type="button" data-src="' + s.sid + '" aria-label="Quitar crudo">✕</button></div>').join('');
+}
+srcsEl.addEventListener('click', e => {
+  const b = e.target.closest('[data-src]'); if (!b || busyT) return; const sid = +b.dataset.src;
+  const s = sources.find(x => x.sid === sid); if (!s) return;
+  sources = sources.filter(x => x !== s); segs = segs.filter(x => x.sid !== sid);
+  clips = clips.filter(c => c.url !== s.url); dropPool(s.url); setTimeout(() => URL.revokeObjectURL(s.url), 2000);
+  renderSrcs(); renderTranscript(); updBrainBtn(); changed(true);
+});
+const bigdrop = $('#bigdrop');
+bigdrop.addEventListener('dragover', e => { e.preventDefault(); bigdrop.classList.add('over'); });
+bigdrop.addEventListener('dragleave', () => bigdrop.classList.remove('over'));
+bigdrop.addEventListener('drop', e => { e.preventDefault(); bigdrop.classList.remove('over'); addRaw([...e.dataTransfer.files].filter(isVid)); });
+$('#rawIn').addEventListener('change', e => { addRaw([...e.target.files]); e.target.value = ''; });
+let sidSeq = 0, segSeq = 0, busyT = false; const queue = [];
+async function addRaw(files) {
+  for (const f of files) {
+    const url = URL.createObjectURL(f);
+    try {
+      const info = await probe(url);
+      const s = { sid: ++sidSeq, file: f, url, name: f.name, dur: info.dur, thumb: info.thumb, strip: info.strip, v: info.v, state: 'en cola' };
+      sources.push(s); queue.push(s); renderSrcs();
+    } catch { URL.revokeObjectURL(url); toast('No pude leer "' + f.name + '". Probá exportarlo en MP4 (H.264).'); }
+  }
+  if (clips.some(c => c.kind === 'demo')) { clips = clips.filter(c => c.kind !== 'demo'); changed(true); }
+  setStep(2); pump();
+}
+async function pump() {
+  if (busyT) return; busyT = true; $('#brainBtn').disabled = true;
+  try {
+    while (queue.length) {
+      const s = queue.shift(); if (!sources.includes(s)) continue;
+      try { await transcribe(s); } catch (err) { s.state = 'no se pudo transcribir'; renderSrcs(); setStatus('No pude transcribir ' + s.name, '', 0, String(err.message || err).slice(0, 160)); }
+    }
+  } finally { busyT = false; updBrainBtn(); }
+}
+async function transcribe(s) {
+  let cached = null; try { cached = JSON.parse(localStorage.getItem(trKey(s.file)) || 'null'); } catch {}
+  if (cached && cached.length) {
+    for (const x of cached) segs.push({ id: ++segSeq, sid: s.sid, s: x.s, e: x.e, sp: x.sp, text: x.text, raw: x.text });
+    s.state = 'transcripto · ' + cached.length + ' frases'; renderSrcs(); renderTranscript(); setStatus('Transcripción lista', s.name, 100, 'La recuperé de la vez anterior.'); return;
+  }
+  s.state = 'leyendo audio'; renderSrcs(); setStatus('Leyendo el audio', s.name, 2, 'La transcripción se hace en tu navegador: el video no se sube a ningún lado.');
+  let pcm;
+  try { pcm = await decode16k(s.file); } catch { throw new Error('No pude leer el audio de este video. Si pesa mucho, exportalo en 1080p.'); }
+  const total = pcm.length / 16000, { regions, en } = vad(pcm), wins = windows(regions, en, total);
+  if (!regions.length) throw new Error('No encontré voz en este video.');
+  s.state = 'preparando'; renderSrcs();
+  await worker();
+  const speech = wins.reduce((a, w) => a + w[1] - w[0], 0) || 1; let doneS = 0; const out = []; const t0 = performance.now();
+  for (const [a, b] of wins) {
+    if (!sources.includes(s)) return;
+    const pct = doneS / speech * 100, el = (performance.now() - t0) / 1000, eta = doneS > 0 ? el / doneS * (speech - doneS) : 0;
+    s.state = 'transcribiendo ' + Math.round(pct) + '%'; renderSrcs();
+    setStatus('Transcribiendo ' + s.name, eta ? 'faltan unos ' + fmtM(eta) : '', 5 + pct * .95, 'Escuchando la grabación y anotando cada frase con su tiempo.');
+    const piece = pcm.slice(Math.floor(a * 16000), Math.floor(b * 16000));
+    const chunks = await asrCall(piece);
+    chunks.forEach((c, i) => {
+      const text = String(c.text || '').trim(); if (!text || /^[\s.…-]*$/.test(text)) return;
+      let cs = a + (c.timestamp[0] ?? 0), ce = a + (c.timestamp[1] ?? (chunks[i + 1] ? chunks[i + 1].timestamp[0] : (b - a)));
+      ce = Math.min(ce, b); if (ce - cs < .2) return;
+      let sp = regions.filter(([x, y]) => Math.min(y, ce) - Math.max(x, cs) > .08).map(([x, y]) => [Math.max(x, cs - .3), Math.min(y, ce + .3)]);
+      const prev = out[out.length - 1];
+      if (prev) sp = sp.map(([x, y]) => [Math.max(x, prev.e), y]).filter(([x, y]) => y - x > .15);
+      if (!sp.length) { const [ss, se] = snap(cs, ce, regions); sp = [[prev ? Math.max(ss, prev.e) : ss, se]]; if (sp[0][1] - sp[0][0] < .15) return; }
+      out.push({ s: sp[0][0], e: sp[sp.length - 1][1], sp, text });
+    });
+    doneS += b - a;
+  }
+  try { localStorage.setItem(trKey(s.file), JSON.stringify(out)); } catch {}
+  for (const x of out) segs.push({ id: ++segSeq, sid: s.sid, s: x.s, e: x.e, sp: x.sp, text: x.text, raw: x.text });
+  s.state = 'transcripto · ' + out.length + ' frases'; renderSrcs(); renderTranscript();
+  setStatus('Transcripción lista', out.length + ' frases', 100, 'Ahora tocá "Armar los ads" y el cerebro elige lo mejor.');
+}
+function updBrainBtn() {
+  const ok = segs.length > 0 && !busyT;
+  $('#brainBtn').disabled = !ok; if (ok) setStep(brain ? 4 : 3);
+  capsReady.then(() => { $('#manual').hidden = !segs.length || !!SAMPLE; });
+}
+
+/* transcripción en pantalla */
+const trEl = $('#tr');
+function renderTranscript() {
+  trEl.hidden = !segs.length; if (!segs.length) { trEl.innerHTML = ''; return; }
+  const use = {}; const tag = (id, l, col) => { (use[id] = use[id] || []).push('<span class="pill" style="background:' + col + '">' + esc(l) + '</span>'); };
+  clips.forEach(c => { if (!c.segIds) return; const lab = ROLES[c.role].k + (clips.filter(x => x.role === c.role).indexOf(c) + 1); c.segIds.forEach(id => tag(id, lab, ROLES[c.role].c)); });
+  const out = new Set(brain ? (brain.descartados || []).flatMap(d => d.ids || []) : []);
+  const multi = sources.length > 1;
+  trEl.innerHTML = segs.map(s => '<div class="ln' + (out.has(s.id) && !use[s.id] ? ' out' : '') + '"><time>' + (multi ? (sources.findIndex(x => x.sid === s.sid) + 1) + '·' : '') + fmtM(s.s) + '</time><span>' + esc(s.text) + '</span><span class="tags">' + (use[s.id] || []).join('') + '</span></div>').join('');
+}
+
+/* el pedido al cerebro */
+function buildPrompt() {
+  const multi = sources.length > 1;
+  const list = segs.map(s => '[' + s.id + '] ' + (multi ? '(crudo ' + (sources.findIndex(x => x.sid === s.sid) + 1) + ') ' : '') + s.s.toFixed(1) + '-' + s.e.toFixed(1) + 's: ' + s.text).join('\n');
+  const brief = [['Marca o producto', cfg.bMarca], ['Oferta', cfg.bOferta], ['Llamado a la acción', cfg.bCta], ['Público', cfg.bPublico]].filter(x => x[1]).map(x => '- ' + x[0] + ': ' + x[1]).join('\n') || '- (sin datos: deducilo de la grabación)';
+  return `Sos el director creativo de una agencia argentina de performance en Meta Ads. Te paso la transcripción con tiempos de un video CRUDO de grabación (tomas falladas, muletillas, repeticiones incluidas). Tu trabajo: elegir los fragmentos que mejor funcionan como anuncios cortos para Reels e historias, para combinarlos como GANCHO + CUERPO + CIERRE.
+
+Datos del cliente:
+${brief}
+
+Transcripción (cada línea es una frase con su número entre corchetes; la transcripción automática puede tener errores de palabras):
+${list}
+
+Reglas:
+1. GANCHOS (entre 3 y 6): frases de 1 a 7 segundos que funcionen solas en los primeros 3 segundos: pregunta directa, dolor concreto, afirmación fuerte o resultado. Pueden salir de cualquier parte de la grabación, también del medio. Nunca empiezan con "bueno", "hola", "eh" ni con pruebas de sonido. Puntaje del 1 al 10 según cuánto frena el scroll.
+2. CUERPOS (1 a 3): de 8 a 35 segundos, la explicación del producto u oferta en orden lógico. Elegí la mejor toma cuando algo se repite, salteá muletillas, frases cortadas y tomas falladas. No repitas en un cuerpo frases que usaste como gancho.
+3. CIERRES (1 a 3): llamado a la acción claro, de 2 a 10 segundos. Si la grabación no tiene ninguno, dejá la lista vacía y decilo en "faltantes".
+4. "ids" son los números de frase, en orden cronológico, todos del mismo crudo.
+5. Textos en pantalla: para cada gancho 2 o 3 variantes de máximo 7 palabras, en español rioplatense, que refuercen o reformulen el gancho. Para cada cierre, un texto corto de acción. No inventes números, precios, plazos, garantías ni resultados que no se dicen en el video. No señales atributos personales del espectador (salud, cuerpo, plata, edad) de forma que incumpla las políticas de Meta. Sin emojis.
+6. "correcciones": corregí los errores evidentes de la transcripción en las frases que uses, para los subtítulos. Solo lo que se nota que está mal transcripto; no reescribas lo que dijo la persona.
+7. "copys": 3 textos principales para el anuncio de Meta (máximo 3 líneas cada uno) y un título corto para cada uno, basados en lo que se dice en el video.
+8. "faltantes": qué le conviene grabar al cliente la próxima vez para tener mejores anuncios (máximo 3 puntos, concretos).
+
+Respondé SOLO con un JSON con esta forma exacta:
+{"resumen":"qué se grabó, en una frase","ganchos":[{"nombre":"2 a 4 palabras","ids":[3],"puntaje":9,"motivo":"por qué frena el scroll, una frase","textos":["variante 1","variante 2"]}],"cuerpos":[{"nombre":"...","ids":[6,7,8],"motivo":"..."}],"cierres":[{"nombre":"...","ids":[12],"motivo":"...","texto":"texto de acción"}],"descartados":[{"ids":[0,1],"motivo":"prueba de sonido"}],"correcciones":[{"id":8,"texto":"texto corregido"}],"copys":[{"texto":"...","titulo":"..."}],"faltantes":["..."]}`;
+}
+let brainCtl = null;
+$('#brainBtn').addEventListener('click', async () => {
+  await capsReady;
+  if (!segs.length) return;
+  if (!SAMPLE) { $('#manual').hidden = false; $('#manual').open = true; toast('Acá no tengo acceso al cerebro. Usá la opción de copiar y pegar en Claude.'); return; }
+  brainCtl = new AbortController();
+  const btn = $('#brainBtn'); btn.disabled = true; $('#brainStop').hidden = false; setStep(3);
+  setStatus('El cerebro creativo está mirando la grabación', 'puede tardar hasta un minuto', 35, 'Elige ganchos, cuerpos y cierres, corrige la transcripción y escribe los textos.');
+  let tick = 35; const iv = setInterval(() => { tick = Math.min(92, tick + 1.2); stB.style.width = tick + '%'; }, 1200);
+  try {
+    const data = await SAMPLE.json(buildPrompt(), { signal: brainCtl.signal, cache: false, modelTier: 'complex' });
+    applyBrain(data); setStatus('Listo: los ads están armados', '', 100, 'Revisá las combinaciones abajo, mirá las que quieras y exportá.');
+  } catch (e) {
+    const code = e && e.code;
+    if (code === 'cancelled') setStatus('Frenado', '', 0, 'Podés volver a intentarlo cuando quieras.');
+    else if (code === 'not_granted' || code === 'sampling_disabled' || code === 'capability_disabled') { setStatus('No tengo permiso para usar el cerebro acá', '', 0, 'Podés hacerlo copiando y pegando en Claude.'); $('#manual').hidden = false; $('#manual').open = true; }
+    else if (code === 'rate_limited') setStatus('Llegaste al límite de uso por ahora', '', 0, 'Probá de nuevo en un rato.');
+    else if (code === 'invalid_json') setStatus('La respuesta vino incompleta', '', 0, 'Tocá "Armar los ads" de nuevo.');
+    else setStatus('No pude completar el pedido', '', 0, 'Tocá "Armar los ads" de nuevo en un momento.');
+  } finally { clearInterval(iv); btn.disabled = false; $('#brainStop').hidden = true; brainCtl = null; }
+});
+$('#brainStop').addEventListener('click', () => brainCtl && brainCtl.abort());
+$('#copyPrompt').addEventListener('click', async () => { try { await navigator.clipboard.writeText(buildPrompt()); toast('Pedido copiado. Pegalo en un chat con Claude.'); } catch { $('#pasteIn').value = buildPrompt(); $('#pasteIn').select(); toast('No pude copiar solo: seleccioné el pedido en el cuadro, copialo a mano y después reemplazalo por la respuesta.'); } });
+$('#applyPaste').addEventListener('click', () => {
+  const t = $('#pasteIn').value; const a = t.indexOf('{'), b = t.lastIndexOf('}');
+  try { applyBrain(JSON.parse(t.slice(a, b + 1))); setStatus('Listo: los ads están armados', '', 100, 'Revisá las combinaciones abajo y exportá.'); }
+  catch { toast('No encontré un JSON válido en lo que pegaste.'); }
+});
+
+/* aplicar la respuesta: de frases a clips con tramos */
+function rangesFor(ids) {
+  const ss = ids.map(segById).filter(Boolean).sort((a, b) => a.s - b.s); if (!ss.length) return null;
+  const src = sources.find(x => x.sid === ss[0].sid); if (!src) return null;
+  const one = ss.filter(s => s.sid === src.sid);
+  const pad = (a, b) => [Math.max(0, a - .08), Math.min(src.dur, b + .16)];
+  let rs;
+  if (cfg.cuts) { rs = []; for (const s of one) for (const [x, y] of (s.sp || [[s.s, s.e]])) { const [a, b] = pad(x, y); const l = rs[rs.length - 1]; if (l && a - l[1] < .3) l[1] = Math.max(l[1], b); else rs.push([a, b]); } }
+  else rs = [pad(one[0].s, one[one.length - 1].e)];
+  for (let i = 1; i < rs.length; i++) if (rs[i][0] < rs[i - 1][1]) rs[i][0] = rs[i - 1][1];
+  return { src, ranges: rs, ids: one.map(s => s.id) };
+}
+async function applyBrain(data, quiet) {
+  if (!data || typeof data !== 'object') { toast('La respuesta del cerebro no tiene el formato esperado.'); return; }
+  brain = data;
+  const valid = new Set(segs.map(s => s.id));
+  for (const s of segs) s.text = s.raw;
+  (Array.isArray(data.correcciones) ? data.correcciones : []).forEach(c => { const s = segById(+c.id); if (s && c.texto && String(c.texto).length < 400) s.text = String(c.texto); });
+  const arr = k => (Array.isArray(data[k]) ? data[k] : []).map(x => ({ ...x, ids: (Array.isArray(x.ids) ? x.ids : []).map(Number).filter(i => valid.has(i)) })).filter(x => x.ids.length);
+  const G = arr('ganchos').sort((a, b) => (+b.puntaje || 0) - (+a.puntaje || 0)).slice(0, 8), C = arr('cuerpos').slice(0, 4), K = arr('cierres').slice(0, 4);
+  const hookIds = new Set(G.flatMap(g => g.ids));
+  C.forEach(c => { const f = c.ids.filter(i => !hookIds.has(i)); if (f.length) c.ids = f; });
+  clips = clips.filter(c => !c.auto && c.kind !== 'demo');
+  const mk = async (role, x) => {
+    const r = rangesFor(x.ids); if (!r) return;
+    const c = { id: ++uid, role, kind: 'file', auto: true, url: r.src.url, name: String(x.nombre || ROLES[role].s).slice(0, 40), full: r.src.dur, ranges: r.ranges, segIds: r.ids, mute: false, strip: r.src.strip, thumb: r.src.thumb, why: String(x.motivo || '').slice(0, 200), score: role === 'g' ? Math.max(1, Math.min(10, Math.round(+x.puntaje || 0))) || null : null,
+      texts: role === 'g' ? (Array.isArray(x.textos) ? x.textos.map(t => String(t).replace(/\n/g, ' ').trim()).filter(Boolean).slice(0, 4).join('\n') : '') : role === 'k' ? String(x.texto || '').trim() : '' };
+    try { c.thumb = await grab(r.src.v, r.ranges[0][0] + .3); } catch {}
+    buildCaps(c); clips.push(c);
+  };
+  for (const x of G) await mk('g', x);
+  for (const x of C) await mk('c', x);
+  for (const x of K) await mk('k', x);
+  view = null; sel.clear(); known.clear();
+  changed(true);
+  const best = combos().sort((a, b) => b.score - a.score).slice(0, 10); sel.clear(); best.forEach(c => sel.add(c.key)); renderCombos();
+  renderTranscript(); renderRes(); setStep(4);
+  if (!quiet) { toast('Listo: ' + pl(G.length, 'gancho') + ', ' + pl(C.length, 'cuerpo') + ' y ' + pl(K.length, 'cierre') + '. Ya dejé elegidas las mejores combinaciones.'); $('.combos').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+}
+function renderRes() {
+  const d = brain, el = $('#res'); if (!d) { el.hidden = true; return; }
+  const nG = clips.filter(c => c.auto && c.role === 'g').length, nC = clips.filter(c => c.auto && c.role === 'c').length, nK = clips.filter(c => c.auto && c.role === 'k').length;
+  const miss = (Array.isArray(d.faltantes) ? d.faltantes : []).map(String).filter(Boolean).slice(0, 4);
+  const copys = (Array.isArray(d.copys) ? d.copys : []).filter(c => c && c.texto).slice(0, 4);
+  el.hidden = false;
+  el.innerHTML = (d.resumen ? '<p class="sum">' + esc(d.resumen) + '</p>' : '') +
+    '<p class="sum">Encontré <b>' + pl(nG, 'gancho') + '</b>, <b>' + pl(nC, 'cuerpo') + '</b> y <b>' + pl(nK, 'cierre') + '</b>: <b>' + combos().length + ' creativos</b> posibles.</p>' +
+    (miss.length ? '<div class="warnbox"><b>Para la próxima grabación:</b> ' + miss.map(esc).join(' · ') + '</div>' : '') +
+    (copys.length ? '<div class="copys">' + copys.map((c, i) => '<div class="copy"><div>' + esc(c.texto) + (c.titulo ? '<small>Título: ' + esc(c.titulo) + '</small>' : '') + '</div><button class="btn sm" type="button" data-copy="' + i + '">Copiar</button></div>').join('') + '</div>' : '');
+  el._copys = copys;
+}
+$('#res').addEventListener('click', async e => {
+  const b = e.target.closest('[data-copy]'); if (!b) return; const c = $('#res')._copys[b.dataset.copy];
+  try { await navigator.clipboard.writeText(c.texto + (c.titulo ? '\n\nTítulo: ' + c.titulo : '')); toast('Copiado.'); } catch { toast('No pude copiar: seleccioná el texto a mano.'); }
+});
+
 /* ---------- ejemplos ---------- */
 function demoClip(role, name, d, texts) {
-  const c = { id: ++uid, role, kind: 'demo', name, full: d, in: 0, out: d, texts, mute: true, seed: uid * 1.7 };
+  const c = { id: ++uid, role, kind: 'demo', name, full: d, ranges: [[0, d]], texts, mute: true, seed: uid * 1.7 };
   const tc = document.createElement('canvas'); tc.width = 120; tc.height = 120; const g = tc.getContext('2d');
   const gr = g.createLinearGradient(0, 0, 120, 120); gr.addColorStop(0, '#16181e'); gr.addColorStop(1, ROLES[role].c + '88'); g.fillStyle = gr; g.fillRect(0, 0, 120, 120);
   g.fillStyle = ROLES[role].c; g.beginPath(); g.arc(60, 50, 22, 0, 7); g.fill(); g.fillStyle = '#fff'; g.font = '800 15px Geist,sans-serif'; g.textAlign = 'center'; g.fillText(ROLES[role].k, 60, 100);
@@ -710,12 +1197,12 @@ clips.push(
   demoClip('k', 'Oferta', 2.5, 'Escribinos y te respondemos hoy')
 );
 
-/* ---------- recordar ajustes al recargar ---------- */
 const hot = window.claude && window.claude.hot;
 if (hot) { try { hot.snapshot(() => ({ cfg })); hot.ready(d => { if (d && d.cfg) { Object.assign(cfg, d.cfg); paintStyle(); if (!playing) still(); } }); } catch {} }
 
 paintStyle(); renderLib(); changed(false);
 document.fonts && document.fonts.ready.then(() => { if (!playing && !busy) still(); });
+window.__fab = { applyBrain, buildPrompt, get segs() { return segs; }, get clips() { return clips; }, combos };
 }
 </script>
 </body>
