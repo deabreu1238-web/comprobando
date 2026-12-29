@@ -1,3 +1,5 @@
 modelo/
 ort/
-lib/
+lib/*
+!lib/mediabunny.js
+!lib/aac.js

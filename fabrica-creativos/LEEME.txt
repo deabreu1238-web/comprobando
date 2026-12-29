@@ -1,51 +1,35 @@
-FÁBRICA DE CREATIVOS · con cerebro creativo
+FÁBRICA DE CREATIVOS
 
-Dos formas de usarla:
- A) Desde el link de Claude (recomendado): subís el crudo, el cerebro arma los ads
-    y exportás. Cada descarga te pide confirmar.
- B) En tu compu: abrí index.html con Chrome o Edge. Necesita internet la primera
-    vez para bajar el modelo de voz. Ahí el cerebro se usa copiando y pegando en Claude.
+DÓNDE USARLA
+ A) Link de Claude (recomendado): el cerebro trabaja solo. Cada descarga te pide confirmar.
+ B) En tu compu: abrí index.html con Chrome o Edge. Necesita internet para bajar los
+    modelos. Ahí el cerebro se usa copiando el pedido y pegando la respuesta de Claude.
 
-MODO AUTOMÁTICO (el crudo entero del cliente)
-1. Arriba, en "Subí el crudo de grabación", subí el video entero (o varios).
-2. Completá, si querés, marca, oferta, llamado a la acción y público.
-   El cerebro los usa para escribir mejor los textos.
-3. Esperá la transcripción. Se hace en tu navegador y el video no se sube a ningún lado.
-   Tarda más o menos un tercio de lo que dura el video (10 min de crudo = 3 o 4 min).
-   La primera vez baja el modelo de voz (80 MB). Después ya queda listo.
-4. Tocá "Armar los ads con el cerebro creativo". La primera vez Claude te pide permiso.
-   El cerebro:
-   - elige de 3 a 6 ganchos y les pone un puntaje,
-   - arma el cuerpo con las mejores tomas y saca las tomas falladas y las muletillas,
-   - elige los cierres,
-   - escribe 2 o 3 textos en pantalla por gancho,
-   - corrige la transcripción para los subtítulos,
-   - te deja 3 copys para el anuncio de Meta y te dice qué grabar la próxima vez.
-5. Abajo quedan todas las combinaciones y ya están elegidas las 10 mejores.
-   Mirá las que quieras con "Ver", cambiá textos o recortes y tocá Exportar.
+PASO A PASO
+1. MATERIAL. Subí el crudo entero (tomas falladas incluidas) y, si tenés, tomas de apoyo:
+   producto, local, capturas, fotos. Completá los datos del cliente.
+2. Tocá "Armar los anuncios". Transcribe palabra por palabra, el cerebro lee todo, mira
+   cuadros del video, elige ganchos, cuerpos y cierres, y hace una segunda revisión.
+3. ESTRATEGIA. Qué pautar primero y por qué, copys, riesgos y qué pedirle al cliente
+   que grabe.
+4. EDITOR. Se edita como un texto: tocás una palabra y el video se corta solo.
+   También: resaltar palabras, corregir subtítulos, poner tomas de apoyo.
+   A la derecha le pedís cambios al cerebro con tus palabras.
+   Atajos: Espacio = play, flechas = cuadro por cuadro, Ctrl+Z = deshacer.
+5. EXPORTAR. Elegí anuncios y formatos (9:16, 4:5, 1:1, 16:9). El .zip trae los videos
+   por formato, los subtítulos .srt, la planilla para Meta, los copys y una
+   presentación para mandarle al cliente.
+6. RESULTADOS. Pegá la tabla de Meta: te dice qué gancho, cuerpo y cierre ganó.
+   Lo aprendido queda guardado y el cerebro lo usa en la próxima tanda.
 
-En la transcripción vas a ver qué frase usó cada parte (G1, C1, K1) y cuáles
-se descartaron (tachadas).
-
-MODO MANUAL (clips sueltos)
-1. Subí tus clips en cada columna: Ganchos, Cuerpos (opcional) y Cierres.
-2. Tocá la miniatura de un clip para recortarlo: arrastrá las manijas naranjas
-   o usá las teclas I (empieza acá) y O (termina acá). Espacio = play.
-3. En cada gancho escribí el texto. Una línea por variante: 3 líneas = 3 creativos.
-
-ESTILO (vale para los dos modos)
-- Formato 9:16, 4:5, 1:1 o 16:9. Subtítulos automáticos y cortes dinámicos
-  (saca las pausas entre frases) se prenden y apagan a la derecha.
-- Texto en pantalla, color de marca, logo, música de fondo y nombre de los archivos.
-
-IMPORTANTE
-- La exportación se graba en tiempo real: 10 creativos de 20 segundos tardan unos
-  4 minutos. Dejá la pestaña abierta y a la vista mientras exporta.
-- Los nombres de los archivos llevan el código de cada parte (G1a-C1-K2), así en
-  Meta sabés qué gancho ganó.
-- Los videos no se guardan: si recargás la página, volvé a subirlos. La
-  transcripción y los ajustes sí quedan guardados.
-- Para crudos largos o en 4K, mejor exportalos antes en 1080p: carga más rápido.
-- Si un video no carga, exportalo en MP4 (H.264) desde el celu o CapCut.
-- Revisá siempre los textos antes de pautar: el cerebro no inventa datos, pero vos
-  sos el que conoce al cliente.
+TENÉ EN CUENTA
+- El video no sale de tu compu. A Claude le llegan la transcripción, los datos del
+  cliente y algunos cuadros en miniatura.
+- Clientes, proyectos y videos se guardan en ese navegador de esa compu. Si borrás los
+  datos del navegador se pierden: guardá siempre los crudos aparte.
+- La limpieza de ruido y los efectos de sonido se escuchan en el video exportado,
+  no en la vista previa.
+- Crudos muy largos o en 4K: pasalos antes a 1080p, van mucho más rápido.
+- No cambies el código del nombre del archivo (G1a-C1-K2) al subirlo a Meta: con eso
+  la herramienta sabe qué pieza ganó.
+- Mirá cada anuncio completo antes de pautar. El cerebro se puede equivocar.
