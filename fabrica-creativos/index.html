@@ -13,13 +13,21 @@
 <header class="top">
  <h1>Fábrica de creativos</h1>
  <div class="who"><select id="cliSel" aria-label="Cliente"></select><button class="ib" id="cliEdit" type="button" title="Datos y marca del cliente" aria-label="Datos y marca del cliente"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></svg></button><span class="sl">/</span><select id="prSel" aria-label="Proyecto"></select><button class="ib" id="prEdit" type="button" title="Renombrar o borrar el proyecto" aria-label="Renombrar o borrar el proyecto"><svg viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg></button></div>
- <nav class="tabs" id="tabs" aria-label="Etapas"><button data-v="guion"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8.5 9h7M8.5 13h7M8.5 17h4"/></svg><span>Guion</span><i data-n="guion"></i></button><button data-v="material"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h11v12H4zM15 10l5-3v10l-5-3"/></svg><span>Material</span><i data-n="material"></i></button><button data-v="estrategia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a8 8 0 108 8M12 8a4 4 0 104 4M12 12l8-8"/></svg><span>Estrategia</span><i data-n="estrategia"></i></button><button data-v="editor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9M15 4.5v5M9 14.5v5"/></svg><span>Editor</span><i data-n="editor"></i></button><button data-v="imagenes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M15.5 9h.01"/></svg><span>Imágenes</span><i data-n="imagenes"></i></button><button data-v="exportar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.500l4.500 4.500 4.500-4.500M5 20h14"/></svg><span>Exportar</span><i data-n="exportar"></i></button><button data-v="resultados"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M12 20V4M19 20v-6"/></svg><span>Resultados</span><i data-n="resultados"></i></button></nav>
+ <nav class="tabs" id="tabs" aria-label="Etapas"><button data-v="marca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h7l9 9-6 6-10-9zM8 9h.01"/></svg><span>Marca</span><i data-n="marca"></i></button><button data-v="guion"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8.5 9h7M8.5 13h7M8.5 17h4"/></svg><span>Guion</span><i data-n="guion"></i></button><button data-v="material"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h11v12H4zM15 10l5-3v10l-5-3"/></svg><span>Material</span><i data-n="material"></i></button><button data-v="estrategia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a8 8 0 108 8M12 8a4 4 0 104 4M12 12l8-8"/></svg><span>Estrategia</span><i data-n="estrategia"></i></button><button data-v="editor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9M15 4.5v5M9 14.5v5"/></svg><span>Editor</span><i data-n="editor"></i></button><button data-v="imagenes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M15.5 9h.01"/></svg><span>Imágenes</span><i data-n="imagenes"></i></button><button data-v="exportar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.500l4.500 4.500 4.500-4.500M5 20h14"/></svg><span>Exportar</span><i data-n="exportar"></i></button><button data-v="resultados"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M12 20V4M19 20v-6"/></svg><span>Resultados</span><i data-n="resultados"></i></button><button data-v="mapa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM16.500 14v6M13.500 17h6"/></svg><span>Mapa</span><i data-n="mapa"></i></button></nav>
  <div class="job" id="job" hidden><b id="jobT"></b><span id="jobE"></span><div class="pb"><i id="jobB"></i></div><button class="btn sm" id="jobX" type="button">Frenar</button></div>
  <span id="saved"></span>
 </header>
 
 
 <main>
+<section class="view" id="v-marca" hidden><div class="mat"><div id="dna"></div><div>
+ <div class="side form"><h2>De dónde sale</h2><p class="hint">Mientras más real sea el material, mejores salen los anuncios. Los chats de venta son oro: ahí están las objeciones.</p>
+ <label>Web o Instagram de la marca<input id="dUrl" placeholder="Ej: matespampa.com.ar" autocomplete="off"></label><label class="chk" id="dWebL"><input type="checkbox" id="dWeb"><span>Buscar también la marca y su competencia en la web</span></label>
+ <label>Qué vas a pegar<select id="dKind"><option value="chat">Chats de venta</option><option value="resena">Reseñas</option><option value="web">Texto de la web</option><option value="otro">Otro</option></select></label><textarea id="dTxt" rows="5" aria-label="Material" placeholder="Pegá acá el texto"></textarea>
+ <div class="tb"><button class="btn sm" id="dAdd" type="button">Sumar material</button><label class="btn sm">Subir .txt o .csv<input class="vh" type="file" id="dFile" accept=".txt,.csv,.tsv,.md" multiple></label></div><div id="dsrc"></div>
+ <button class="btn pri big" id="dGo" type="button">Armar el ADN</button><p class="hint">Antes de guardar tapo teléfonos, mails y los nombres de los chats exportados de WhatsApp. Si queda algún otro dato personal, borralo.</p></div></div></div>
+</section>
+
 <section class="view" id="v-guion" hidden><div class="mat"><div id="plan"></div><div>
  <div class="side"><h2>Antes de grabar</h2><div class="form" id="pbrief"></div><button class="btn pri big" id="planGo" type="button">Escribir el plan de grabación</button></div>
  <div class="side"><h2>Referencias</h2><p class="hint">Subí un anuncio que te gustó, de hasta 4 minutos. Te lo desarmo: gancho, ritmo de cortes y estructura. El equipo usa la fórmula con el material de tu cliente, sin copiar frases.</p><label class="btn">Subir referencia<input class="vh" type="file" id="inRef" accept="video/*,.mov,.mp4,.webm"></label><div id="refs"></div></div>
@@ -76,16 +84,18 @@
 </section>
 
 <section class="view" id="v-resultados" hidden>
- <div class="res"><div><h2>Qué gancho, cuerpo y cierre ganó</h2><p class="hint">Exportá los anuncios desde Meta (CSV) o copiá la tabla y pegala acá. El nombre del anuncio tiene que incluir el código del archivo, por ejemplo G1a-C1-K2.</p>
- <textarea id="rsT" rows="7" aria-label="Tabla de resultados de Meta" placeholder="Pegá la tabla con encabezados: Nombre del anuncio, Importe gastado, Impresiones, Resultados, Clics en el enlace…"></textarea>
+ <div class="res"><div><h2>Qué hacer con la pauta</h2><p class="hint">Exportá los anuncios desde Meta (CSV) o copiá la tabla y pegala acá. El nombre del anuncio tiene que incluir el código del archivo, por ejemplo G1a-C1-K2. Para que detecte cuándo un ganador se gasta, sumá el desglose por día o pegá la tabla cada semana.</p>
+ <textarea id="rsT" rows="7" aria-label="Tabla de resultados de Meta" placeholder="Pegá la tabla con encabezados: Nombre del anuncio, Importe gastado, Impresiones, Resultados, Clics en el enlace, Frecuencia…"></textarea>
  <div class="tb"><label class="btn sm">Subir CSV<input type="file" id="rsF" accept=".csv,.tsv,.txt" class="vh"></label><button class="btn pri sm" id="rsGo" type="button">Analizar</button></div>
- <h3>Lo que se aprendió de este cliente</h3><ul id="learn"></ul><div class="tb"><input id="lnT" placeholder="Sumar un aprendizaje a mano" aria-label="Aprendizaje"><button class="btn sm" id="lnAdd" type="button">Sumar</button></div></div><div id="rsO"></div></div>
+ <h3>Lo que se aprendió de este cliente</h3><ul id="learn"></ul><div class="tb"><input id="lnT" placeholder="Sumar un aprendizaje a mano" aria-label="Aprendizaje"><button class="btn sm" id="lnAdd" type="button">Sumar</button></div></div><div><div id="dir"></div><div id="rsO"></div></div></div>
 </section>
+
+<section class="view" id="v-mapa" hidden><div id="map"></div></section>
 </main>
 
 <dialog id="dlg"></dialog><dialog id="tele" aria-label="Teleprompter"></dialog>
 <div id="pool" aria-hidden="true"></div><div class="toast" id="toast" role="status" hidden></div>
 <script src="lib/mediabunny.js"></script>
-<script src="js/core.js"></script><script src="js/media.js"></script><script src="js/brain.js"></script><script src="js/render.js"></script><script src="js/multi.js"></script><script src="js/team.js"></script><script src="js/plan.js"></script><script src="js/foto.js"></script><script src="js/pro.js"></script><script src="js/flow.js"></script><script src="js/ui.js"></script>
+<script src="js/core.js"></script><script src="js/media.js"></script><script src="js/brain.js"></script><script src="js/render.js"></script><script src="js/multi.js"></script><script src="js/team.js"></script><script src="js/plan.js"></script><script src="js/foto.js"></script><script src="js/pro.js"></script><script src="js/escala.js"></script><script src="js/flow.js"></script><script src="js/ui.js"></script>
 </body>
 </html>

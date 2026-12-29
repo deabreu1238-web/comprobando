@@ -110,7 +110,7 @@ const RISK = { alto: ['Se van', '#ff7d7d'], medio: ['Afloja', '#ffc45c'], bajo: 
 const critOf = a => a && (project.crits || {})[a.key];
 function locate(c, frag) { // palabras seguidas dentro de la pieza
   const s = srcOf(c.srcId), q = String(frag || '').split(/\s+/).map(norm).filter(Boolean); if (!s || !s.words || !c.ws || !q.length) return null; const W = c.ws.map((i, k) => [k, norm(s.words[i].t)]).filter(x => x[1]).flatMap(([k, w]) => [[k, w]]); let best = null; for (let i = 0; i + q.length <= W.length; i++) { let h = 0; for (let k = 0; k < q.length; k++) if (near(W[i + k][1], q[k])) h++; const sc = h / q.length; if (!best || sc > best.sc) best = { sc, a: W[i][0], b: W[i + q.length - 1][0] }; } return best && best.sc >= .85 ? best : null; }
-const known = t => { const N = new Set(nums(phraseList().map(p => p.text).join(' ') + ' ' + briefText())); return nums(t).every(n => N.has(n)); };
+const known = t => { const N = new Set(nums(phraseList().map(p => p.text).join(' ') + ' ' + factsText())); return nums(t).every(n => N.has(n)); };
 /* devuelve la función que aplica el arreglo, o null si no se puede (o ya está) */
 function fixOf(a, m) {
   const x = m.ac, p = x && a.parts.find(p => p.clip.id === x.cid); if (!p) return null; const c = p.clip, L = locate(c, x.palabras), A = apoyos();

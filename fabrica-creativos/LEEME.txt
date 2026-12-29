@@ -40,6 +40,21 @@ PASO A PASO
 7. RESULTADOS. Pegá la tabla de Meta: te dice qué gancho, cuerpo y cierre ganó.
    Lo aprendido queda guardado y el cerebro lo usa en la próxima tanda.
 
+CEREBRO DE ESCALA
+- MARCA (ADN). Pegá chats de venta, reseñas o el texto de la web, o subí el .txt que exporta
+  WhatsApp. Arma productos, dolores, deseos, objeciones, promesas permitidas y prohibidas,
+  y competencia. Todo el equipo trabaja con eso. Las citas que muestra son textuales: si no
+  están en el material, las descarta. Lo que editás a mano no lo pisa al actualizar.
+- MARCA (números). Con precio, costo, envío, comisiones, impuestos y devoluciones calcula el
+  tope por venta, el costo para llegar a tu ganancia y el ROAS mínimo. Los costos no se le
+  mandan a Claude. El tope sí aparece cuando pedís el plan de la semana.
+- MAPA. Cruza cada ángulo con cada formato en todas las tandas del cliente. Tocá un hueco y
+  "Atacar este hueco" para que la próxima tanda vaya por ahí. "Quitar foco" lo saca.
+- RESULTADOS (director). Pegá la tabla de Meta y dice qué apagar, dejar o escalar según la
+  ganancia. La decisión es una cuenta con una prueba estadística, no una opinión de Claude.
+  "Falta dato" significa no tocar. Para avisar que un ganador se gasta necesita el desglose
+  por día o tablas de varias semanas.
+
 COLA DE TRABAJO (en Material): procesa varios clientes uno atrás del otro. La pestaña
 tiene que quedar abierta. Bajá los videos exportados antes de cerrarla.
 

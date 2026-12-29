@@ -5,6 +5,7 @@ const FILLER = /^(eh+|em+|ehm+|mm+|hm+|ah+|uh+)$/;
 
 function briefText() {
   const b = client.brief, r = [['Marca o producto', b.marca], ['Oferta', b.oferta], ['Llamado a la acción', b.cta], ['Público', b.publico], ['Tono de la marca', b.tono], ['No decir nunca', b.prohibido], ['Foco de esta tanda', project.note]].filter(x => x[1]).map(x => '- ' + x[0] + ': ' + x[1]);
+  const D = dnaText(); if (D) r.push(D.replace(/^\n/, ''));
   if (client.learn.length) r.push('- Lo que ya se aprendió pautando para este cliente (usalo para decidir):', ...client.learn.slice(-8).map(l => '  · ' + l));
   return r.join('\n') || '- (sin datos: deducilo de la grabación)';
 }
@@ -104,7 +105,8 @@ async function applyBrain(d, partial) {
   else project.recs = project.recs.filter(r => [r.g, r.c, r.k].every(x => !x || clipOf(x)));
   project.vars = (project.vars || []).filter(x => [x.g, x.c, x.k].every(i => !i || clipOf(i))); const keepV = project.sel.filter(k => k.startsWith('V:') && project.vars.some(x => 'V:' + x.id === k));
   const S0 = project.strat || {}, txt = (v, o) => v ? String(v) : o || ''; project.strat = { producto: txt(d.producto, S0.producto), publico: txt(d.publico, S0.publico), estrategia: txt(d.estrategia, S0.estrategia), claves: (A('claves') || S0.claves || []).map(String).slice(0, 16), copys: (A('copys') || S0.copys || []).filter(c => c && c.texto).map(c => ({ texto: String(c.texto), titulo: String(c.titulo || '') })).slice(0, 6), riesgos: (A('riesgos') || S0.riesgos || []).filter(r => r && r.problema).map(r => ({ problema: String(r.problema), arreglo: String(r.arreglo || ''), frase: r.frase || (P.find(p => p.id === +r.id) || {}).text || '' })), regrabar: (A('regrabar') || S0.regrabar || []).filter(r => r && (r.que || r.guion)).map(r => ({ que: String(r.que || ''), guion: String(r.guion || ''), como: String(r.como || '') })), equipo: d.equipo || S0.equipo || null };
-  slots = null; const list = ads(); project.sel = (list.filter(a => a.rec).length ? list.filter(a => a.rec) : list.slice(0, 10)).map(a => a.key).concat(keepV);
+  if (d.equipo) for (const a of d.equipo.angulos || []) addAng(a.nombre, a.mueve);
+  recAngs(project); slots = null; const list = ads(); project.sel = (list.filter(a => a.rec).length ? list.filter(a => a.rec) : list.slice(0, 10)).map(a => a.key).concat(keepV);
   changed(); if (!partial) go('editor');
   prepP = prepClips(project.clips.filter(c => c.auto)); return made;
 }
