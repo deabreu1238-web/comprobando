@@ -89,3 +89,20 @@ CHAT CLIENTES (pantalla Chat clientes)
 INICIO Y BUSCADOR
 - Inicio: en qué etapa está el cliente, el próximo paso, pendientes, tope por venta y anuncios.
 - Buscador (Ctrl K, o Cmd K en Mac): salta a cualquier pantalla, cliente, tanda, anuncio o agente.
+
+NUBE
+ Desde el link de Claude, clientes, tandas, guiones, ángulos, resultados e informes se
+ guardan en tu cuenta y aparecen en cualquier compu donde abras el mismo link. Los videos,
+ la música y las fotos de fondo quedan en la compu donde los subiste: si falta uno, volvé a
+ subirlo en Material y se engancha solo. Si la misma tanda cambia en dos compus a la vez,
+ quedan las dos versiones. En la versión .zip el guardado sigue siendo del navegador.
+
+BIBLIOTECA
+ Junta los resultados de todos tus clientes y muestra qué tipo de gancho, motivo y formato
+ rinde en cada rubro. Cada anuncio se compara contra el promedio de su propia cuenta. Los
+ agentes reciben solo el patrón: sin nombres, frases ni números de otra marca. Poné el rubro
+ en la ficha de cada cliente; ahí también podés dejar a uno afuera.
+
+INFORME
+ Arma el informe del mes con tu marca: inversión, resultados, anuncio ganador, qué se hizo y
+ qué viene. Se edita, se baja como un archivo .html y desde ahí se guarda como PDF.

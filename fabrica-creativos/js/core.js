@@ -26,7 +26,7 @@ const DB = { db: null,
   open() { return this.p ||= new Promise(res => { try { const r = indexedDB.open('fabrica-creativos', 1); r.onupgradeneeded = () => ['clients', 'projects', 'files'].forEach(n => r.result.createObjectStore(n)); r.onsuccess = () => { this.db = r.result; res(true); }; r.onerror = () => res(false); r.onblocked = () => res(false); } catch { res(false); } }); },
   async run(store, mode, fn) { if (!await this.open()) return null; return new Promise((res, rej) => { const t = this.db.transaction(store, mode), q = fn(t.objectStore(store)); t.oncomplete = () => res(q && q.result); t.onerror = t.onabort = () => rej(t.error); }); },
   get(s, k) { return this.run(s, 'readonly', o => o.get(k)); }, all(s) { return this.run(s, 'readonly', o => o.getAll()); },
-  put(s, k, v) { if (READONLY) return Promise.resolve(); return this.run(s, 'readwrite', o => o.put(v, k)); }, del(s, k) { if (READONLY) return Promise.resolve(); return this.run(s, 'readwrite', o => o.delete(k)); } };
+  put(s, k, v) { if (READONLY) return Promise.resolve(); return this.run(s, 'readwrite', o => o.put(v, k)); }, del(s, k) { if (READONLY) return Promise.resolve(); if (s !== 'files') nuDel(k); return this.run(s, 'readwrite', o => o.delete(k)); } };
 
 /* ---------- estado ---------- */
 let clients = [], projects = [], client = null, project = null;
@@ -37,11 +37,11 @@ const newClient = name => { let old = {}; try { old = JSON.parse(localStorage.ge
   return { id: uid(), name, brief: { ...BRIEF }, style: st, logo: null, music: null, musicName: '', learn: [], at: Date.now() }; };
 const newProject = (clientId, name) => ({ id: uid(), clientId, name, note: '', srcs: [], clips: [], strat: null, recs: [], sel: [], chat: [], at: Date.now() });
 let saveT = null;
-const setSaved = s => { const e = $('#saved'); if (e) e.textContent = s; };
+const setSaved = s => { const e = $('#saved'); if (e) { e.querySelector('span').textContent = s || nuText(); e.dataset.st = s ? '' : NU.st; } };
 function touch() { setSaved('Guardando…'); clearTimeout(saveT); saveT = setTimeout(saveNow, 700); }
 let filesW = 0;
 const putFile = (id, f) => { filesW++; setSaved('Guardando video…'); if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); return DB.put('files', id, f).catch(() => toast('"' + f.name + '" anda, pero no entra en el guardado de este navegador: si recargás vas a tener que subirlo de nuevo.')).finally(() => { filesW--; saveNow(); }); };
-async function saveNow() { clearTimeout(saveT); if (READONLY) return setSaved('Abierta en otra pestaña: acá no se guarda'); try { const w = []; if (client) w.push(DB.put('clients', client.id, client)); if (project) { project.at = Date.now(); w.push(DB.put('projects', project.id, project)); } await Promise.all(w); setSaved(filesW ? 'Guardando video…' : DB.db ? 'Guardado en este navegador' : 'Sin guardado en este navegador'); } catch { setSaved('No se pudo guardar: falta espacio'); } }
+async function saveNow() { clearTimeout(saveT); if (READONLY) return setSaved('Abierta en otra pestaña: acá no se guarda'); try { const w = []; if (client) w.push(DB.put('clients', client.id, client)); if (project) { project.at = Date.now(); w.push(DB.put('projects', project.id, project)); } await Promise.all(w); setSaved(filesW ? 'Guardando video…' : ''); nuKick(); } catch { setSaved('No se pudo guardar: falta espacio'); } }
 addEventListener('pagehide', () => saveNow()); document.addEventListener('visibilitychange', () => { if (document.hidden && client) saveNow(); });
 
 /* ---------- deshacer ---------- */

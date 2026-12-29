@@ -2,7 +2,7 @@
 const PORT0 = { on: false, code: '', st: '', faq: [], inc: { trabajo: true, plan: true, anuncios: true, promesas: true, resultados: false } };
 const port = (c = client) => { const p = fill(c.portal ||= {}, PORT0); p.inc = { ...PORT0.inc, ...p.inc }; if (!p.code) p.code = newCode(); return p; };
 const newCode = () => { const A = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', o = []; while (o.length < 20) for (const b of crypto.getRandomValues(new Uint8Array(32))) if (b < 248 && o.length < 20) o.push(A[b % 31]); return o.join('').replace(/(.{5})(?=.)/g, '$1-'); };
-const agency = () => { try { return { n: '', w: '', h: '', url: '', ...JSON.parse(localStorage.getItem('fab-ag') || '{}') }; } catch { return { n: '', w: '', h: '', url: '' }; } }, setAgency = o => { try { localStorage.setItem('fab-ag', JSON.stringify({ ...agency(), ...o })); } catch {} };
+const agency = () => { try { return { n: '', w: '', h: '', url: '', ...JSON.parse(localStorage.getItem('fab-ag') || '{}') }; } catch { return { n: '', w: '', h: '', url: '' }; } }, setAgency = o => { try { localStorage.setItem('fab-ag', JSON.stringify({ ...agency(), ...o })); } catch {} nuKick(); };
 const INC = { trabajo: ['En qué está cada tanda', 'Cuántos anuncios hay y qué se aprobó'], plan: ['El plan de grabación', 'Qué decir, cómo grabarse y qué preparar'], anuncios: ['Los anuncios', 'Nombre y lo que dice cada uno'], promesas: ['Qué se puede prometer y qué no', 'Para que sepa por qué algo no va'], resultados: ['Los resultados de la pauta', 'Gasto, resultados y costo. Nunca tu margen ni tus topes'] };
 /* todo lo que el chat sabe de un cliente: esto y nada más */
 function portText(c) { return withC(c, () => {
