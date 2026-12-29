@@ -84,6 +84,22 @@ function compose_(x, W, H, T, t, get) {
   if (logoImg && !inEnd) { const w = W * .16, h = w * logoImg.naturalHeight / logoImg.naturalWidth, m = W * .045; x.globalAlpha = .92; x.drawImage(logoImg, STY.lpos.includes('r') ? W - w - m : m, STY.lpos.includes('t') ? m + H * .01 : H - h - m - (H / W > 1.5 ? H * .2 : 0), w, h); x.globalAlpha = 1; }
 }
 
+/* ---------- pósters: el anuncio compuesto de verdad, en segundo plano ---------- */
+const poC = new Map(); let poN = 0; const poKey = a => STY.fmt + adSig(a), poSrc = a => poC.get(poKey(a)) || a.parts[0].clip.thumb || '';
+async function fillPosters(root, list) {
+  const my = ++poN; await wait(60); await loadLogo(); const imgs = [...root.querySelectorAll('[data-po]')];
+  for (const im of imgs) { const a = list[im.dataset.po], k = a && poKey(a); if (!a || poC.has(k)) continue; if (my !== poN || playing || exporting) return; if (a.parts.some(p => !rt.has(p.clip.srcId))) continue;
+    await loadFont(a.st); const T = timeline(a); let c = null; try { c = await frameOf(T, Math.min(.9, T.body * .5), 360); } catch {} if (!c) continue; if (poC.size > 300) poC.delete(poC.keys().next().value); poC.set(k, c.toDataURL('image/jpeg', .82)); if (im.isConnected) im.src = poC.get(k); }
+}
+/* tira de película de la línea de tiempo */
+const filmC = new Map(); let filmN = 0;
+async function film() {
+  const my = ++filmN, c = $('#film'), T = cur && cur.T, w = c.clientWidth, h = c.clientHeight; if (!w || !T || !T.segs.length) { c.width = 1; return; } const q = Math.min(2, devicePixelRatio || 1); c.width = w * q; c.height = h * q; const x = c.getContext('2d'), tw = h * .7, todo = [];
+  const draw = (k, X) => x.drawImage(filmC.get(k), X * q, 0, tw * q, h * q);
+  for (let X = 0; X < w; X += tw) { const t = Math.min((X + tw / 2) / w * T.total, T.body - .01), o = T.over.find(o => t >= o.a && t < o.b), g = o || T.segs.find(g => t < g.t0 + g.b - g.a) || T.segs[T.segs.length - 1], s = g.src, at = Math.round((o ? (o.from + t - o.a) % Math.max(.1, s.dur) : g.a + t - g.t0) * 2) / 2, k = s.id + '|' + (s.img ? 0 : at) + (g.face ? 'f' : ''); if (filmC.has(k)) draw(k, X); else todo.push([k, X, s, at, g.face]); }
+  for (const [k, X, s, at, f] of todo) { if (my !== filmN || playing || exporting) return; if (!filmC.has(k)) { if (!rt.has(s.id)) continue; const m = document.createElement('canvas'); m.width = 84; m.height = 120; const d = d => { if (d) cover(m.getContext('2d'), 84, 120, d, 1, f ? f.x : .5, f ? f.y : .5, f ? .4 : .5); }; if (s.img) d(di(s)); else await withEye(s, async v => { await seekTo(v, clamp(at, 0, s.dur - .05)); d(dv(v)); }); if (filmC.size > 800) filmC.delete(filmC.keys().next().value); filmC.set(k, m); if (my !== filmN) return; } draw(k, X); }
+}
+
 /* ---------- vista previa ---------- */
 const cv = $('#cv'), cx = cv.getContext('2d'); let playing = false, runId = 0, cur = null, head = 0, slots = null, musicEl = null, musicFor = null;
 const elOf = (src, k) => { const r = rt.get(src.id); if (!r) return null; r.els ||= []; return r.els[k] ||= mkVideo(r.url); };
