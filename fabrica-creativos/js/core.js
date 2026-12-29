@@ -46,7 +46,7 @@ addEventListener('pagehide', () => saveNow()); document.addEventListener('visibi
 
 /* ---------- deshacer ---------- */
 const undoS = [];
-const snap = () => JSON.stringify({ clips: project.clips, recs: project.recs, sel: project.sel, extra: project.extra || [], strat: project.strat, w: project.srcs.map(s => [s.id, s.words && s.words.map(w => w.k ? [w.t, 1] : w.t)]) });
+const snap = () => JSON.stringify({ clips: project.clips, recs: project.recs, sel: project.sel, extra: project.extra || [], vars: project.vars || [], strat: project.strat, w: project.srcs.map(s => [s.id, s.words && s.words.map(w => w.k ? [w.t, 1] : w.t)]) });
 const mark = () => { undoS.push(snap()); if (undoS.length > 60) undoS.shift(); $('#undo').disabled = false; };
 function undo() {
   const j = undoS.pop(); if (!j) return; const { w, ...o } = JSON.parse(j); Object.assign(project, o);

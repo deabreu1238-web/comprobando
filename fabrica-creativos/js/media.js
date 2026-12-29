@@ -24,7 +24,7 @@ async function addSource(file, kind) {
     if (src.img) { await r.img.decode(); src.w = r.img.naturalWidth; src.h = r.img.naturalHeight; src.dur = 5; src.thumb = shot(r.img, src.w, src.h).toDataURL('image/jpeg', .7); }
     else { const v = await eye(src); if (!v.videoWidth) throw 0; src.w = v.videoWidth; src.h = v.videoHeight; let d = v.duration; if (!isFinite(d)) { v.currentTime = 1e7; await once(v, 'seeked', 6000); d = v.duration; } if (!isFinite(d) || !d) throw 0; src.dur = d; src.thumb = await thumbAt(src, d * .3); }
   } catch { unmount(src.id); toast('No pude leer "' + file.name + '". Exportalo en MP4 (H.264) desde el celu o CapCut y probá de nuevo.'); return null; }
-  src.state = 'listo'; P.srcs.push(src);
+  src.state = 'listo'; if (kind === 'ref') return src; P.srcs.push(src);
   putFile(src.id, file);
   touch(); return src;
 }

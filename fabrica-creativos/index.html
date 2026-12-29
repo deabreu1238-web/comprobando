@@ -13,12 +13,17 @@
 <header class="top">
  <h1>Fábrica de creativos</h1>
  <div class="who"><select id="cliSel" aria-label="Cliente"></select><button class="ib" id="cliEdit" type="button" title="Datos y marca del cliente" aria-label="Datos y marca del cliente"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></svg></button><span class="sl">/</span><select id="prSel" aria-label="Proyecto"></select><button class="ib" id="prEdit" type="button" title="Renombrar o borrar el proyecto" aria-label="Renombrar o borrar el proyecto"><svg viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg></button></div>
- <nav class="tabs" id="tabs"><button data-v="material">Material</button><button data-v="estrategia">Estrategia</button><button data-v="editor">Editor</button><button data-v="exportar">Exportar</button><button data-v="resultados">Resultados</button></nav>
+ <nav class="tabs" id="tabs"><button data-v="guion">Guion</button><button data-v="material">Material</button><button data-v="estrategia">Estrategia</button><button data-v="editor">Editor</button><button data-v="imagenes">Imágenes</button><button data-v="exportar">Exportar</button><button data-v="resultados">Resultados</button></nav>
  <span id="saved"></span>
 </header>
 <div class="job" id="job" hidden><b id="jobT"></b><span id="jobE"></span><div class="pb"><i id="jobB"></i></div><button class="btn sm" id="jobX" type="button">Frenar</button></div>
 
 <main>
+<section class="view" id="v-guion" hidden><div class="mat"><div id="plan"></div><div>
+ <div class="side"><h2>Antes de grabar</h2><div class="form" id="pbrief"></div><button class="btn pri big" id="planGo" type="button">Escribir el plan de grabación</button></div>
+ <div class="side"><h2>Referencias</h2><p class="hint">Subí un anuncio que te gustó, de hasta 4 minutos. Te lo desarmo: gancho, ritmo de cortes y estructura. El equipo usa la fórmula con el material de tu cliente, sin copiar frases.</p><label class="btn">Subir referencia<input class="vh" type="file" id="inRef" accept="video/*,.mov,.mp4,.webm"></label><div id="refs"></div></div>
+</div></div></section>
+
 <section class="view" id="v-material">
  <div class="mat">
   <div>
@@ -33,7 +38,7 @@
    <div class="form" id="brief"></div>
    <div class="mode"><b>Quién lo trabaja</b><div class="seg" id="mode"><button type="button" data-mode="equipo">Equipo completo</button><button type="button" data-mode="rapido">Rápido</button></div><p class="hint" id="modeH"></p><label class="chk" id="resL"><input type="checkbox" id="research"><span>Sumar investigación de mercado en la web. Se busca por rubro, sin nombrar al cliente.</span></label></div>
    <button class="btn pri big" id="goBrain" type="button">Armar los anuncios</button>
-   <p class="hint" id="brainHint">Subí el crudo y tocá el botón: transcribe, piensa y arma todo solo.</p>
+   <button class="btn" id="queueGo" type="button">Procesar varios clientes en cola</button><p class="hint" id="brainHint">Subí el crudo y tocá el botón: transcribe, piensa y arma todo solo.</p>
    <details id="manual"><summary>Usar el cerebro copiando y pegando</summary><p class="hint">Copiá el pedido, pegalo en un chat de Claude y traé la respuesta.</p><button class="btn sm" id="cpAsk" type="button">Copiar pedido</button><textarea id="paste" rows="4" aria-label="Respuesta de Claude" placeholder="Pegá acá la respuesta"></textarea><button class="btn sm" id="usePaste" type="button">Aplicar respuesta</button></details>
   </div>
  </div>
@@ -44,7 +49,7 @@
 <section class="view ed" id="v-editor" hidden>
  <div class="lib" id="lib"></div>
  <div class="stage">
-  <div class="adnav"><button class="ib" id="adPrev" type="button" aria-label="Anuncio anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div><b id="adName"></b><span id="adSub"></span></div><button class="ib" id="adNext" type="button" aria-label="Anuncio siguiente"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+  <div class="adnav"><button class="ib" id="adPrev" type="button" aria-label="Anuncio anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div><b id="adName"></b><span id="adSub"></span></div><button class="ib" id="adNext" type="button" aria-label="Anuncio siguiente"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><button class="btn sm" id="mult" type="button" hidden>Multiplicar</button></div>
   <div class="cw"><canvas id="cv" width="648" height="1152"></canvas><div class="safe" id="safe" hidden><i style="top:0;height:14%"></i><i style="bottom:0;height:35%"></i></div></div>
   <div class="tp"><button class="playb" id="play" type="button" aria-label="Reproducir"><svg viewBox="0 0 24 24"><path id="playI" d="M7 4l13 8-13 8z"/></svg></button><span id="clock">0:00,0</span><div class="tline" id="tline"><div id="tparts"></div><i id="thead"></i></div><button class="ib" id="undo" type="button" disabled title="Deshacer (Ctrl+Z)" aria-label="Deshacer"><svg viewBox="0 0 24 24"><path d="M8 5L3 10l5 5M3 10h11a6 6 0 010 12h-3"/></svg></button></div>
   <div class="words" id="words"></div>
@@ -55,9 +60,16 @@
  </div>
 </section>
 
+<section class="view" id="v-imagenes" hidden>
+ <div class="exh"><div><h2>Anuncios de imagen</h2><p class="hint" id="imS"></p></div><div class="seg" id="imF"></div><button class="btn pri big" id="imGo" type="button">Diseñar 8 placas</button></div>
+ <div class="tb"><button class="btn sm" id="imNew" type="button">Placa a mano</button><label class="btn sm">Sumar fotos<input class="vh" type="file" id="imAdd" accept="image/png,image/jpeg,image/webp" multiple></label><button class="btn sm" id="imZip" type="button" hidden>Bajar todas (.zip)</button></div>
+ <div id="imgs"></div>
+</section>
+
 <section class="view" id="v-exportar" hidden>
  <div class="exh"><div><h2 id="exT"></h2><p class="hint" id="exS"></p></div><div class="fm" id="exF"></div><button class="btn pri big" id="exGo" type="button">Exportar</button></div>
- <div class="tb"><button class="btn sm" data-sel="rec" type="button">Recomendados</button><button class="btn sm" data-sel="all" type="button">Todos</button><button class="btn sm" data-sel="none" type="button">Ninguno</button><label class="nm">Nombre de archivo <input id="prefix" autocomplete="off"></label><button class="btn sm" id="zip" type="button" hidden>Descargar entrega (.zip)</button><button class="btn sm" id="zipOld" type="button" hidden></button></div>
+ <div class="tb"><button class="btn sm" data-sel="rec" type="button">Recomendados</button><button class="btn sm" data-sel="v" id="vSel" type="button" hidden>Versiones</button><button class="btn sm" data-sel="ok" id="apSel" type="button" hidden>Aprobados</button><button class="btn sm" data-sel="all" type="button">Todos</button><button class="btn sm" data-sel="none" type="button">Ninguno</button><label class="nm">Nombre de archivo <input id="prefix" autocomplete="off"></label><button class="btn sm" id="zip" type="button" hidden>Descargar entrega (.zip)</button><button class="btn sm" id="appr" type="button" hidden>Página de aprobación</button><button class="btn sm" id="zipOld" type="button" hidden></button></div>
+ <details id="apBox" hidden><summary>Pegar la respuesta del cliente</summary><textarea id="apT" rows="4" aria-label="Respuesta del cliente" placeholder="Pegá acá el mensaje de WhatsApp que te mandó desde la página de aprobación"></textarea><div><button class="btn sm pri" id="apGo" type="button">Cargar respuesta</button></div><div id="apL"></div></details>
  <div class="grid" id="grid"></div>
 </section>
 
@@ -69,9 +81,9 @@
 </section>
 </main>
 
-<dialog id="dlg"></dialog>
+<dialog id="dlg"></dialog><dialog id="tele" aria-label="Teleprompter"></dialog>
 <div id="pool" aria-hidden="true"></div><div class="toast" id="toast" role="status" hidden></div>
 <script src="lib/mediabunny.js"></script>
-<script src="js/core.js"></script><script src="js/media.js"></script><script src="js/brain.js"></script><script src="js/render.js"></script><script src="js/team.js"></script><script src="js/ui.js"></script>
+<script src="js/core.js"></script><script src="js/media.js"></script><script src="js/brain.js"></script><script src="js/render.js"></script><script src="js/multi.js"></script><script src="js/team.js"></script><script src="js/plan.js"></script><script src="js/foto.js"></script><script src="js/flow.js"></script><script src="js/ui.js"></script>
 </body>
 </html>

@@ -6,6 +6,9 @@ DÓNDE USARLA
     modelos. Ahí el cerebro se usa copiando el pedido y pegando la respuesta de Claude.
 
 PASO A PASO
+0. GUION (antes de grabar). Escribe ganchos, cuerpos, cierres, planos y tomas de apoyo
+   para mandarle al cliente. Trae teleprompter. En Referencias subís un anuncio que te
+   gustó y te lo desarma para usar la estructura, no las frases.
 1. MATERIAL. Subí el crudo entero (tomas falladas incluidas) y, si tenés, tomas de apoyo:
    producto, local, capturas, fotos. Completá los datos del cliente.
 2. Elegí quién lo trabaja y tocá "Armar los anuncios".
@@ -19,12 +22,20 @@ PASO A PASO
 4. EDITOR. Se edita como un texto: tocás una palabra y el video se corta solo.
    También: resaltar palabras, corregir subtítulos, poner tomas de apoyo.
    A la derecha le pedís cambios a todo el equipo o a un agente puntual.
+   PLACA: gráfico animado (oferta, precio, paso, dato, captura) atado a las palabras.
+   MULTIPLICAR: arma 10 versiones de un anuncio, cada una cambia una sola cosa.
    Atajos: Espacio = play, flechas = cuadro por cuadro, Ctrl+Z = deshacer.
-5. EXPORTAR. Elegí anuncios y formatos (9:16, 4:5, 1:1, 16:9). El .zip trae los videos
+5. IMÁGENES. Placas en 4:5, 9:16 y 1:1 con las fotos y la marca del cliente.
+6. EXPORTAR. Elegí anuncios y formatos (9:16, 4:5, 1:1, 16:9). El .zip trae los videos
    por formato, los subtítulos .srt, la planilla para Meta, los copys y una
    presentación para mandarle al cliente.
-6. RESULTADOS. Pegá la tabla de Meta: te dice qué gancho, cuerpo y cierre ganó.
+   PÁGINA DE APROBACIÓN: arrastrás el .zip a Netlify Drop y le mandás el link. El
+   cliente marca Va o Cambiar y te responde por WhatsApp; ese mensaje se pega acá.
+7. RESULTADOS. Pegá la tabla de Meta: te dice qué gancho, cuerpo y cierre ganó.
    Lo aprendido queda guardado y el cerebro lo usa en la próxima tanda.
+
+COLA DE TRABAJO (en Material): procesa varios clientes uno atrás del otro. La pestaña
+tiene que quedar abierta. Bajá los videos exportados antes de cerrarla.
 
 TENÉ EN CUENTA
 - El video no sale de tu compu. A Claude le llegan la transcripción, los datos del
@@ -36,6 +47,6 @@ TENÉ EN CUENTA
 - La limpieza de ruido y los efectos de sonido se escuchan en el video exportado,
   no en la vista previa.
 - Crudos muy largos o en 4K: pasalos antes a 1080p, van mucho más rápido.
-- No cambies el código del nombre del archivo (G1a-C1-K2) al subirlo a Meta: con eso
+- No cambies el código del nombre del archivo (G1a-C1-K2, V3, I1) al subirlo a Meta: con eso
   la herramienta sabe qué pieza ganó.
 - Mirá cada anuncio completo antes de pautar. El cerebro se puede equivocar.

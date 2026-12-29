@@ -1,10 +1,12 @@
 /* Línea de tiempo, dibujo, vista previa y exportación */
 const PAD0 = .07, PAD1 = .11;
+// aplica el estilo propio de una versión mientras dura fn (siempre sincrónica)
+const use = (st, fn) => { if (!st || !Object.keys(st).length) return fn(); const o = STY; STY = { ...STY, ...st }; try { return fn(); } finally { STY = o; } };
 function ranges(c) {
   const s = srcOf(c.srcId); if (!s) return []; const fix = R => { if (R.length) { const f = R[0], l = R[R.length - 1]; f.a = clamp(f.a - (c.pa || 0), 0, f.b - .1); l.b = clamp(l.b + (c.pb || 0), l.a + .1, s.dur); } return R; };
   if (!c.ws || !s.words) return fix([{ a: c.io[0], b: Math.min(c.io[1], s.dur), w: [] }]);
-  const R = [], W = s.words; for (const i of c.ws) { const w = W[i]; if (!w) continue; const l = R[R.length - 1], p = l && l.w[l.w.length - 1]; if (l && i === p + 1 && w.s - W[p].e < (STY.cuts ? .32 : 1e9)) { l.w.push(i); l.b = w.e; } else R.push({ a: w.s, b: w.e, w: [i] }); }
-  R.forEach(r => { const i = r.w[0], j = r.w[r.w.length - 1], p = W[i - 1], n = W[j + 1]; r.a = Math.max(0, p ? Math.max(r.a - PAD0, (p.e + r.a) / 2) : r.a - PAD0); r.b = Math.min(s.dur, n ? Math.min(r.b + PAD1, (n.s + r.b) / 2) : r.b + PAD1); });
+  const R = [], W = s.words; for (const i of c.ws) { const w = W[i]; if (!w) continue; const l = R[R.length - 1], p = l && l.w[l.w.length - 1]; if (l && i === p + 1 && w.s - W[p].e < (STY.cuts ? STY.gap || .32 : 1e9)) { l.w.push(i); l.b = w.e; } else R.push({ a: w.s, b: w.e, w: [i] }); }
+  const p0 = STY.gap ? .04 : PAD0, p1 = STY.gap ? .06 : PAD1; R.forEach(r => { const i = r.w[0], j = r.w[r.w.length - 1], p = W[i - 1], n = W[j + 1]; r.a = Math.max(0, p ? Math.max(r.a - p0, (p.e + r.a) / 2) : r.a - p0); r.b = Math.min(s.dur, n ? Math.min(r.b + p1, (n.s + r.b) / 2) : r.b + p1); });
   return fix(R);
 }
 const dur = c => ranges(c).reduce((t, r) => t + r.b - r.a, 0);
@@ -12,25 +14,29 @@ const dur = c => ranges(c).reduce((t, r) => t + r.b - r.a, 0);
 /* ---------- anuncios ---------- */
 const variants = c => { const t = lines(c.texts).slice(0, 8); return c.role === 'g' && t.length > 1 ? t.map((x, i) => ({ clip: c, v: i, text: x, label: labelOf(c) + 'abcdefgh'[i] })) : [{ clip: c, v: 0, text: t[0] || '', label: labelOf(c) }]; };
 const adOf = (parts, rec) => ({ key: parts.map(p => p.clip.id + ':' + p.v).join('|'), label: parts.map(p => p.label).join('-'), parts, rec: rec || null });
+function varAd(x, pick) { if ([x.g, x.c, x.k].some(i => i && !clipOf(i))) return null; const ps = [pick(x.g, x.v), pick(x.c), pick(x.k)].filter(Boolean); if (!ps.length) return null; if (x.text) ps[0] = { ...ps[0], text: x.text }; const a = adOf(ps); return { ...a, key: 'V:' + x.id, label: a.label + '-V' + x.no, vr: x, st: x.st }; }
 function ads() {
   const pick = (id, v) => { const c = id && clipOf(id); if (!c) return null; const l = variants(c); return l[Math.min(v || 0, l.length - 1)]; };
   const out = [], seen = new Set(), add = a => { if (a.parts.length && !seen.has(a.key) && out.length < 400) { seen.add(a.key); out.push(a); } };
   for (const r of project.recs) { const ps = [pick(r.g, r.v), pick(r.c), pick(r.k)].filter(Boolean); if (ps.length && pick(r.g)) add(adOf(ps, r)); }
+  for (const x of project.vars || []) { const a = varAd(x, pick); if (a) add(a); }
   for (const x of project.extra || []) { const ks = [...'gck'].filter(r => x[r]), ps = ks.map(r => pick(x[r], r === 'g' ? x.v : 0)); if (ps.length && ps.every(Boolean)) add(adOf(ps)); }
   const L = ['g', 'c', 'k'].map(r => byRole(r).flatMap(variants)).filter(l => l.length); let acc = L.length ? [[]] : []; for (const l of L) acc = acc.flatMap(a => l.map(v => [...a, v])).slice(0, 400);
   acc.sort((a, b) => (b[0].clip.score || 0) - (a[0].clip.score || 0)).forEach(p => add(adOf(p))); return out;
 }
-const adDur = a => a.parts.reduce((t, p) => t + dur(p.clip), 0) + (STY.end ? 2 : 0);
-function timeline(ad) {
-  const segs = [], parts = [], caps = [], over = []; let t = 0, n = 0; const keys = new Set((project.strat ? project.strat.claves : []).flatMap(k => k.split(/\s+/)).map(norm).filter(k => k.length > 2));
+const adDur = a => use(a.st, () => a.parts.reduce((t, p) => t + dur(p.clip), 0) + (STY.end ? 2 : 0));
+const timeline = ad => { const T = use(ad.st, () => timeline_(ad)); T.st = ad.st; return T; };
+function timeline_(ad) {
+  const segs = [], parts = [], caps = [], over = [], cards = []; let t = 0, n = 0; const keys = new Set((project.strat ? project.strat.claves : []).flatMap(k => k.split(/\s+/)).map(norm).filter(k => k.length > 2));
   for (const p of ad.parts) { const c = p.clip, s = srcOf(c.srcId), t0 = t, W = [], at = {}; if (!s) continue;
-    for (const r of ranges(c)) { segs.push({ clip: c, src: s, a: r.a, b: r.b, t0: t, n: n++, face: faceIn(s, r.a, r.b) }); for (const i of r.w) { const w = s.words[i], x = t + clamp(w.s, r.a, r.b) - r.a, y = t + clamp(w.e, r.a, r.b) - r.a; at[i] = [x, y]; if (w.t) W.push({ t: w.t, a: x, b: y, key: w.k || keys.has(norm(w.t)) }); } t += r.b - r.a; }
+    let q = null; for (const r of ranges(c)) { const near = STY.gap && q && r.a >= q.b - .01 && r.a - q.b < .3; if (!near) n++; const G = { clip: c, src: s, a: r.a, b: r.b, t0: t, n, face: faceIn(s, r.a, r.b), z: near ? q.z : { a: t } }; G.z.b = t + r.b - r.a; segs.push(G); q = G; for (const i of r.w) { const w = s.words[i], x = t + clamp(w.s, r.a, r.b) - r.a, y = t + clamp(w.e, r.a, r.b) - r.a; at[i] = [x, y]; if (w.t) W.push({ t: w.t, a: x, b: y, key: w.k || keys.has(norm(w.t)) }); } t += r.b - r.a; }
     const one = STY.cap === 'palabra'; let pg = []; const flush = () => { if (pg.length) caps.push({ a: pg[0].a, b: pg[pg.length - 1].b, ws: pg }); pg = []; };
     W.forEach((w, i) => { pg.push(w); const nx = W[i + 1], len = pg.reduce((q, x) => q + x.t.length + 1, 0); if (one || !nx || /[.,!?;:]$/.test(w.t) && pg.length > 1 || pg.length >= 4 || len + nx.t.length > 19 || nx.a - w.b > .5) flush(); }); flush();
     for (const b of c.broll || []) { const bs = srcOf(b.srcId), ks = (c.ws || []).filter(i => i >= b.w0 && i <= b.w1 && at[i]); if (bs && ks.length) over.push({ src: bs, a: Math.max(t0, at[ks[0]][0] - .05), b: Math.min(t, at[ks[ks.length - 1]][1] + .1), from: b.from || 0 }); }
+    for (const b of c.cards || []) { const ks = (c.ws || []).filter(i => i >= b.w0 && i <= b.w1 && at[i]); if (!ks.length) continue; const a = Math.max(t0, at[ks[0]][0] - .05); cards.push({ ...b, a, b: Math.min(t, Math.max(at[ks[ks.length - 1]][1] + .25, a + 1.7)) }); }
     parts.push({ role: c.role, clip: c, text: p.text, label: p.label, a: t0, b: t }); }
   caps.forEach((c, i) => { const n = caps[i + 1]; c.end = n && n.a - c.b < .35 ? n.a : c.b + .18; });
-  const body = t; if (STY.end && t) t += 2; return { segs, parts, caps, over, body, total: t };
+  cards.sort((a, b) => a.a - b.a).forEach((c, i) => { const x = cards[i + 1]; if (x && c.b > x.a) c.b = x.a; }); const body = t; if (STY.end && t) t += 2; return { segs, parts, caps, over, cards, body, total: t };
 }
 
 /* ---------- dibujo ---------- */
@@ -38,14 +44,14 @@ let logoImg = null, logoFor = null;
 async function loadLogo() { if (logoFor === client.logo) return; logoFor = client.logo; logoImg = null; if (!client.logo) return; const i = new Image(); i.src = URL.createObjectURL(client.logo); try { await i.decode(); logoImg = i; } catch {} }
 const FONTS = { 'Inter Tight': 900, Montserrat: 900, Poppins: 800, Anton: 400, 'Archivo Black': 400, Geist: 800 };
 const fontOf = px => FONTS[STY.font] + ' ' + px + 'px "' + STY.font + '",Geist,sans-serif';
-const loadFont = () => document.fonts.load(fontOf(40), 'Áñ¿').catch(() => {});
+const loadFont = (st = cur && cur.T && cur.T.st) => Promise.all([STY.font, st && st.font].filter(Boolean).map(f => document.fonts.load(`${FONTS[f]} 40px "${f}",Geist`, 'Áñ¿'))).catch(() => {});
 const ease = x => 1 - (1 - clamp(x, 0, 1)) ** 3;
 const rr = (x, a, b, w, h, r) => { x.beginPath(); x.roundRect(a, b, w, h, r); };
 /* dw = { el, w, h, draw?(ctx,sx,sy,sw,sh,dx,dy,dw,dh) } */
 function put(x, d, sx, sy, sw, sh, dx, dy, dw, dh) { if (d.draw) d.draw(x, sx, sy, sw, sh, dx, dy, dw, dh); else x.drawImage(d.el, sx, sy, sw, sh, dx, dy, dw, dh); }
 function cover(x, W, H, d, z, cx, cy, ay) { const s = Math.max(W / d.w, H / d.h) * z, sw = W / s, sh = H / s; put(x, d, clamp(cx * d.w - sw / 2, 0, d.w - sw), clamp(cy * d.h - sh * ay, 0, d.h - sh), sw, sh, 0, 0, W, H); }
 function drawSeg(x, W, H, d, g, t) {
-  const q = clamp((t - g.t0) / (g.b - g.a), 0, 1), f = STY.face ? g.face : null, far = Math.abs(Math.log((d.w / d.h) / (W / H))) > .12;
+  const q = clamp((t - g.z.a) / (g.z.b - g.z.a), 0, 1), f = STY.face ? g.face : null, far = Math.abs(Math.log((d.w / d.h) / (W / H))) > .12;
   let z = 1; if (STY.zoom === 'dinamico') z = (g.n % 2 ? 1.14 : 1) * (1 + .035 * q); else if (STY.zoom === 'suave') z = 1 + .05 * q; if (f && f.h > .42) z = Math.min(z, 1.05);
   if ((g.clip.fit || STY.fit) === 'blur' && far) { x.save(); if ('filter' in x) x.filter = 'blur(' + Math.round(W * .035) + 'px) brightness(.5)'; cover(x, W, H, d, 1.15, .5, .5, .5); x.restore(); const s = Math.min(W / d.w, H / d.h), w = d.w * s, h = d.h * s; put(x, d, 0, 0, d.w, d.h, (W - w) / 2, (H - h) / 2, w, h); return; }
   cover(x, W, H, d, z, f ? f.x : .5, f ? f.y : .5, f ? .4 : .5);
@@ -66,13 +72,14 @@ function drawCap(x, W, H, c, t) {
     if (!pass) { if (st === 'resaltado' && on) { x.fillStyle = STY.color; rr(x, X - fs * .13, Y - lh * .47, i.m + fs * .26, lh * .94, fs * .18); x.fill(); } } else if (st === 'resaltado' && on) { x.fillStyle = inkOn(STY.color); x.fillText(i.s, X, Y + fs * .05); } else { if (st === 'color' && on || i.w.key && st !== 'clasico') col = lift(STY.color); x.lineWidth = fs * .2; x.strokeStyle = '#000'; x.strokeText(i.s, X, Y + fs * .05); x.fillStyle = col; x.fillText(i.s, X, Y + fs * .05); } X += i.m + sp; } } }); x.restore();
 }
 const lift = hex => { const n = parseInt(hex.slice(1), 16), c = [n >> 16, n >> 8 & 255, n & 255], l = .299 * c[0] + .587 * c[1] + .114 * c[2]; return l > 110 ? hex : 'rgb(' + c.map(v => Math.round(v + (255 - v) * .45)).join() + ')'; };
-function compose(x, W, H, T, t, get) {
+const compose = (x, W, H, T, t, get) => use(T.st, () => compose_(x, W, H, T, t, get));
+function compose_(x, W, H, T, t, get) {
   x.fillStyle = '#000'; x.fillRect(0, 0, W, H); const inEnd = STY.end && t >= T.body, g = T.segs.find(g => t < g.t0 + g.b - g.a) || T.segs[T.segs.length - 1]; if (!g) return;
   const o = !inEnd && T.over.find(o => t >= o.a && t < o.b), d = get(o || g, t);
   if (d && d.w) { if (o) { const z = 1 + .06 * (t - o.a) / (o.b - o.a); cover(x, W, H, d, z, .5, .5, .5); } else drawSeg(x, W, H, d, g, Math.min(t, T.body - .001)); }
   const p = T.parts.find(p => t < p.b) || T.parts[T.parts.length - 1];
   if (inEnd) { const a = t - T.body, k = ease(a / .3); x.globalAlpha = k * .9; x.fillStyle = STY.color; x.fillRect(0, 0, W, H); x.globalAlpha = k; const ink = inkOn(STY.color); let y = H * .42; if (logoImg) { const w = W * .42, h = Math.min(H * .2, w * logoImg.naturalHeight / logoImg.naturalWidth), ww = h * logoImg.naturalWidth / logoImg.naturalHeight; x.drawImage(logoImg, (W - ww) / 2, y - h - W * .04, ww, h); } const fs = Math.round(Math.min(W, H) * .085); x.font = fontOf(fs); x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = ink; wrap(x, STY.endText || client.brief.cta || p.text || client.name, W * .8).forEach((l, i) => x.fillText(l, W / 2, y + W * .05 + i * fs * 1.2)); x.globalAlpha = 1; }
-  else { if (STY.cap !== 'sin') { const c = T.caps.find(c => t >= c.a - .02 && t < c.end); if (c) drawCap(x, W, H, c, t); } if (p && p.text) drawTitle(x, W, H, p.text, p.a === 0 ? t + .3 : t - p.a, p.clip.tpos || STY.tpos); }
+  else { if (STY.cap !== 'sin') { const c = T.caps.find(c => t >= c.a - .02 && t < c.end); if (c) drawCap(x, W, H, c, t); } const k = T.cards.find(k => t >= k.a && t < k.b); if (k) drawCard(x, W, H, k, t); else if (p && p.text) drawTitle(x, W, H, p.text, p.a === 0 ? t + .3 : t - p.a, T.st && T.st.tpos || p.clip.tpos || STY.tpos); }
   if (STY.bar && T.total) { const h = Math.max(5, H * .006); x.fillStyle = '#ffffff38'; x.fillRect(0, 0, W, h); x.fillStyle = STY.color; x.fillRect(0, 0, W * clamp(t / T.total, 0, 1), h); }
   if (logoImg && !inEnd) { const w = W * .16, h = w * logoImg.naturalHeight / logoImg.naturalWidth, m = W * .045; x.globalAlpha = .92; x.drawImage(logoImg, STY.lpos.includes('r') ? W - w - m : m, STY.lpos.includes('t') ? m + H * .01 : H - h - m - (H / W > 1.5 ? H * .2 : 0), w, h); x.globalAlpha = 1; }
 }
@@ -117,7 +124,7 @@ async function mix(T) {
   const vb = C.createBuffer(1, N, 48000); vb.copyToChannel(voice, 0); const v = C.createBufferSource(); v.buffer = vb; const hp = C.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 85; const pr = C.createBiquadFilter(); pr.type = 'peaking'; pr.frequency.value = 3200; pr.Q.value = .8; pr.gain.value = 2.5; const co = C.createDynamicsCompressor(); co.threshold.value = -22; co.ratio.value = 3; co.attack.value = .005; co.release.value = .12; const gv = C.createGain(); gv.gain.value = G; v.connect(gv).connect(hp).connect(pr).connect(co).connect(out); v.start();
   if (client.music) try { if (musicPcmFor !== client.music) { musicPcm = await C.decodeAudioData(await client.music.arrayBuffer()); musicPcmFor = client.music; } const m = C.createBufferSource(); m.buffer = musicPcm; m.loop = true; const g = C.createGain(), lo = STY.mvol / 100 * .8, hi = Math.min(1, lo * 1.9); g.gain.value = lo; let was = lo; lv.forEach((q, i) => { const sp = lv.slice(i, i + 6).some(z => z > mx * .02), to = sp ? lo : hi; if (to !== was) { g.gain.setTargetAtTime(to, i * .1, sp ? .06 : .25); was = to; } }); g.gain.setTargetAtTime(0, Math.max(0, T.total - .5), .15); m.connect(g).connect(out); m.start(); } catch {}
   if (STY.sfx) { const V = STY.sfxVol / 100, hit = (b, t, k) => { const s = C.createBufferSource(), g = C.createGain(); s.buffer = b; g.gain.value = V * k; s.connect(g).connect(out); s.start(Math.max(0, t)); return s; }; let y = 0; const who = noiseBuf(C, .34, x => { const c = .04 + .5 * Math.sin(Math.PI * x) ** 2; y += c * (Math.random() * 2 - 1 - y); return y * Math.sin(Math.PI * x) ** 2; }), pop = noiseBuf(C, .09, (x, t) => Math.sin(2 * Math.PI * (420 + 900 * x) * t) * (1 - x) ** 3);
-    T.parts.forEach((p, i) => { if (i) hit(who, p.a - .17, .8); if (p.text) hit(pop, p.a + .02, .35); }); T.over.forEach(o => hit(who, o.a - .14, .45)); if (STY.end) hit(who, T.body - .17, .8); }
+    T.parts.forEach((p, i) => { if (i) hit(who, p.a - .17, .8); if (p.text) hit(pop, p.a + .02, .35); }); T.over.forEach(o => hit(who, o.a - .14, .45)); T.cards.forEach(o => hit(pop, o.a + .02, .5)); if (STY.end) hit(who, T.body - .17, .8); }
   const r = await C.startRendering(); let pk = 0; for (let c = 0; c < 2; c++) for (const s of r.getChannelData(c)) if (Math.abs(s) > pk) pk = Math.abs(s); if (pk > .94) for (let c = 0; c < 2; c++) { const d = r.getChannelData(c); for (let i = 0; i < d.length; i++) d[i] *= .94 / pk; } return r;
 }
 
@@ -130,7 +137,7 @@ async function* framesOf(src, times) { // un cuadro por instante pedido; { d, fr
   for (const t of times) { const d = await withEye(src, async e => { await seekTo(e, t); return dv(e); }); yield { d, free() {} }; }
 }
 async function renderAd(ad, fmt, onP, ctl) {
-  const K = await getCodecs(); if (!K) throw new Error('Este navegador no puede exportar. Usá Chrome o Edge actualizados en la compu.'); await loadLogo(); await loadFont();
+  const K = await getCodecs(); if (!K) throw new Error('Este navegador no puede exportar. Usá Chrome o Edge actualizados en la compu.'); await loadLogo(); await loadFont(ad.st);
   const T = timeline(ad), [W, H] = FMT[fmt], can = new OffscreenCanvas(W, H), x = can.getContext('2d', { alpha: false }), total = Math.max(1, Math.round(T.total * FPS));
   const au = await mix(T); if (ctl.stop) return null; const out = new MB.Output({ format: new MB.Mp4OutputFormat({ fastStart: 'in-memory' }), target: new MB.BufferTarget() }), vs = new MB.CanvasSource(can, { codec: K.v, bitrate: 9e6, keyFrameInterval: 2 }); out.addVideoTrack(vs, { frameRate: FPS }); let as = null; if (K.a) { as = new MB.AudioBufferSource({ codec: K.a, bitrate: 160000 }); out.addAudioTrack(as); } await out.start();
   if (as) { await as.add(au); as.close(); }
