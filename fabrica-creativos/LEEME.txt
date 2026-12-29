@@ -85,3 +85,7 @@ CHAT CLIENTES (pantalla Chat clientes)
 - Elegís qué sabe el chat de cada cliente, lo probás y bajás un sitio para subir a Vercel.
 - Necesita una clave de Claude aparte, paga por uso. Los pasos están en portal/LEEME.txt.
 - Nunca incluye costos, márgenes, topes ni aprendizajes.
+
+INICIO Y BUSCADOR
+- Inicio: en qué etapa está el cliente, el próximo paso, pendientes, tope por venta y anuncios.
+- Buscador (Ctrl K, o Cmd K en Mac): salta a cualquier pantalla, cliente, tanda, anuncio o agente.
