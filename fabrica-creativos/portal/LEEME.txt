@@ -1,0 +1,26 @@
+CHAT PARA CLIENTES
+
+QUÉ ES: una página donde tu cliente pregunta por sus anuncios y le contesta una
+inteligencia artificial con lo que vos cargaste. Si no sabe, te lo pasa por WhatsApp.
+
+CÓMO SE SUBE (una sola vez)
+1. Entrá a vercel.com/drop y soltá este .zip. Tiene que ser Vercel: en Netlify Drop el
+   chat no funciona y quedarían a la vista los datos de tus clientes.
+2. Creá una clave en platform.claude.com (API keys). Es una cuenta aparte de tu Claude y
+   se paga por uso. Poné un límite de gasto mensual ahí mismo antes de compartir el chat.
+3. En Vercel, en el proyecto: Settings, Environment Variables. Nombre: ANTHROPIC_API_KEY.
+   Valor: tu clave. Guardá y volvé a desplegar (Deployments, Redeploy).
+   La clave va solo ahí. No la pegues en un chat ni en estos archivos.
+4. Prueba de seguridad: abrí https://TU-SITIO/lib/clientes.js. Tiene que dar error 404. Si
+   se ve algo, borrá el proyecto y avisame.
+5. Mandale a cada cliente su link: la dirección de tu sitio, el signo # y su código. El
+   código está en la Fábrica, en Chat clientes. El que tenga el link puede entrar.
+
+CUANDO CAMBIÁS ALGO en la Fábrica, bajá el .zip de nuevo y subilo al mismo proyecto.
+
+OPCIONAL (otras variables en el mismo lugar)
+- LIMITE_DIARIO: consultas por cliente por día. Si no la ponés, 150.
+- CHAT_MODEL: otro modelo de Claude, si querés bajar el costo.
+
+Las charlas no se guardan en ningún servidor tuyo: quedan en la pestaña del cliente hasta
+que la cierra. Los mensajes se procesan con Claude.

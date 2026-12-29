@@ -71,3 +71,17 @@ TENÉ EN CUENTA
 - No cambies el código del nombre del archivo (G1a-C1-K2, V3, I1) al subirlo a Meta: con eso
   la herramienta sabe qué pieza ganó.
 - Mirá cada anuncio completo antes de pautar. El cerebro se puede equivocar.
+
+AGENTES (pantalla Agentes)
+- Para hoy: revisa todos los clientes sin gastar Claude. Avisa qué apagar, qué escalar, qué
+  se está gastando, cambios pedidos y datos que faltan.
+- Ocho agentes con charla guardada por cliente: Director, Estratega de oferta, Copywriter,
+  Comprador difícil (es un ensayo), Respondedor, Cuentas, Revisor de políticas e Investigador.
+- Consultan los datos cargados. Si proponen guardar algo, aparece un botón: nada se guarda solo.
+- Que lo debatan: tres miradas a la vez y el Director decide (son 4 consultas a Claude).
+- Al Investigador, que busca en la web, no se le mandan resultados, chats ni costos.
+
+CHAT CLIENTES (pantalla Chat clientes)
+- Elegís qué sabe el chat de cada cliente, lo probás y bajás un sitio para subir a Vercel.
+- Necesita una clave de Claude aparte, paga por uso. Los pasos están en portal/LEEME.txt.
+- Nunca incluye costos, márgenes, topes ni aprendizajes.

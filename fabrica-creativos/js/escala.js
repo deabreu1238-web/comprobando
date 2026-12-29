@@ -9,8 +9,8 @@ const has = v => v !== '' && v != null;
 
 /* ---------- números ---------- */
 /* lo que queda de una venta antes de pagar publicidad */
-function unit(p) {
-  const e = eco(); if (!p || !(num(p.precio) > 0) || !has(p.costo)) return null; const u = Math.max(1, num(p.uni) || 1), rev = num(p.precio) * u, f = 1 - (num(e.com) + num(e.imp)) / 100, d = clamp(num(e.dev) / 100, 0, .95);
+function unit(p, e = eco()) {
+  if (!p || !(num(p.precio) > 0) || !has(p.costo)) return null; const u = Math.max(1, num(p.uni) || 1), rev = num(p.precio) * u, f = 1 - (num(e.com) + num(e.imp)) / 100, d = clamp(num(e.dev) / 100, 0, .95);
   const be = (1 - d) * (rev * f - num(p.costo) * u) - num(p.envio), tg = be - rev * clamp(num(e.meta) / 100, 0, .95); return { rev, be, tg, roas: be > 0 ? rev / be : null, roasT: tg > 0 ? rev / tg : null };
 }
 const focus = (P = project) => { const L = dna().prods; return L.find(p => p.id === P.prod) || L.find(p => unit(p)) || L[0] || null; };

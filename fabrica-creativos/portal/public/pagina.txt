@@ -1,0 +1,7 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><title>Tu asistente</title><link rel="stylesheet" href="chat.css"></head>
+<body><header><b id="ag"></b><a id="wa" target="_blank" rel="noopener" hidden>Hablar con el equipo</a></header>
+<main id="m" aria-live="polite"></main>
+<form id="f" hidden><textarea id="q" rows="1" maxlength="1500" placeholder="Escribí tu consulta" aria-label="Tu consulta"></textarea><button id="s">Enviar</button><p>Te contesta una inteligencia artificial y se puede equivocar. Las decisiones las confirma el equipo.</p></form>
+<form id="g" hidden><h1>Entrá con tu código</h1><p id="ge">Está en el link que te mandó tu agencia.</p><input id="c" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Código"><button>Entrar</button></form>
+<script src="chat.js"></script></body></html>

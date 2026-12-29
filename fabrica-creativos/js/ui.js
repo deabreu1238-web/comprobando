@@ -9,10 +9,10 @@ $('#jobX').onclick = () => { if (brainCtl) brainCtl.abort(); if (exporting) expo
 /* ---------- navegación ---------- */
 function go(v) { view = v; stop(); $$('.view').forEach(e => e.hidden = e.id !== 'v-' + v); $$('#tabs button').forEach(b => { b.classList.toggle('on', b.dataset.v === v); b.setAttribute('aria-current', b.dataset.v === v ? 'page' : 'false'); }); paint(); scrollTo(0, 0); }
 $('#tabs').onclick = e => { const b = e.target.closest('button'); if (b) go(b.dataset.v); };
-function paintNav() { const n = { guion: project.plan ? project.plan.ganchos.length : 0, material: project.srcs.length, editor: project.clips.length, imagenes: (project.imgs || []).length, exportar: ads().length, mapa: (client.angs || []).length }; $$('#tabs [data-n]').forEach(e => e.textContent = n[e.dataset.n] || ''); }
+function paintNav() { const n = { guion: project.plan ? project.plan.ganchos.length : 0, material: project.srcs.length, editor: project.clips.length, imagenes: (project.imgs || []).length, exportar: ads().length, mapa: (client.angs || []).length, agentes: watch().length }; $$('#tabs [data-n]').forEach(e => e.textContent = n[e.dataset.n] || ''); }
 let panel = 'pieza'; function insp(k) { panel = k; $$('#itabs button').forEach(b => { b.classList.toggle('on', b.dataset.p === k); b.setAttribute('aria-pressed', b.dataset.p === k); }); $$('.insp [data-panel]').forEach(e => e.hidden = e.dataset.panel !== k); }
 $('#itabs').onclick = e => { const b = e.target.closest('button'); if (b) insp(b.dataset.p); }; insp('pieza');
-function paint() { paintNav(); ({ guion: paintPlan, imagenes: paintImgs, material: paintMat, estrategia: paintStrat, editor: paintEd, exportar: paintExp, resultados: paintRes, marca: paintDna, mapa: paintMap })[view](); }
+function paint() { paintNav(); ({ guion: paintPlan, imagenes: paintImgs, material: paintMat, estrategia: paintStrat, editor: paintEd, exportar: paintExp, resultados: paintRes, marca: paintDna, mapa: paintMap, agentes: paintBots, portal: paintPort })[view](); }
 function changed() { touch(); refresh(); paint(); }
 
 /* ---------- clientes y proyectos ---------- */
