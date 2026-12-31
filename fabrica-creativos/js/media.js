@@ -1,6 +1,8 @@
 /* Medios: carga, audio, voz a texto palabra por palabra, caras */
 const MB = window.Mediabunny;
 const pool = $('#pool');
+/* teléfonos y tablets: poca memoria por página. Un solo modelo de voz, audio de a pedazos y soltar todo entre pasos */
+const LITE = /iPhone|iPad|iPod|Android/.test(navigator.userAgent) || /Mac/.test(navigator.platform) && navigator.maxTouchPoints > 1;
 const hosted = /^https?:/.test(location.protocol);
 const BASE = new URL('./', location.href).href;
 const once = (el, ev, ms) => new Promise(r => { let d = 0; const f = () => { if (d) return; d = 1; el.removeEventListener(ev, f); r(); }; el.addEventListener(ev, f); setTimeout(f, ms); });
@@ -8,6 +10,7 @@ const isVid = f => /^video\//.test(f.type) || /\.(mp4|mov|webm|m4v|mkv)$/i.test(
 const mkVideo = (url, muted) => { const v = document.createElement('video'); v.preload = 'auto'; v.playsInline = true; v.muted = !!muted; v.src = url; pool.appendChild(v); return v; };
 async function seekTo(v, t) { if (v.readyState < 1) await once(v, 'loadedmetadata', 9000); if (Math.abs(v.currentTime - t) > .008) { const p = once(v, 'seeked', 5000); v.currentTime = t; await p; } if (v.readyState < 2) await once(v, 'loadeddata', 4000); }
 
+const dropEye = src => { const r = rt.get(src.id), v = r && r.eye; if (!v) return; r.eye = null; v.removeAttribute('src'); v.load(); v.remove(); };
 /* un video aparte por fuente, solo para mirar cuadros (miniaturas, caras, exportación de respaldo) */
 async function eye(src) { const r = rt.get(src.id); if (!r) return null; if (r.eye) return r.eye; const v = mkVideo(r.url, true); await seekTo(v, 0); return r.eye = v; }
 const lockQ = new Map(); // un cuadro a la vez por fuente
@@ -33,13 +36,29 @@ async function addSource(file, kind) {
 async function tracks(src) {
   const r = rt.get(src.id); if (r.tr) return r.tr;
   return r.tr = (async () => { try { r.input = new MB.Input({ source: new MB.BlobSource(r.file), formats: MB.ALL_FORMATS }); const v = await r.input.getPrimaryVideoTrack(), a = await r.input.getPrimaryAudioTrack();
-    return { v: v && await v.canDecode() ? v : null, a: a && await a.canDecode() ? a : null, silent: !a }; } catch { return { v: null, a: null, silent: false }; } })();
+    return { v: v && await v.canDecode() ? v : null, a: a && await a.canDecode() ? a : null, raw: a && /^(aac|mp3)$/.test(a.codec) ? a : null, silent: !a }; } catch { return { v: null, a: null, raw: null, silent: false }; } })();
 }
-async function fullAudio(src, rate) { const r = rt.get(src.id), k = 'pcm' + rate; if (r[k]) return r[k]; const b = await new OfflineAudioContext(1, rate, rate).decodeAudioData(await r.file.arrayBuffer()); const o = new Float32Array(b.length); for (let c = 0; c < b.numberOfChannels; c++) { const d = b.getChannelData(c); for (let i = 0; i < d.length; i++) o[i] += d[i] / b.numberOfChannels; } return r[k] = o; }
+/* audio en tramos de unos 20 s. Si el navegador no trae decodificador de audio (iPhone con iOS viejo), arma cada tramo como archivo suelto: nunca entra el video entero en memoria */
+const ADTS = [96000, 88200, 64000, 48000, 44100, 32000, 24000, 22050, 16000, 12000, 11025, 8000, 7350];
+async function packBuf(ps, conf, aac) {
+  let fi = 0, ch = 0; if (aac) { const d = conf.description && new Uint8Array(conf.description.buffer || conf.description, conf.description.byteOffset || 0); fi = d && d.length > 1 ? (d[0] & 7) << 1 | d[1] >> 7 : ADTS.indexOf(conf.sampleRate); ch = d && d.length > 1 ? d[1] >> 3 & 15 : conf.numberOfChannels; if (!ADTS[fi]) throw new Error('No pude leer el audio de este video.'); }
+  const H = aac ? 7 : 0, u = new Uint8Array(ps.reduce((n, p) => n + p.data.length + H, 0)); let o = 0;
+  for (const p of ps) { if (aac) { const L = p.data.length + 7; u.set([255, 241, 64 | fi << 2 | ch >> 2, (ch & 3) << 6 | L >> 11, L >> 3 & 255, (L & 7) << 5 | 31, 252], o); } u.set(p.data, o + H); o += p.data.length + H; }
+  return new OfflineAudioContext(1, 1, 48000).decodeAudioData(u.buffer);
+}
+async function* pieces(t, a, b) {
+  const conf = await t.getDecoderConfig(), S = new MB.EncodedPacketSink(t), aac = t.codec === 'aac', dur = l => l.reduce((n, p) => n + p.duration, 0); let pre = [], L = [];
+  const out = async () => { const B = await packBuf([...pre, ...L], conf, aac), miss = Math.max(0, dur(pre) + dur(L) - B.duration), k = dur(pre) - miss, cut = Math.max(0, Math.round(k * 48000)), n = B.length - cut, at = L[0].timestamp + Math.max(0, -k); pre = L.slice(-3); L = []; if (n <= 0) return null;
+    const c = new AudioBuffer({ length: n, numberOfChannels: B.numberOfChannels, sampleRate: 48000 }); for (let i = 0; i < B.numberOfChannels; i++) c.copyToChannel(B.getChannelData(i).subarray(cut), i); return { buffer: c, timestamp: at, duration: c.duration }; };
+  const first = await S.getPacket(Math.max(0, a - .15)) || await S.getFirstPacket(); if (!first) return;
+  for await (const p of S.packets(first)) { if (p.timestamp >= b) break; L.push(p); if (dur(L) >= 20) { const x = await out(); if (x) yield x; } } if (L.length) { const x = await out(); if (x) yield x; }
+}
+const audioOf = (t, a = 0, b = Infinity) => t.a ? new MB.AudioBufferSink(t.a).buffers(Math.max(0, a - .1), b) : pieces(t.raw, a, b);
+async function fullAudio(src, rate) { const r = rt.get(src.id), k = 'pcm' + rate; if (r[k]) return r[k]; if (LITE && r.file.size > 12e7) throw new Error('el teléfono no puede abrir el audio de este video sin quedarse sin memoria. Cargalo desde la compu'); const b = await new OfflineAudioContext(1, rate, rate).decodeAudioData(await r.file.arrayBuffer()); const o = new Float32Array(b.length); for (let c = 0; c < b.numberOfChannels; c++) { const d = b.getChannelData(c); for (let i = 0; i < d.length; i++) o[i] += d[i] / b.numberOfChannels; } return r[k] = o; }
 async function pcm16(src, onP) {
-  const { a, silent } = await tracks(src); if (silent) return new Float32Array(0); if (!a) return fullAudio(src, 16000);
+  const t = await tracks(src); if (t.silent) return new Float32Array(0); if (!t.a && !t.raw) return fullAudio(src, 16000);
   const out = new Float32Array(Math.ceil((src.dur + 1) * 16000)); let n = 0;
-  for await (const { buffer: b, timestamp } of new MB.AudioBufferSink(a).buffers()) {
+  for await (const { buffer: b, timestamp } of audioOf(t)) {
     const R = b.sampleRate / 16000, L = Math.floor(b.length / R), at = Math.round(timestamp * 16000), ch = Array.from({ length: b.numberOfChannels }, (_, i) => b.getChannelData(i));
     for (let i = 0; i < L; i++) { const p = at + i; if (p < 0 || p >= out.length) continue; const x0 = Math.floor(i * R), x1 = Math.max(x0 + 1, Math.floor((i + 1) * R)); let s = 0; for (const c of ch) for (let x = x0; x < x1; x++) s += c[x]; out[p] = s / ch.length / (x1 - x0); }
     n = Math.max(n, at + L); if (onP) onP(timestamp / src.dur);
@@ -52,14 +71,14 @@ const loadRN = () => RN ||= import(hosted ? BASE + 'lib/rnnoise.js' : 'https://c
 async function segAudio(src, a, b, clean) {
   const key = [src.id, a.toFixed(3), b.toFixed(3), clean].join('|'); if (segCache.has(key)) return segCache.get(key);
   const pre = clean ? Math.min(.5, a) : 0, A = a - pre, len = Math.max(1, Math.round((b - A) * 48000)); let o = new Float32Array(len);
-  const { a: tr, silent } = await tracks(src);
-  if (tr) {
+  const t = await tracks(src);
+  if (t.a || t.raw) {
     const cx = new OfflineAudioContext(1, len, 48000);
-    for await (const { buffer, timestamp, duration } of new MB.AudioBufferSink(tr).buffers(Math.max(0, A - .1), b)) { const w = timestamp - A; if (w + duration <= 0) continue; const s = cx.createBufferSource(); s.buffer = buffer; s.connect(cx.destination); w >= 0 ? s.start(w) : s.start(0, -w); }
+    for await (const { buffer, timestamp, duration } of audioOf(t, A, b)) { const w = timestamp - A; if (w + duration <= 0) continue; const s = cx.createBufferSource(); s.buffer = buffer; s.connect(cx.destination); w >= 0 ? s.start(w) : s.start(0, -w); }
     o = (await cx.startRendering()).getChannelData(0).slice();
-  } else if (!silent) { try { const f = await fullAudio(src, 48000); o.set(f.subarray(Math.round(A * 48000), Math.round(A * 48000) + len)); } catch {} }
+  } else if (!t.silent) { try { const f = await fullAudio(src, 48000); o.set(f.subarray(Math.round(A * 48000), Math.round(A * 48000) + len)); } catch {} }
   if (clean) { const R = await loadRN(); if (R) { const d = R.createDenoiseState(), F = R.frameSize, fr = new Float32Array(F); for (let i = 0; i < len; i += F) { fr.fill(0); fr.set(o.subarray(i, Math.min(len, i + F))); for (let j = 0; j < F; j++) fr[j] *= 32768; d.processFrame(fr); for (let j = 0; j < F && i + j < len; j++) o[i + j] = fr[j] / 32768; } d.destroy(); } }
-  o = o.subarray(Math.round(pre * 48000)); if (segCache.size > 300) segCache.clear(); segCache.set(key, o); return o;
+  o = o.subarray(Math.round(pre * 48000)); if (segCache.size > (LITE ? 40 : 300)) segCache.clear(); segCache.set(key, o); return o;
 }
 
 /* ---------- detección de voz ---------- */
@@ -84,42 +103,48 @@ self.onmessage=async e=>{const m=e.data;try{
  if(m.type==='load'){const T=await import(m.lib);const{pipeline,env}=T;env.allowLocalModels=false;
   if(m.hosted){env.useBrowserCache=false;env.useCustomCache=true;let got=0;
    const MAP={'onnx/encoder_model_quantized.onnx':['modelo/onnx/encoder.wasm'],'onnx/decoder_model_merged_quantized.onnx':['modelo/onnx/decoder.part0.wasm','modelo/onnx/decoder.part1.wasm']};
-   env.customCache={async match(key){const u=typeof key==='string'?key:key.url;const mm=u.match(/\\/resolve\\/[^/]+\\/(.+)$/);if(!mm)return;const bufs=[];
-    for(const p of (MAP[mm[1]]||['modelo/'+mm[1]])){const r=await fetch(m.base+p);if(!r.ok)throw new Error('No pude bajar el modelo de voz ('+r.status+'). Recargá la página.');const rd=r.body.getReader(),ch=[];for(;;){const{done,value}=await rd.read();if(done)break;ch.push(value);got+=value.length;post({type:'dl',got});}bufs.push(new Blob(ch));}
-    return new Response(new Blob(bufs));},async put(){}};
+   env.customCache={async match(key){const u=typeof key==='string'?key:key.url;const mm=u.match(/\\/resolve\\/[^/]+\\/(.+)$/);if(!mm)return;const L=MAP[mm[1]]||['modelo/'+mm[1]];let k=0,rd=null;const next=async()=>{const r=await fetch(m.base+L[k++]);if(!r.ok)throw new Error('No pude bajar el modelo de voz ('+r.status+'). Recargá la página.');rd=r.body.getReader();};await next();
+    return new Response(new ReadableStream({async pull(c){for(;;){const{done,value}=await rd.read();if(!done){got+=value.length;post({type:'dl',got});c.enqueue(value);return;}if(k>=L.length){c.close();return;}await next();}}}));},async put(){}};
    env.backends.onnx.wasm.wasmPaths={mjs:m.base+'ort/ort.mjs.js',wasm:m.base+'ort/ort.wasm'};}
   env.backends.onnx.wasm.numThreads=1;const F={};
-  asr=await pipeline('automatic-speech-recognition','onnx-community/whisper-base_timestamped',{dtype:{encoder_model:'q8',decoder_model_merged:'q8'},device:'wasm',progress_callback:m.hosted?undefined:d=>{if(d.status==='progress'){F[d.file]=d.loaded;post({type:'dl',got:Object.values(F).reduce((a,b)=>a+b,0)});}}});
+  asr=await pipeline('automatic-speech-recognition','onnx-community/whisper-base_timestamped',{session_options:m.lite?{enableCpuMemArena:false,enableMemPattern:false}:{},dtype:{encoder_model:'q8',decoder_model_merged:'q8'},device:'wasm',progress_callback:m.hosted?undefined:d=>{if(d.status==='progress'){F[d.file]=d.loaded;post({type:'dl',got:Object.values(F).reduce((a,b)=>a+b,0)});}}});
   post({type:'ok'});}
  if(m.type==='asr'){const o=await asr(m.pcm,{language:'spanish',task:'transcribe',return_timestamps:'word'});post({type:'asr',id:m.id,chunks:o.chunks||[]});}
 }catch(err){post({type:'err',id:m.id,msg:String(err&&err.message||err)});}};`;
 const CDN_T = 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.6/dist/transformers.min.js';
-const cores = navigator.hardwareConcurrency || 4, mem = navigator.deviceMemory || 8, NW = cores >= 8 && mem >= 8 ? 3 : cores >= 4 && mem >= 4 ? 2 : 1;
+const cores = navigator.hardwareConcurrency || 4, mem = navigator.deviceMemory || 8, NW = LITE ? 1 : cores >= 8 && mem >= 8 ? 3 : cores >= 4 && mem >= 4 ? 2 : 1;
 let workers = []; let seqW = 0;
 function spawn(onDl) {
   const w = { pend: new Map(), w: new Worker(URL.createObjectURL(new Blob([WORKER], { type: 'text/javascript' })), { type: 'module' }) };
   w.ready = new Promise((res, rej) => { w.no = rej; w.w.onmessage = ({ data: m }) => { if (m.type === 'dl') onDl && onDl(m.got); else if (m.type === 'ok') res(w); else if (m.type === 'err' && m.id == null) rej(new Error(m.msg)); else { const p = w.pend.get(m.id); w.pend.delete(m.id); if (p) m.type === 'err' ? p[1](new Error(m.msg)) : p[0](m.chunks); } }; w.w.onerror = e => rej(new Error(e.message || 'No se pudo iniciar la transcripción')); });
   w.asr = pcm => new Promise((res, rej) => { const id = ++seqW; w.pend.set(id, [res, rej]); w.w.postMessage({ type: 'asr', id, pcm }, [pcm.buffer]); });
-  w.w.postMessage({ type: 'load', hosted, base: BASE, lib: hosted ? BASE + 'lib/transformers.js' : CDN_T });
+  w.w.postMessage({ type: 'load', hosted, lite: LITE, base: BASE, lib: hosted ? BASE + 'lib/transformers.js' : CDN_T });
   return w;
 }
 let trStop = null;
 function stopTr() { if (!trStop) return; trStop.stop = true; workers.forEach(w => { w.pend.forEach(p => p[1]({ code: 'cancelled' })); w.w.terminate(); if (w.no) w.no({ code: 'cancelled' }); }); workers = []; }
+const freeW = () => { workers.forEach(w => w.w.terminate()); workers = []; };
+/* marca en el navegador: si la página se cerró a mitad de una transcripción, al volver no arranca sola (se cerraría otra vez en bucle) */
+const trN = n => { try { if (n == null) return +localStorage.getItem('fab-trn') || 0; localStorage.setItem('fab-trn', n); } catch {} return 0; }; const trMark = id => { try { id ? localStorage.setItem('fab-tr', id) : localStorage.removeItem('fab-tr'); } catch {} }; let trDied = ''; try { trDied = localStorage.getItem('fab-tr') || ''; } catch {} addEventListener('pagehide', () => trMark());
 async function transcribe(src, report) {
+  trMark(src.id); let lock = null; if (LITE) { dropEye(src); try { lock = navigator.wakeLock && await navigator.wakeLock.request('screen'); } catch {} }
   const ctl = trStop = { stop: false }, halt = () => { if (ctl.stop) throw { code: 'cancelled' }; };
-  try { await transcribe_(src, report, halt); halt(); } catch (e) { if (ctl.stop) throw { code: 'cancelled' }; throw e; } finally { if (trStop === ctl) trStop = null; }
+  try { await transcribe_(src, report, halt); halt(); } catch (e) { if (ctl.stop) throw { code: 'cancelled' }; throw e; } finally { if (trStop === ctl) trStop = null; trMark(); if (lock) lock.release().catch(() => {}); if (LITE && !project.srcs.some(s => s !== src && s.kind !== 'apoyo' && !s.words && rt.has(s.id) && !s.fail)) freeW(); }
 }
 async function transcribe_(src, report, halt) {
   report('Leyendo el audio', 0); const pcm = await pcm16(src, p => { halt(); report('Leyendo el audio', p * .08); }); halt();
   const total = pcm.length / 16000, { reg, en } = vad(pcm), wins = windows(reg, en, total);
-  if (!wins.length) { src.words = []; src.phr = []; src.state = 'sin voz'; return; }
-  if (!workers.length) { const w = spawn(g => report('Bajando el modelo de voz (solo la primera vez)', .08, Math.min(80, Math.round(g / 1e6)) + ' de 80 MB')); workers.push(w); try { await w.ready; } catch (e) { workers = []; throw e; } }
-  while (workers.length < Math.min(NW, wins.length)) { const w = spawn(); w.ready.catch(() => { workers = workers.filter(x => x !== w); }); workers.push(w); }
-  const todo = wins.map((w, i) => [i, w]), got = [], all = wins.reduce((s, w) => s + w[1] - w[0], 0); let done = 0; const t0 = performance.now();
+  if (!wins.length) { delete src.part; src.words = []; src.phr = []; src.state = 'sin voz'; return; }
+  // lo ya transcripto queda guardado tramo por tramo: si se corta, sigue desde ahí
+  const kept = src.part && src.part.n === wins.length ? src.part.got : {}; src.part = { n: wins.length, got: kept };
+  const left = wins.map((w, i) => [i, w]).filter(([i]) => !kept[i]);
+  if (left.length && !workers.length) { const w = spawn(g => report('Bajando el modelo de voz (solo la primera vez)', .08, Math.min(80, Math.round(g / 1e6)) + ' de 80 MB')); workers.push(w); try { await w.ready; } catch (e) { workers = []; throw e; } }
+  while (workers.length < Math.min(NW, left.length)) { const w = spawn(); w.ready.catch(() => { workers = workers.filter(x => x !== w); }); workers.push(w); }
+  const todo = left, got = wins.map((w, i) => kept[i]), all = wins.reduce((s, w) => s + w[1] - w[0], 0); let done = wins.reduce((s, w, i) => s + (kept[i] ? w[1] - w[0] : 0), 0); const d0 = done, t0 = performance.now();
   report('Transcribiendo', .1);
-  const work = async w => { try { await w.ready; } catch { return; } while (todo.length) { halt(); const [i, [a, b]] = todo.shift(), cut = () => pcm.slice(Math.floor(a * 16000), Math.floor(b * 16000)); let ch; try { ch = await w.asr(cut()); } catch (e) { halt(); ch = await w.asr(cut()); } got[i] = ch.map(c => ({ t: String(c.text).trim(), s: a + (c.timestamp[0] ?? 0), e: a + (c.timestamp[1] ?? c.timestamp[0] ?? 0), lim: b })); done += b - a; const el = (performance.now() - t0) / 1000; report('Transcribiendo', .1 + .9 * done / all, done < all ? 'faltan unos ' + fmtM(el / done * (all - done)) : ''); } };
-  await Promise.all(workers.map(work)); halt(); if (todo.length) throw new Error('se cortó antes de terminar. Tocá "Armar los anuncios" para reintentar');
-  src.words = tidy(got.flat().filter(Boolean), reg); src.phr = phrases(src.words, en); src.state = pl(src.phr.length, 'frase'); src.score = undefined;
+  const work = async w => { try { await w.ready; } catch { return; } while (todo.length) { halt(); const [i, [a, b]] = todo.shift(), cut = () => pcm.slice(Math.floor(a * 16000), Math.floor(b * 16000)); let ch; try { ch = await w.asr(cut()); } catch (e) { halt(); ch = await w.asr(cut()); } got[i] = ch.map(c => ({ t: String(c.text).trim(), s: a + (c.timestamp[0] ?? 0), e: a + (c.timestamp[1] ?? c.timestamp[0] ?? 0), lim: b })); kept[i] = got[i]; if (src.kind !== 'ref') touch(); done += b - a; const el = (performance.now() - t0) / 1000; report('Transcribiendo', .1 + .9 * done / all, done < all ? 'faltan unos ' + fmtM(el / (done - d0) * (all - done)) : ''); } };
+  if (left.length) await Promise.all(workers.map(work)); halt(); if (todo.length) throw new Error('se cortó antes de terminar. Tocá "Armar los anuncios" para reintentar');
+  src.words = tidy(got.flat().filter(Boolean), reg); src.phr = phrases(src.words, en); delete src.part; trN(0); src.state = pl(src.phr.length, 'frase'); src.score = undefined;
 }
 function tidy(ws, reg) {
   const o = []; for (const w of ws) { if (!w.t || !/[\p{L}\p{N}]/u.test(w.t) || /^[\[(].*[\])]$/.test(w.t)) continue; const p = o[o.length - 1]; if (p && w.s < p.e) w.s = p.e; w.e = Math.min(Math.max(w.e, w.s + .06), w.lim); if (w.e <= w.s) continue; o.push({ t: w.t, s: w.s, e: w.e }); }

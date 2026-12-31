@@ -20,7 +20,9 @@ function paintWho() { $('#cliAv').innerHTML = ava(client); $('#cliSel').innerHTM
 async function openProject(p) {
   stop(); project && project.srcs.forEach(s => unmount(s.id)); project = p; client = clients.find(c => c.id === p.clientId); STY = client.style = { ...STYLE, ...client.style }; for (const [k, x] of results) if (x.dl) results.delete(k); undoS.length = 0; $('#undo').disabled = true; slots = null; selClip = null; head = 0; lastRes = ''; $('#rsO').innerHTML = ''; try { localStorage.setItem('fab-last', p.id); } catch {}
   for (const s of p.srcs) { let f = null; try { f = await DB.get('files', s.id); } catch {} if (f) { mount(s, f); if (s.state === 'cargando' || /ndo/.test(s.state)) s.state = 'listo'; } else s.state = 'falta el archivo: volvé a subirlo'; }
-  team = null; await loadLogo(); paintWho(); paintStyle(); refresh(); go(p.clips.length ? 'inicio' : 'material'); pump();
+  team = null; await loadLogo(); paintWho(); paintStyle(); refresh(); go(p.clips.length ? 'inicio' : 'material');
+  const cut = trDied && p.srcs.find(s => s.id === trDied && !s.words && rt.has(s.id)); if (cut) { trDied = ''; trMark(); cut.fail = true; cut.state = 'quedó a medias'; paint(); const n = trN() + 1; trN(n); toast(n > 1 && LITE ? 'Se volvió a cerrar: a este teléfono no le alcanza la memoria. Abrí la Fábrica desde la compu y cargá el crudo ahí.' : 'La página se cerró mientras transcribía. Lo hecho está guardado: tocá "Armar los anuncios" y sigue desde ahí.'); }
+  pump();
 }
 let loading = 0;
 const blocked = () => { if (job || exporting || loading || queue) { toast('Esperá a que termine lo que está en curso o frenalo.'); return true; } };
