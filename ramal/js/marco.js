@@ -19,7 +19,7 @@ const chapa = (p, px = 26) => { const m = p && camino(p); if (!m) return `<i cla
 function pintar() {
   if (V.p && !S.proyectos[V.p]) V.p = null; if (!V.p) { const q = lista('proyectos')[0]; V.p = q ? q.id : null; } const p = proy(), P = lista('proyectos'); L.poner('p', V.p); L.poner('e', V.e); const linea = V.vista === 'linea' && p, inicio = !p && ['mapa', 'linea'].includes(V.vista) || V.vista === 'nuevo', n = p ? paraVos(p).length : 0;
   $('#proy').innerHTML = p ? `<label class="cual">${chapa(p)}<span><b>${esc(p.nombre)}</b><small>${p.ejemplo ? 'Ejemplo' : `${EST.filter(e => estado(p, e.id) === 'lista').length} de ${EST.length} aprobadas`}</small></span>${ic('abajo', 'r', 14)}<select id="cual" aria-label="Proyecto">${P.map(x => `<option value="${x.id}" ${x === p ? 'selected' : ''}>${esc(x.nombre)}</option>`).join('')}<option value="+">Nuevo proyecto</option></select></label>` : '';
-  $('#ruta').innerHTML = p ? `<a class="it" href="#mapa" ${V.vista === 'mapa' ? 'aria-current="page"' : ''}>${ic('casa')}Mapa${n ? `<em>${n}</em>` : ''}</a>${FASES.map(([f, a, z]) => `<p>${f}</p><ol>${EST.slice(a, z).map(e => { const s = estAhora(p, e.id), aca = linea && V.e === e.id, rv = p.e[e.id] && p.e[e.id].rv; return `<li data-st="${e.id}"><a class="it" href="#e-${e.id}" ${aca ? 'aria-current="step"' : ''} aria-label="${e.n}, ${NEST[s]}">${luzE(s)}<span>${e.n}</span>${rv && rv.nota != null && s !== 'va' ? `<small>${rv.nota}</small>` : ''}</a></li>`; }).join('')}</ol>`).join('')}` : '';
+  $('#ruta').innerHTML = p ? `<a class="it" href="#mapa" ${V.vista === 'mapa' ? 'aria-current="page"' : ''}>${ic('casa')}Mapa${n ? `<em>${n}</em>` : ''}</a>${FASES.map(([f, a, z]) => `<p>${f}<small>${EST.slice(a, z).filter(e => estado(p, e.id) === 'lista').length} de ${z - a}</small></p><ol>${EST.slice(a, z).map(e => { const s = estAhora(p, e.id), aca = linea && V.e === e.id; return `<li data-st="${e.id}"><a class="it" href="#e-${e.id}" ${aca ? 'aria-current="step"' : ''} aria-label="${e.n}, ${NEST[s]}">${ic(e.id)}<span>${e.n}</span>${luzE(s)}</a></li>`; }).join('')}</ol>`).join('')}` : '';
   $('#nav').innerHTML = NAV.map(([k, x]) => `<a class="it" href="#${k}" ${V.vista === k ? 'aria-current="page"' : ''}>${ic(k)}${x}</a>`).join('');
   document.body.dataset.v = inicio ? 'inicio' : V.vista; document.body.classList.remove('abierto'); $('#velo').hidden = true;
   const M = { mapa: () => vMapa(p), linea: () => vLinea(p), radar: vRadar, embudos: vEmbudos, metodo: vMetodo, clases: vClases, conexiones: () => SITIO ? vConexiones() : '', cuenta: () => SITIO ? vCuenta() : '' };
@@ -59,6 +59,12 @@ function pintarMando(p, inicio, linea) {
   m.innerHTML = `${cambio}<button class="b p an" data-a="sigue">${!sig ? 'Armar la próxima ronda' : lib ? `Seguir a ${sig.n}` : `<span>Aprobar</span><span class="lar"> y seguir a ${sig.n}</span>`}${ic('der')}</button>`;
 }
 function ir(v, e) { V.vista = v; if (e) V.e = e; const h = '#' + (v === 'linea' && V.p ? 'e-' + V.e : v); if (location.hash !== h) history.replaceState(null, '', h); pintar(); scrollTo(0, 0); }
+/* del mapa a la estación, la tarjeta se abre y se vuelve pantalla. Al volver, se guarda en su lugar */
+const nodoDe = id => V.vista === 'mapa' && $('#n-' + id);
+function cruzar(f) {
+  if (!document.startViewTransition || matchMedia('(prefers-reduced-motion:reduce)').matches || document.hidden) return f(); const de = V.vista === 'mapa' ? location.hash.slice(3) : V.e, a = nodoDe(de); if (a) a.style.viewTransitionName = 'est';
+  const t = document.startViewTransition(() => { f(); const b = nodoDe(de) || V.vista === 'linea' && a && $('#hoja'); if (b) { b.style.viewTransitionName = 'est'; t.finished.finally(() => b.style.viewTransitionName = ''); } }); t.ready.catch(() => 0); t.updateCallbackDone.catch(() => 0);
+}
 function leerHash() { const h = location.hash.slice(1).split('?')[0]; if (h.startsWith('e-') && ESTA(h.slice(2))) { V.vista = 'linea'; V.e = h.slice(2); } else if (h === 'linea') V.vista = 'linea'; else if (h === 'resumen') V.vista = 'mapa'; else if (VISTAS.includes(h)) V.vista = h; }
 
 /* ---------- mientras trabaja un agente ---------- */

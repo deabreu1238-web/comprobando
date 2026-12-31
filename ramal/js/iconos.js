@@ -1,5 +1,6 @@
 /* Iconos de Lucide 1.98 (licencia ISC, Lucide Icons and Contributors). */
 const ICO = {"x": "<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>",
+"sube": "<path d=\"m5 12 7-7 7 7\"/><path d=\"M12 19V5\"/>",
 "abajo": "<path d=\"m6 9 6 6 6-6\"/>",
 "der": "<path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/>",
 "izq": "<path d=\"m15 18-6-6 6-6\"/>",
