@@ -18,7 +18,7 @@ let bajadas; async function bajar(nombre, data) {
 }
 
 /* ---------- guardado: un documento por cosa, copia en el navegador y en la cuenta ---------- */
-const COL = ['proyectos', 'metodo', 'radar', 'embudos', 'clases', 'charlas'], S = Object.fromEntries(COL.map(c => [c, {}]));
+const COL = ['proyectos', 'metodo', 'radar', 'embudos', 'clases', 'charlas', 'avisos'], S = Object.fromEntries(COL.map(c => [c, {}]));
 const L = { leer(k, d) { try { return JSON.parse(localStorage.getItem('ramal-' + k)) ?? d; } catch { return d; } }, poner(k, v) { try { localStorage.setItem('ramal-' + k, JSON.stringify(v)); return true; } catch { return false; } } };
 const sucio = new Set(L.leer('sucio', [])), subiendo = new Set(), N = { db: null, st: 'local', oyo: {} };
 for (const c of COL) S[c] = L.leer(c, {}) || {};
@@ -58,7 +58,7 @@ async function trabajar(que, f, st) {
   if (trabajo) { aviso('Ya hay un agente trabajando. Esperá a que termine o frenalo.'); return; }
   const ctl = new AbortController(), t0 = Date.now(); trabajo = { que, ctl, paso: '', st, t0 };
   const e = $('#trabajo'), ver = () => { $('#trabajoT').textContent = trabajo.que; $('#trabajoP').textContent = (trabajo.paso ? trabajo.paso + ', ' : '') + Math.round((Date.now() - t0) / 1000) + ' s'; }; e.hidden = false; ver(); const iv = setInterval(ver, 1000);
-  try { return await f({ signal: ctl.signal, paso: (t, tx) => { trabajo.paso = t; trabajo.tx = tx || ''; ver(); if (window.pintarObra) pintarObra(); }, titulo: (t, st) => { trabajo.que = t; trabajo.st = st; trabajo.tx = ''; ver(); } }); } catch (x) { aviso(ctl.signal.aborted ? 'Frenado.' : queFue(x)); } finally { clearInterval(iv); e.hidden = true; trabajo = null; if (window.finObra) finObra(); }
+  try { return await f({ signal: ctl.signal, paso: (t, tx) => { trabajo.paso = t; trabajo.tx = tx || ''; ver(); }, titulo: (t, st) => { trabajo.que = t; trabajo.st = st; trabajo.tx = ''; ver(); } }); } catch (x) { aviso(ctl.signal.aborted ? 'Frenado.' : queFue(x)); } finally { clearInterval(iv); e.hidden = true; e.classList.remove('pi'); trabajo = null; }
 }
 
 const edit = (r, v, f, tag = 'p') => `<${tag} class="ed" contenteditable="plaintext-only" spellcheck="true" data-r="${r}" data-k="${f.k}" aria-label="${esc(f.l || 'Texto')}" data-vacio="${esc(f.l || 'Texto')}">${esc(v ?? '')}</${tag}>`;

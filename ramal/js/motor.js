@@ -23,7 +23,7 @@ function resumido(p, id) {
 function contexto(p, id, tope = 7000) {
   const a = p.partida, R = [`<dato nombre="partida">${JSON.stringify({ pais: a.pais, moneda: a.moneda, plata_para_publicidad: a.plata, ya_tiene_producto: a.tengo === 'si', link: a.link, idea: a.idea, distinto: a.distinto, evitar: a.evitar, tienda: a.tienda })}</dato>`];
   for (const k of id ? antesDe(id) : EST.map(e => e.id)) { const d = resumido(p, k); if (d) R.push(`<dato nombre="${k}">${JSON.stringify(d).slice(0, tope)}</dato>`); }
-  const r = p.e.resultados; if (['angulos', 'anuncios'].includes(id) && r && r.d) R.push(`<dato nombre="resultados_reales">${JSON.stringify({ anuncios: r.tabla.map(x => ({ nombre: x.nombre, gasto: x.gasto, ventas: x.ventas, ...decidir(x.gasto, x.ventas, r.cpa) })), lectura: r.d }).slice(0, 6000)}</dato>`);
+  const r = p.e.resultados; if (['angulos', 'anuncios'].includes(id) && r && r.tabla) R.push(`<dato nombre="resultados_reales">${JSON.stringify({ anuncios: r.tabla.map(x => ({ nombre: x.nombre, gasto: x.gasto, ventas: x.ventas, ...decidir(x.gasto, x.ventas, r.cpa) })), lectura: r.d || null }).slice(0, 6000)}</dato>`);
   return R.join('\n');
 }
 const esMemoria = d => d.id === 'memoria', deMetodo = M => (M || []).filter(d => !esMemoria(d));

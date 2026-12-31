@@ -4,28 +4,34 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ramal</title>
-<meta name="claude:search" content="Una aplicación para lanzar una marca de comercio electrónico paso a paso. Doce agentes de IA en fila buscan producto, investigan mercado y cliente, arman oferta, marca, página, anuncios y campaña. Suma calculadora de márgenes, radar de anuncios, análisis de embudos, chat con tu método, clases y un proyecto de ejemplo terminado. Barra lateral verde botella con la línea de estaciones y acento lila.">
+<meta name="claude:search" content="Una aplicación para lanzar una marca de comercio electrónico. Once agentes de IA trabajan en paralelo sobre un mapa: buscan producto con fuentes, investigan mercado y cliente, hacen los números, arman oferta, marca, ángulos, página, mensajes, anuncios en placa y video, y la campaña. Un revisor puntúa cada entrega. Suma radar de anuncios, análisis de embudos, chat con tu método, clases y un proyecto de ejemplo. Interfaz blanca y gris, de líneas finas, con acento azul tinta.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap">
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
-<aside id="lado"><a class="logo" href="#resumen" aria-label="Ramal, ir al resumen"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 28V4M8 21C8 13 24 16 24 5" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/><circle cx="24" cy="6" r="5" class="pt"/></svg>Ramal</a><div id="proy"></div><nav id="ruta" aria-label="Agentes"></nav><nav id="nav" aria-label="Herramientas"></nav><p id="nube"></p></aside>
+<aside id="lado"><a class="logo" href="#mapa" aria-label="Ramal, ir al mapa"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 28V4M8 21C8 13 24 16 24 5" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><circle cx="24" cy="6" r="5.5" class="pt"/></svg>Ramal</a><div id="proy"></div><nav id="ruta" aria-label="Estaciones"></nav><nav id="nav" aria-label="Herramientas"></nav><p id="nube"></p></aside>
 <div id="velo" hidden></div>
 <div id="centro"><header id="tope"></header><main id="hoja"></main></div>
-<div id="mando"></div>
+<aside id="insp" aria-label="Revisión y cambios"><div id="inspC"></div><div id="mando"></div></aside>
 <div id="trabajo" role="status" hidden><i></i><div><b id="trabajoT"></b><span id="trabajoP"></span></div><button class="b" id="frenar">Frenar</button></div>
 <div id="aviso" role="status" hidden></div>
 <dialog id="ventana"></dialog>
+<dialog id="paleta" aria-label="Buscar o pedir"></dialog>
+<script src="js/comun.js"></script>
 <script src="js/base.js"></script>
 <script src="js/iconos.js"></script>
 <script src="js/numeros.js"></script>
 <script src="js/buscar.js"></script>
 <script src="js/estaciones.js"></script>
+<script src="js/motor.js"></script>
 <script src="js/ejemplo.js"></script>
 <script src="js/piezas.js"></script>
+<script src="js/video.js"></script>
 <script src="js/tienda.js"></script>
 <script src="js/radar.js"></script>
+<script src="js/marco.js"></script>
+<script src="js/mapa.js"></script>
 <script src="js/pantallas.js"></script>
 <script src="js/vistas.js"></script>
 <script src="js/acciones.js"></script>
