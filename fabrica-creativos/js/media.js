@@ -142,7 +142,18 @@ async function transcribe_(src, report, halt) {
   while (workers.length < Math.min(NW, left.length)) { const w = spawn(); w.ready.catch(() => { workers = workers.filter(x => x !== w); }); workers.push(w); }
   const todo = left, got = wins.map((w, i) => kept[i]), all = wins.reduce((s, w) => s + w[1] - w[0], 0); let done = wins.reduce((s, w, i) => s + (kept[i] ? w[1] - w[0] : 0), 0); const d0 = done, t0 = performance.now();
   report('Transcribiendo', .1);
-  const work = async w => { try { await w.ready; } catch { return; } while (todo.length) { halt(); const [i, [a, b]] = todo.shift(), cut = () => pcm.slice(Math.floor(a * 16000), Math.floor(b * 16000)); let ch; try { ch = await w.asr(cut()); } catch (e) { halt(); ch = await w.asr(cut()); } got[i] = ch.map(c => ({ t: String(c.text).trim(), s: a + (c.timestamp[0] ?? 0), e: a + (c.timestamp[1] ?? c.timestamp[0] ?? 0), lim: b })); kept[i] = got[i]; if (src.kind !== 'ref') touch(); done += b - a; const el = (performance.now() - t0) / 1000; report('Transcribiendo', .1 + .9 * done / all, done < all ? 'faltan unos ' + fmtM(el / (done - d0) * (all - done)) : ''); } };
+  // un tramo puede salir mal: el modelo se queda repitiendo o marca todas las palabras juntas al final. Se parte en el silencio más hondo y se escucha de nuevo
+  const hear = async (w, a, b, deep) => {
+    halt(); const cut = () => pcm.slice(Math.floor(a * 16000), Math.floor(b * 16000)); let ch; try { ch = await w.asr(cut()); } catch (e) { halt(); ch = await w.asr(cut()); }
+    const L = ch.map(c => ({ t: String(c.text).trim(), s: a + (c.timestamp[0] ?? 0), e: a + (c.timestamp[1] ?? c.timestamp[0] ?? 0), lim: b })).filter(x => x.t), voz = reg.map(([x, y]) => [Math.max(a, x), Math.min(b, y)]).filter(([x, y]) => y > x), hay = voz.reduce((n, [x, y]) => n + y - x, 0);
+    const loop = L.length > 24 && new Set(L.map(x => norm(x.t))).size / L.length < .3, roto = L.length > 3 && L.filter(x => x.s >= b - .02 || x.e - x.s < .01).length > L.length * .4, mudo = hay > 4 && L.length < hay * .5;
+    if (!loop && !roto && !mudo) return L;
+    if (deep < 2 && b - a > 5) { const lo = Math.floor((a + (b - a) * .3) / .02), hi = Math.min(en.length, Math.floor((a + (b - a) * .7) / .02)); let k = lo, best = 1e9; for (let x = lo; x < hi; x++) { let q = 0; for (let y = -6; y <= 6; y++) q += en[x + y] ?? -60; if (q < best) { best = q; k = x; } } const m = k * .02; return [...await hear(w, a, m, deep + 1), ...await hear(w, m, b, deep + 1)]; }
+    if (loop) return []; if (!roto) return L;
+    // último recurso: las palabras están bien pero sin tiempos; se reparten sobre donde hay voz
+    const all = L.reduce((n, x) => n + x.t.length + 1, 0), pos = f => { let r = f * hay; for (const [x, y] of voz) { if (r <= y - x) return x + r; r -= y - x; } return b; }; let n = 0; return L.map(x => { const s = pos(n / all); n += x.t.length + 1; return { ...x, s, e: Math.max(s + .06, pos(n / all)) }; });
+  };
+  const work = async w => { try { await w.ready; } catch { return; } while (todo.length) { halt(); const [i, [a, b]] = todo.shift(); got[i] = await hear(w, a, b, 0); kept[i] = got[i]; if (src.kind !== 'ref') touch(); done += b - a; const el = (performance.now() - t0) / 1000; report('Transcribiendo', .1 + .9 * done / all, done < all ? 'faltan unos ' + fmtM(el / (done - d0) * (all - done)) : ''); } };
   if (left.length) await Promise.all(workers.map(work)); halt(); if (todo.length) throw new Error('se cortó antes de terminar. Tocá "Armar los anuncios" para reintentar');
   src.words = tidy(got.flat().filter(Boolean), reg); src.phr = phrases(src.words, en); delete src.part; trN(0); src.state = pl(src.phr.length, 'frase'); src.score = undefined;
 }
