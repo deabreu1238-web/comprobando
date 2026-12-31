@@ -4,7 +4,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 const aca = dirname(fileURLToPath(import.meta.url)), src = join(aca, '..'), pub = join(aca, 'public');
 if (!existsSync(join(src, 'js/buscar.js'))) { console.error('No encuentro Ramal en ' + src + '. El proyecto tiene que incluir la carpeta de arriba.'); process.exit(1); }
-const NUC = ['comun', 'numeros', 'buscar', 'estaciones', 'motor'], SALE = 'buscarMetodo, cuentas, decidir, prueba, pMenos, EST, ESTA, PILOTO, RITMO, plan, piloto, correrAgente, dirigir, aprender, controles, variedad, masDistintos, elegidos, estado, vieja, notaDe, limpiar, muestra, plata, numero, plano, resumido, uid';
+const NUC = ['comun', 'numeros', 'buscar', 'estaciones', 'motor'], SALE = 'buscarMetodo, cuentas, decidir, prueba, pMenos, EST, ESTA, PILOTO, RITMO, plan, piloto, correrAgente, dirigir, aprender, controles, variedad, masDistintos, elegidos, estado, vieja, notaDe, limpiar, muestra, plata, numero, plano, resumido, uid, ponerEn, anotar, despuesDe';
 writeFileSync(join(aca, 'lib/nucleo.js'), `// Generado por armar.js a partir de js/${NUC.join('.js, js/')}.js. No editar a mano.\n${NUC.map(f => readFileSync(join(src, 'js', f + '.js'), 'utf8')).join('\n')}\nexport { ${SALE} };\nexport default buscarMetodo;\n`);
 if (process.argv.includes('--nucleo')) process.exit(0);
 rmSync(pub, { recursive: true, force: true }); mkdirSync(join(pub, 'app/js'), { recursive: true }); cpSync(join(src, 'app.css'), join(pub, 'app/app.css')); cpSync(join(src, 'js'), join(pub, 'app/js'), { recursive: true }); cpSync(join(src, 'img'), join(pub, 'app/img'), { recursive: true }); cpSync(join(aca, 'web'), pub, { recursive: true });

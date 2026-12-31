@@ -38,7 +38,7 @@ Con una cuenta de Resend y tu dominio verificado, cargá `RESEND_API_KEY` y `MAI
 
 ## 4. Cuánto te cuesta la IA
 
-Cada plan tiene un tope mensual en dólares: es lo máximo que ese abonado te puede gastar en IA. Los topes que vienen (US$ 10 y US$ 30, y US$ 3 la prueba) son un punto de partida. Una vuelta completa por las doce estaciones calculo que ronda los US$ 2, pero **no está medido con uso real**. Hacé tres proyectos, mirá el gasto en el panel y recién ahí poné precio.
+Cada plan tiene un tope mensual en dólares: es lo máximo que ese abonado te puede gastar en IA. Los topes que vienen (US$ 10 y US$ 30, y US$ 3 la prueba) son un punto de partida. Una vuelta completa con investigación, revisor y correcciones hace bastantes más pedidos que antes: calculo entre US$ 2 y US$ 6, pero **no está medido con uso real**. El ritmo «Borrador» gasta mucho menos. Hacé tres proyectos, mirá el gasto en el panel y recién ahí poné precio.
 
 La cuenta para no perder: precio del plan, menos comisión de Mercado Pago, menos impuestos, menos tope de IA, menos hosting. Lo que queda tiene que ser positivo aunque el abonado use todo.
 
@@ -55,11 +55,19 @@ Todo lo que se sube queda en pausa. Ramal no prende anuncios.
 
 El Radar funciona pegando la página de la Biblioteca de anuncios. Con `META_BIBLIOTECA_TOKEN` también trae solo lo que corre en España. La puerta oficial de Meta no entrega anuncios comerciales de Argentina.
 
-## 6. Tu método y tus clases
+## 6. Lo que trabaja solo
+
+- **Agentes de fondo.** Trabajan en el servidor, por tramos de tres minutos que se encadenan. Si uno se corta, el siguiente retoma sin volver a pagar lo ya hecho. Al terminar, o cuando necesitan una decisión, mandan un mail si no hay nadie mirando. Necesitan `APP_URL` bien puesta, porque el servidor se llama a sí mismo.
+- **Vigía.** Una vez por día lee las campañas que se subieron desde Ramal y deja avisos: qué apagar, qué escalar, qué rechazó Meta, si dejó de gastar o si gasta sin registrar ventas. Pausar o subir un 20 % se hace recién cuando el administrador lo confirma, y nunca prende nada.
+- **Próxima ronda.** Si el abonado lo tilda en el mapa, cuando llegan resultados nuevos los agentes preparan ángulos y anuncios. Quedan para revisar, no se suben.
+
+El horario del repaso diario está en `vercel.json`: 7:20 de la mañana en Argentina. Usa `CRON_SECRET`. En otro hosting, `npm start` lo hace solo.
+
+## 7. Tu método y tus clases
 
 En `/panel` cargás tus textos y tus clases. El chat usa los textos para contestarles a los abonados, y ellos ven solo el título en que se apoyó. Alguien insistente puede sacarle pedazos a la IA preguntando: no cargues nada que sea secreto. Los videos de las clases van en YouTube oculto o Vimeo.
 
-## 7. Antes de vender
+## 8. Antes de vender
 
 - El nombre **Ramal** es provisorio y no está revisado en INPI. Para cambiarlo, poné otro en `BRAND_NAME` y volvé a publicar.
 - `/privacidad`, `/terminos` y `/arrepentimiento` son borradores. Que los mire un abogado. Los pedidos de arrepentimiento te aparecen en el panel; la devolución la hacés desde Mercado Pago.

@@ -316,5 +316,9 @@ async function dirigir(p, pedido, o) {
 const FMEM = Ob({ reglas: Li(T('una regla general y corta sobre cómo quiere las cosas, que sirva para el próximo proyecto'), '', { n: [0, 24] }) });
 async function aprender(mem, o) { const r = await pedirF(FMEM, `Esta persona corrige el trabajo de los agentes. Sacá de ahí cómo le gustan las cosas.\n\nReglas de ahora:\n<dato nombre="reglas">${JSON.stringify((mem.reglas || []).map(x => x.t))}</dato>\n\nCorrecciones nuevas:\n<dato nombre="correcciones">${JSON.stringify(mem.pend.slice(-24)).slice(0, 12000)}</dato>\n\nDevolvé la lista completa y actualizada. Guardá solo preferencias que se repiten o que son claras: tono, palabras que usa o evita, límites, formato. No guardes datos de un producto puntual. Unificá las que digan lo mismo. Si una corrección contradice una regla vieja, gana la nueva.`, o, { vacio: true, tier: 'default' }); return r.d.reglas; }
 
-export { buscarMetodo, cuentas, decidir, prueba, pMenos, EST, ESTA, PILOTO, RITMO, plan, piloto, correrAgente, dirigir, aprender, controles, variedad, masDistintos, elegidos, estado, vieja, notaDe, limpiar, muestra, plata, numero, plano, resumido, uid };
+/* ---------- 7. guardar lo que entrega un agente, con la versión anterior a mano. Lo usan la pantalla y el servidor ---------- */
+function ponerEn(p, id, r, o = {}) { const e = p.e[id] ||= {}; if (e.d && !o.menor) e.h = [{ d: e.d, t: e.t, pick: e.pick || 0, rv: e.rv || null }, ...(e.h || [])].slice(0, 4); e.d = r.d; e.t = Date.now(); if (!o.menor) { e.ok = 0; e.pick = 0; delete e.sel; } for (const k of ['fu', 'inv', 'rv']) if (r[k]) e[k] = r[k]; else if (!o.menor && k === 'rv') delete e.rv; }
+const anotar = (p, e, m, x = {}) => { p.diario = [{ t: Date.now(), e, m, ...x }, ...(p.diario || [])].slice(0, 40); };
+
+export { buscarMetodo, cuentas, decidir, prueba, pMenos, EST, ESTA, PILOTO, RITMO, plan, piloto, correrAgente, dirigir, aprender, controles, variedad, masDistintos, elegidos, estado, vieja, notaDe, limpiar, muestra, plata, numero, plano, resumido, uid, ponerEn, anotar, despuesDe };
 export default buscarMetodo;

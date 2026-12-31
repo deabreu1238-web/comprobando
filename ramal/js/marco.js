@@ -4,9 +4,7 @@ const proy = () => S.proyectos[V.p] || null, SOLA = f => ['form', 'num', 'lista'
 const NAV = [['radar', 'Radar'], ['embudos', 'Embudos'], ['metodo', 'Mi método'], ['clases', 'Clases'], ...(SITIO ? [['conexiones', 'Conexiones'], ['cuenta', 'Cuenta']] : [])], VISTAS = ['mapa', 'nuevo', ...NAV.map(n => n[0])];
 const FASES = [['Decidir', 0, 5], ['Construir', 5, 10], ['Vender', 10, 14]];
 const salvar = p => guardar('proyectos', p);
-/* guarda lo que entrega un agente y deja la versión anterior a mano */
-function poner(p, id, r, o = {}) { const e = p.e[id] ||= {}; if (e.d && !o.menor) e.h = [{ d: e.d, t: e.t, pick: e.pick || 0, rv: e.rv || null }, ...(e.h || [])].slice(0, 4); e.d = r.d; e.t = Date.now(); if (!o.menor) { e.ok = 0; e.pick = 0; delete e.sel; } for (const k of ['fu', 'inv', 'rv']) if (r[k]) e[k] = r[k]; else if (!o.menor && k === 'rv') delete e.rv; salvar(p); }
-const anotar = (p, e, m, x = {}) => { p.diario = [{ t: Date.now(), e, m, ...x }, ...(p.diario || [])].slice(0, 40); };
+const poner = (p, id, r, o) => { ponerEn(p, id, r, o); salvar(p); };
 
 /* ---------- trabajo en vivo: qué está haciendo cada agente ahora mismo ---------- */
 const VIVO = {}, FAS = { investiga: 'Investiga', escribe: 'Escribe', revisa: 'Revisa', corrige: 'Corrige', lista: 'Listo', falla: 'Falló' };

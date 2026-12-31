@@ -2,6 +2,7 @@
 const nuevoP = idea => { const p = { id: uid(), nombre: (idea || 'Proyecto nuevo').split(/[.\n]/)[0].slice(0, 40).trim() || 'Proyecto nuevo', creado: Date.now(), partida: { pais: 'Argentina', moneda: 'ARS', plata: null, tengo: 'no', idea: idea || '', link: linkOk((/https?:\/\/\S+/.exec(idea || '') || [''])[0]), distinto: '', evitar: '', tienda: '' }, e: {} }; salvar(p); V.p = p.id; V.e = 'partida'; return p; };
 async function correr(id, cambio, solo) {
   const p = proy(), e = ESTA(id); if (!p) return; if (trabajo) return aviso('Ya hay un agente trabajando. Esperá a que termine o frenalo.'); const pid = p.id; if (cambio && !solo) recordar({ e: id, pedido: cambio });
+  if (SITIO && SITIO.enFondo && SITIO.enFondo(proy().id)) return aviso('Los agentes están trabajando en este proyecto. Esperá a que terminen o frenalos.');
   const r = await trabajar(`Agente de ${e.n}`, async o => { VIVO_P = pid; limpiarVivo(); enVivo({ e: id, f: e.pistas && !cambio ? 'investiga' : 'escribe', m: 'Lee el proyecto' }); pintar(); scrollTo(0, 0); try { return await correrAgente(S.proyectos[pid], id, { ...mesaDe(pid, { signal: o.signal }), cambio }); } finally { limpiarVivo(); } });
   const v = S.proyectos[pid]; if (r && v) { poner(v, id, r); anotar(v, id, cambio ? 'Rehízo con tu cambio' : 'Entregó', { nota: r.rv && r.rv.nota }); salvar(v); } if (V.p === pid) pintar(); if (r && v && !(V.p === pid && V.e === id && V.vista === 'linea')) aviso(`${e.n} está para revisar.`, ['Ver', () => { V.p = pid; ir('linea', id); }]); return r;
 }
@@ -10,7 +11,7 @@ const guiones = p => p.e.anuncios.d.anuncios.map((a, i) => `${i + 1}. ${a.nombre
 async function piezaBlob(p, a, med) { const c = await placa(document.createElement('canvas'), a, look(camino(p)), await fotos(p), med, datosPrecio(p), p.e.anuncios.d.anuncios.indexOf(a)); return new Promise(r => c.toBlob(r, 'image/png')); }
 const ACC = {
   nuevo() { ir('nuevo'); const i = $('#idea'); if (i) i.focus(); }, volverP() { ir('mapa'); },
-  menu() { const a = document.body.classList.toggle('abierto'); $('#velo').hidden = !a; }, frenar: () => trabajo && trabajo.ctl.abort(), paleta: () => abrirPaleta(), piloto: () => { if (V.vista !== 'mapa') ir('mapa'); return pilotear(); },
+  menu() { const a = document.body.classList.toggle('abierto'); $('#velo').hidden = !a; }, frenar: () => trabajo ? trabajo.ctl.abort() : SITIO && SITIO.parar && SITIO.parar(), paleta: () => abrirPaleta(), piloto: () => { if (V.vista !== 'mapa') ir('mapa'); return pilotear(); },
   alDia: () => { const p = proy(); ir('mapa'); return pilotear(PILOTO.filter(id => hecha(p, id))); },
   arreglar() { const rv = proy().e[V.e].rv; correr(V.e, `Corregí esto que encontró la revisión, sin tocar lo que está bien:\n${[...rv.p, ...rv.cr.filter(c => c.v < 2).map(c => `${c.n}: ${c.por}`)].map(t => '- ' + t).join('\n')}`, 1); },
   mezclar() { const x = proy().e.angulos; x.sel = masDistintos(x.d.conceptos); x.t = Date.now(); salvar(proy()); pintar(); },
@@ -20,7 +21,7 @@ const ACC = {
   usaGan(b) { const p = proy(), a = p.e.anuncios.d.anuncios[b.dataset.i], j = +b.dataset.j; [a.gancho, a.variantes[j]] = [a.variantes[j], a.gancho]; p.e.anuncios.t = Date.now(); salvar(p); pintar(); },
   version(b) { const p = proy(), x = p.e[V.e], [h] = x.h.splice(+b.dataset.i, 1); x.h.unshift({ d: x.d, t: x.t, pick: x.pick || 0, rv: x.rv || null }); Object.assign(x, { d: h.d, rv: h.rv || undefined, pick: h.pick || 0, t: Date.now(), ok: 0 }); delete x.sel; salvar(p); pintar(); aviso('Volviste a esa versión. La otra quedó guardada.'); },
   aprender: () => estudiar(1), borRegla(b) { const m = memoria(), [r] = m.reglas.splice(+b.dataset.i, 1); guardar('metodo', m); pintar(); aviso('Regla borrada.', ['Deshacer', () => { m.reglas.push(r); guardar('metodo', m); pintar(); }]); },
-  verAviso(b) { const a = S.avisos[b.dataset.id]; if (a.acc && SITIO && SITIO.decidir) return SITIO.decidir(a); a.visto = 1; guardar('avisos', a); pintar(); },
+  verAviso(b) { const a = S.avisos[b.dataset.id]; if (a.acc && SITIO && SITIO.decidir) return SITIO.decidir(a); a.visto = 1; a.vto = Date.now(); guardar('avisos', a); pintar(); },
   verEj() { if (!S.proyectos.ejemplo) guardar('proyectos', ejemplo()); V.p = 'ejemplo'; ir('mapa'); },
   med(b) { V.med = b.dataset.d; pintar(); }, disp(b) { V.disp = b.dataset.d; $$('[data-a=disp]').forEach(x => x.setAttribute('aria-pressed', x === b)); $('.disp').className = 'disp ' + V.disp; },
   async otraFoto(b) { const p = proy(), a = p.e.anuncios.d.anuncios[b.dataset.i], n = (await fotos(p)).length; if (n < 2) return aviso(n ? 'Sumá otra foto arriba para poder cambiarla.' : 'Primero poné fotos del producto, arriba.'); a.foto = ((a.foto ?? +b.dataset.i) + 1) % n; salvar(p); return luego(); },
@@ -86,7 +87,7 @@ document.addEventListener('input', e => { if (e.target.id === 'palQ') return pin
 document.addEventListener('change', async e => {
   const t = e.target, p = proy(); try {
     if (t.id === 'cual') { if (t.value === '+') return ACC.nuevo(); V.p = t.value; return ir('mapa'); } if (t.id === 'radSel') { V.rad = t.value; return pintar(); } if (t.id === 'embSel') { V.emb = t.value; return pintar(); }
-    if (t.form && t.form.dataset.f === 'pil') { const f = new FormData(t.form); p.pil = { ritmo: f.get('ritmo'), frena: f.getAll('frena') }; salvar(p); $('#ritQ').textContent = RITQ[p.pil.ritmo]; const n = p.pil.frena.length; $('.mapa-h .pop summary span').textContent = `${RITMO[p.pil.ritmo].n}, ${n ? `frena ${n === 1 ? 'una vez' : `${n} veces`}` : 'sin frenar'}`; return; }
+    if (t.form && t.form.dataset.f === 'pil') { const f = new FormData(t.form); p.pil = { ritmo: f.get('ritmo'), frena: f.getAll('frena'), ronda: f.get('ronda') ? 1 : 0 }; salvar(p); $('#ritQ').textContent = RITQ[p.pil.ritmo]; const n = p.pil.frena.length; $('.mapa-h .pop summary span').textContent = `${RITMO[p.pil.ritmo].n}, ${n ? `frena ${n === 1 ? 'una vez' : `${n} veces`}` : 'sin frenar'}`; return; }
     if ('conc' in t.dataset) { const x = p.e.angulos, i = +t.dataset.conc, s = new Set(x.sel || masDistintos(x.d.conceptos)); t.checked ? s.add(i) : s.delete(i); if (s.size > 8) { t.checked = false; return aviso('Hasta ocho por ronda. Destildá otro primero.'); } if (s.size < 2) { t.checked = true; return aviso('Dejá al menos dos.'); } x.sel = [...s].sort((a, b) => a - b); x.t = Date.now(); salvar(p); return pintar(); }
     if (t.dataset.pick) { const x = p.e[V.e]; x.pick = +t.dataset.pick; x.t = Date.now(); if (V.e === 'producto' && p.e.numeros && p.e.numeros.d && !p.e.numeros.ok) { const o = actual(p); Object.assign(p.e.numeros.d, { precio: o.precio, costo: o.costo }); p.e.numeros.t = Date.now(); } salvar(p); return pintar(); }
     if (t.dataset.paso) { const x = p.e.medicion ||= {}; (x.h2 ||= {})[t.dataset.paso] = t.checked ? 1 : 0; x.d = { hechos: PASOS(p).filter((_, i) => x.h2[i]).length }; x.t = Date.now(); salvar(p); return pintar(); }

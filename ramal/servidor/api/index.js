@@ -7,6 +7,8 @@ import '../lib/ia.js';
 import '../lib/conexiones.js';
 import '../lib/meta.js';
 import '../lib/pagos.js';
+import '../lib/fondo.js';
+import '../lib/vigia.js';
 import '../lib/dueno.js';
 import '../lib/leer.js';
 import '../lib/legales.js';

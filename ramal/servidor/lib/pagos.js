@@ -41,4 +41,6 @@ ruta('POST', '/mp/aviso', 'todos', async ({ req, qs, b }) => {
 }, { libre: true });
 /* repaso diario por si algún aviso no llegó */
 export async function vuelta() { const L = await q(`select mp from subs where mp<>'' and st in ('activa','pausada','pendiente','prueba') and (until is null or until<now()+interval '4 days') and (seen is null or seen<now()-interval '6 hours') and made>now()-interval '3 years' limit 300`); let n = 0; for (const x of L) try { await ponerAlDia(x.mp); n++; } catch (e) { console.error('repaso', e.code || e.name); } await q(`delete from sessions where exp<now()`); await q('delete from invites where exp<now()'); await q('delete from hits where exp<now()'); return { vistas: n }; }
-ruta('GET', '/reloj', 'todos', async ({ req }) => { const k = process.env.CRON_SECRET || ''; if (k.length < 16 || !igual(String(req.headers.authorization || ''), 'Bearer ' + k)) mal(401, 'clave'); return vuelta(); }, { libre: true });
+export const DIARIO = [vuelta]; // cada módulo suma acá lo que hace una vez por día
+export async function dia() { const r = {}; for (const f of DIARIO) try { Object.assign(r, await f()); } catch (e) { console.error('reloj', e.code || e.name, e.message); } return r; }
+ruta('GET', '/reloj', 'todos', async ({ req }) => { const k = process.env.CRON_SECRET || ''; if (k.length < 16 || !igual(String(req.headers.authorization || ''), 'Bearer ' + k)) mal(401, 'clave'); return dia(); }, { libre: true });
