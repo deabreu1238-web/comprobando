@@ -1,0 +1,25 @@
+// Toda tabla con datos de una marca lleva "space": ninguna consulta la lee sin ese filtro.
+export default `
+create table if not exists users(id text primary key, email text unique not null, name text not null default '', pass text not null, boss boolean not null default false, made timestamptz not null default now());
+create table if not exists spaces(id text primary key, name text not null, budget numeric not null default 30, active boolean not null default true, made timestamptz not null default now());
+create table if not exists members(space text not null references spaces on delete cascade, user_id text not null references users on delete cascade, role text not null, primary key(space, user_id));
+create table if not exists sessions(h text primary key, user_id text not null references users on delete cascade, space text references spaces on delete cascade, exp timestamptz not null);
+create table if not exists invites(h text primary key, kind text not null, space text references spaces on delete cascade, role text, user_id text references users on delete cascade, by_id text, exp timestamptz not null);
+create table if not exists hits(k text primary key, n int not null, exp timestamptz not null);
+create table if not exists docs(space text not null references spaces on delete cascade, path text not null, data jsonb not null, size int not null, at timestamptz not null default now(), primary key(space, path));
+create table if not exists usage(id bigserial primary key, space text not null references spaces on delete cascade, user_id text, at timestamptz not null default now(), what text not null, inp int not null, out int not null, usd numeric not null);
+create index if not exists usage_i on usage(space, at);
+create table if not exists states(h text primary key, kind text not null, space text not null references spaces on delete cascade, user_id text not null, data jsonb not null, exp timestamptz not null);
+create table if not exists conns(id text primary key, space text not null references spaces on delete cascade, kind text not null, ext text not null, name text not null, secret text not null, meta jsonb not null default '{}', st text not null default 'ok', err text not null default '', exp timestamptz, made timestamptz not null default now(), unique(space, kind, ext));
+create index if not exists conns_ext on conns(kind, ext);
+create table if not exists links(space text not null references spaces on delete cascade, client text not null, kind text not null, conn text not null references conns on delete cascade, acct text not null, name text not null default '', cfg jsonb not null default '{}', cur jsonb not null default '{}', synced timestamptz, err text not null default '', busy timestamptz, primary key(space, client, kind));
+create table if not exists ads(space text not null references spaces on delete cascade, kind text not null, acct text not null, ad text not null, name text not null default '', camp text not null default '', adset text not null default '', adset_id text not null default '', st text not null default '', goal text not null default '', crea jsonb, tries int not null default 0, primary key(space, kind, acct, ad));
+create table if not exists days(space text not null references spaces on delete cascade, kind text not null, acct text not null, ad text not null, d date not null, s numeric not null default 0, i bigint not null default 0, c bigint not null default 0, v bigint not null default 0, rb numeric not null default 0, rm numeric not null default 0, rl numeric not null default 0, x numeric not null default 0, f numeric not null default 0, primary key(space, kind, acct, ad, d));
+create table if not exists sales(space text not null references spaces on delete cascade, conn text not null references conns on delete cascade, d date not null, o int not null, x numeric not null, u int not null, primary key(conn, d));
+create table if not exists prods(space text not null references spaces on delete cascade, conn text not null references conns on delete cascade, id text not null, name text not null, price numeric, cost numeric, primary key(conn, id));
+create table if not exists ups(id text primary key, space text not null references spaces on delete cascade, size int not null, mime text not null, made timestamptz not null default now());
+create table if not exists upb(id text not null references ups on delete cascade, n int not null, b bytea not null, primary key(id, n));
+create table if not exists launches(space text not null references spaces on delete cascade, client text not null, k text not null, data jsonb not null, st text not null, ad text not null default '', at timestamptz not null default now(), primary key(space, client, k));
+create table if not exists acts(id bigserial primary key, space text not null references spaces on delete cascade, user_id text, client text not null default '', what text not null, data jsonb not null default '{}', at timestamptz not null default now());
+create table if not exists erased(code text primary key, at timestamptz not null default now(), n int not null default 0);
+`;

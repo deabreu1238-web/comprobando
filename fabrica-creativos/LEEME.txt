@@ -110,3 +110,12 @@ BIBLIOTECA
 INFORME
  Arma el informe del mes con tu marca: inversión, resultados, anuncio ganador, qué se hizo y
  qué viene. Se edita, se baja como un archivo .html y desde ahí se guarda como PDF.
+
+ÁNGULOS GANADORES (en Entregar)
+ Junta todo lo pautado por ángulo y dice cuál gana, cuál pierde y qué probar después.
+ Con Meta conectado trae el historial solo y la IA lo reparte por ángulo. Sin conexión usa
+ la tabla que pegás en Resultados. "Escribir los ganchos" arma la próxima ronda.
+
+CONEXIONES (en Agencia)
+ Meta, TikTok, Google Ads, Tiendanube, Shopify, Telegram y avisos para Make o Zapier.
+ Solo funcionan en tu propio sitio. Cómo subirlo: servidor/GUIA.md

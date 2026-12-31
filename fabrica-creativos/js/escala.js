@@ -42,10 +42,16 @@ function fatigue(H) {
   return E.length ? 'En el último tramo ' + E.join(' y ') + (f >= 2 ? `, con frecuencia ${f.toFixed(1).replace('.', ',')}` : '') + '.' : null;
 }
 /* gasto en la moneda de los precios */
-const conv = (m, cur) => { const e = eco(); if (!cur || cur === e.mon) return m; const t = num(e.tc); if (!(t > 0)) return null; const k = cur === 'USD' ? t : 1 / t; return { ...m, s: m.s * k, x: m.x * k }; };
+const conv = (m, cur) => { const e = eco(); if (!cur || cur === e.mon) return m; const t = num(e.tc); if (!(t > 0) || !['ARS', 'USD'].includes(cur)) return null; const k = cur === 'USD' ? t : 1 / t; return { ...m, s: m.s * k, x: m.x * k }; };
 function judge(x) { // x = entrada del registro
   if (!x.h || !x.h.length) return null; const cv = x.h.map(h => conv(h, x.cur)); if (cv.some(h => !h)) return { d: null, why: 'cambio' }; const m = sumS(cv), L = limits(x.kind, projects.find(p => p.id === x.p)); if (L.why) return { d: null, why: L.why, m, cost: m.r ? m.s / m.r : Infinity };
   const D = decide(m, L); if (!D) return null; D.m = m; if (D.d === 'up' || D.d === 'keep') { const f = fatigue(cv); if (f) { D.d = 'tired'; D.why = f + ' Todavía conviene, pero prepará el reemplazo.'; } } return D;
+}
+
+/* de lo que manda la plataforma a lo que se decide: ventas, o charlas si el conjunto busca conversaciones */
+function deRed(a, red = 'meta') {
+  const T = k => a.h.reduce((t, h) => t + (h[k] || 0), 0), g = a.goal || ''; let k = 'rb', kind; if (red === 'meta') { kind = 'compra'; if (/CONVERSATION|REPLIES/.test(g) || !/OFFSITE|VALUE/.test(g) && !T('rb') && T('rm')) { k = 'rm'; kind = 'charla'; } else if (/LEAD/.test(g)) { k = 'rl'; kind = 'charla'; } }
+  return { kind, h: a.h.map(h => ({ a: h.a, b: h.b, f: h.f || 0, s: h.s || 0, r: Math.round(h[k] || 0), i: h.i || 0, c: h.c || 0, v: h.v || 0, x: h.x || 0 })) };
 }
 
 /* ---------- registro de anuncios del cliente ---------- */
@@ -116,7 +122,7 @@ function paintMap() {
 /* deja la próxima tanda apuntada a una combinación */
 function attack(n, f, gancho) { if (blocked()) return; const id = matchAng(n) || (addAng(n, 'dolor') || {}).id; project.foco = { ang: id, f }; if (gancho) project.foco.g = gancho; touch(); go(f === 'placa' ? 'imagenes' : 'guion'); toast(f === 'placa' ? 'Listo: las próximas placas van con ese ángulo. Tocá "Sumar 8 placas más".' : 'Listo: el próximo plan apunta a ese ángulo. Tocá "Escribir el plan".'); }
 async function classify() {
-  const L = syncLog(), un = L.filter(x => !x.ang && x.p === project.id).slice(0, 80), old = L.filter(x => !x.ang && x.p !== project.id).length; if (!un.length) return toast(old ? 'Esos anuncios son de otra tanda: abrila y clasificalos ahí.' : 'Ya está todo clasificado.'); if (blocked()) return; await capsReady; if (!SAMPLE) return toast('Para clasificar solo necesito a Claude.'); job = 'ask'; try { const G = [...new Map(un.map(x => [x.g, x])).values()];
+  const L = syncLog(); if (!L.some(x => !x.ang && x.p === project.id) && facUn().length) return cxClas(); const un = L.filter(x => !x.ang && x.p === project.id).slice(0, 80), old = L.filter(x => !x.ang && x.p !== project.id).length; if (!un.length) return toast(old ? 'Esos anuncios son de otra tanda: abrila y clasificalos ahí.' : 'Ya está todo clasificado.'); if (blocked()) return; await capsReady; if (!SAMPLE) return toast('Para clasificar solo necesito a Claude.'); job = 'ask'; try { const G = [...new Map(un.map(x => [x.g, x])).values()];
     const d = await solo('Clasificando los anuncios', `Decí a qué ángulo del mapa pertenece cada anuncio, según qué dolor, deseo u objeción toca su arranque. Copiá el nombre del ángulo igual. Si ninguno sirve de verdad, proponé uno nuevo de 2 a 6 palabras.\n\nMAPA\n${client.angs.map(a => `- ${a.n} (${a.m})`).join('\n')}\n\nANUNCIOS\n${G.map((x, i) => `${i}: "${x.n}". Dice: "${x.say}"`).join('\n')}`, '"lista":[{"n":0,"angulo":"...","mueve":"dolor|deseo|objecion"}]', { len: 1500 });
     let n = 0; for (const r of arr(d.lista, 80)) { const x = r && G[+r.n]; if (!x || !r.angulo) continue; const id = matchAng(r.angulo) || (addAng(r.angulo, r.mueve) || {}).id; if (id) { (project.ang ||= {})[x.g] = id; n++; } } touch(); toast(pl(n, 'arranque clasificado', 'arranques clasificados') + '.'); } catch (e) { toast(errText(e)); } jobEnd(); brainCtl = null; paint();
 }
@@ -124,7 +130,7 @@ function angForm(a) { dialog(`<h2>${a ? 'Editar ángulo' : 'Ángulo nuevo'}</h2>
 $('#map').onclick = e => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset; if (d.go) return go(d.go); if (d.ea) return angForm(client.angs.find(a => a.id === d.ea)); if (d.cl) { const [a, f] = d.cl.split('|'); mapSel = { a, f }; paintMap(); const n = $('#map aside'); if (n && innerWidth < 1100) n.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); return; } if (d.m === 'new') return angForm(null); if (d.m === 'nof') { delete project.foco; touch(); return paintMap(); } if (d.m === 'cls') return classify(); if (d.m === 'go') attack(angName(mapSel.a), mapSel.f); };
 $('#map').onchange = e => { const g = e.target.dataset.ra; if (g) { (project.ang ||= {})[g] = e.target.value; touch(); paintMap(); } };
 function mapText() {
-  seedAngs(); const A = client.angs; if (!A.length) return ''; const L = client.log || [], S = {}; for (const a of A) for (const f of Object.keys(FORM)) { const k = cell(L.filter(x => x.ang === a.id && x.f === f)); (S[k ? k.s : 'no'] ||= []).push(`${a.n} (${FORM[f].toLowerCase()})`); } const T = L.filter(x => x.ang), nunca = A.filter(a => !T.some(x => x.ang === a.id));
+  seedAngs(); const A = client.angs; if (!A.length) return ''; const L = client.log || [], S = {}; for (const a of A) for (const f of Object.keys(FORM)) { const k = cell(L.filter(x => x.ang === a.id && x.f === f)); (S[k ? k.s : 'no'] ||= []).push(`${a.n} (${FORM[f].toLowerCase()})`); } for (const a of A) { const k = cell(L.filter(x => x.ang === a.id && !x.f)); if (k) (S[k.s] ||= []).push(`${a.n} (video)`); } const T = L.filter(x => x.ang), nunca = A.filter(a => !T.some(x => x.ang === a.id));
   return `MAPA DE ÁNGULOS DE ESTE CLIENTE (cuando uses uno, copiá el nombre igual en "angulo")\n${A.map(a => `- ${a.n} [${a.m}]${a.d ? ': ' + a.d : ''}`).join('\n')}${['gana', 'gasta', 'deja', 'pierde'].filter(k => S[k]).map(k => `\n${{ gana: 'Ya ganó', gasta: 'Ganó y se está gastando', deja: 'Deja algo de ganancia', pierde: 'Ya perdió, no insistas igual' }[k]}: ${S[k].slice(0, 14).join('; ')}`).join('')}${nunca.length ? `\nNunca se probaron: ${nunca.map(a => a.n).join('; ')}. Si el material da, meté al menos dos de estos.` : ''}`;
 }
 

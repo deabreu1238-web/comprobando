@@ -12,7 +12,7 @@ $('#tabs').onclick = e => { const b = e.target.closest('button'); if (b) go(b.da
 function paintNav() { const n = { guion: project.plan ? project.plan.ganchos.length : 0, material: project.srcs.length, editor: project.clips.length, imagenes: (project.imgs || []).length, exportar: ads().length, mapa: (client.angs || []).length, agentes: watch().length }; $$('#tabs [data-n]').forEach(e => e.textContent = n[e.dataset.n] || ''); }
 let panel = 'pieza'; function insp(k) { panel = k; $$('#itabs button').forEach(b => { b.classList.toggle('on', b.dataset.p === k); b.setAttribute('aria-pressed', b.dataset.p === k); }); $$('.insp [data-panel]').forEach(e => e.hidden = e.dataset.panel !== k); }
 $('#itabs').onclick = e => { const b = e.target.closest('button'); if (b) insp(b.dataset.p); }; insp('pieza');
-function paint() { paintNav(); ({ inicio: paintHome, guion: paintPlan, imagenes: paintImgs, material: paintMat, estrategia: paintStrat, editor: paintEd, exportar: paintExp, resultados: paintRes, marca: paintDna, mapa: paintMap, agentes: paintBots, portal: paintPort, biblioteca: paintBib, informe: paintInf })[view](); }
+function paint() { paintNav(); ({ inicio: paintHome, guion: paintPlan, imagenes: paintImgs, material: paintMat, estrategia: paintStrat, editor: paintEd, exportar: paintExp, resultados: paintRes, marca: paintDna, mapa: paintMap, agentes: paintBots, portal: paintPort, biblioteca: paintBib, informe: paintInf, conexiones: paintCx, factoria: paintFac })[view](); }
 function changed() { touch(); refresh(); paint(); }
 
 /* ---------- clientes y proyectos ---------- */
@@ -267,6 +267,6 @@ async function learnIt() { if (blocked()) return; await capsReady; if (!SAMPLE) 
 (async () => {
   await lockReady; if (READONLY) toast('La Fábrica ya está abierta en otra pestaña. Usá esa: en esta no se guarda nada.');
   try { clients = await DB.all('clients') || []; projects = await DB.all('projects') || []; } catch {} if (!clients.length) { const c = newClient('Mi primer cliente'); clients.push(c); }
-  let last = null; try { last = localStorage.getItem('fab-last'); } catch {} let p = projects.find(p => p.id === last && clients.some(c => c.id === p.clientId)) || projects.filter(p => clients.some(c => c.id === p.clientId)).sort((a, b) => b.at - a.at)[0]; if (!p) p = addProject(clients[0]); await openProject(p); setSaved(READONLY ? 'Abierta en otra pestaña: acá no se guarda' : ''); nuStart();
+  let last = null; try { last = localStorage.getItem('fab-last'); } catch {} let p = projects.find(p => p.id === last && clients.some(c => c.id === p.clientId)) || projects.filter(p => clients.some(c => c.id === p.clientId)).sort((a, b) => b.at - a.at)[0]; if (!p) p = addProject(clients[0]); await openProject(p); setSaved(READONLY ? 'Abierta en otra pestaña: acá no se guarda' : ''); nuStart(); cxHash(); if (FAB_) cxMay();
   getCodecs().then(k => { if (!k) toast('Este navegador no puede exportar video. Usá Chrome o Edge actualizados en la compu.'); }).catch(() => {});
 })();

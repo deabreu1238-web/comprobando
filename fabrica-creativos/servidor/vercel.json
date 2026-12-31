@@ -1,0 +1,24 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "node armar.js",
+  "outputDirectory": "public",
+  "functions": { "api/index.js": { "maxDuration": 300 } },
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "/api?__p=/$1" },
+    { "source": "/privacidad", "destination": "/api?__p=/privacidad" },
+    { "source": "/terminos", "destination": "/api?__p=/terminos" },
+    { "source": "/entrar", "destination": "/entrar.html" },
+    { "source": "/cuentas", "destination": "/cuentas.html" }
+  ],
+  "crons": [{ "path": "/api/reloj", "schedule": "20 10 * * *" }],
+  "headers": [
+    { "source": "/(.*)", "headers": [
+      { "key": "X-Content-Type-Options", "value": "nosniff" },
+      { "key": "Referrer-Policy", "value": "same-origin" },
+      { "key": "Strict-Transport-Security", "value": "max-age=31536000" },
+      { "key": "X-Frame-Options", "value": "DENY" }
+    ] },
+    { "source": "/app/(lib|modelo|ort)/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=604800" }] }
+  ]
+}

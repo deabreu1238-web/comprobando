@@ -1,0 +1,6 @@
+{
+  "name": "fabrica-servidor", "private": true, "type": "module", "engines": { "node": ">=20" },
+  "scripts": { "build": "node armar.js", "start": "node local.js", "test": "node pruebas/todo.js" },
+  "dependencies": { "@anthropic-ai/sdk": "1.25.0", "pg": "8.23.1" },
+  "devDependencies": { "@electric-sql/pglite": "0.6.4" }
+}
