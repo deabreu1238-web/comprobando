@@ -87,10 +87,26 @@ function compose_(x, W, H, T, t, get) {
 /* ---------- pósters: el anuncio compuesto de verdad, en segundo plano ---------- */
 const poC = new Map(); let poN = 0; const poKey = a => STY.fmt + adSig(a), poSrc = a => poC.get(poKey(a)) || a.parts[0].clip.thumb || '';
 async function fillPosters(root, list) {
-  const my = ++poN; await wait(60); await loadLogo(); const imgs = [...root.querySelectorAll('[data-po]')];
+  root._po = list; const my = ++poN; await wait(60); await loadLogo(); const imgs = [...root.querySelectorAll('[data-po]')];
   for (const im of imgs) { const a = list[im.dataset.po], k = a && poKey(a); if (!a || poC.has(k)) continue; if (my !== poN || playing || exporting) return; if (a.parts.some(p => !rt.has(p.clip.srcId))) continue;
     await loadFont(a.st); const T = timeline(a); let c = null; try { c = await frameOf(T, Math.min(.9, T.body * .5), 360); } catch {} if (!c) continue; if (poC.size > 300) poC.delete(poC.keys().next().value); poC.set(k, c.toDataURL('image/jpeg', .82)); if (im.isConnected) im.src = poC.get(k); }
 }
+/* pasar el mouse por un anuncio lo recorre: doce cuadros, se dibujan a pedido y quedan guardados */
+const skC = new Map(), SKN = 12; let skW = null, skOn = false;
+async function skim() {
+  if (skOn) return; skOn = true;
+  try { while (skW) { const { im, a, i } = skW, k = poKey(a) + '|' + i; let u = skC.get(k);
+    if (!u) { if (playing || exporting) break; const T = timeline(a); await loadFont(a.st); const c = await frameOf(T, Math.min(T.body - .05, (i + .5) / SKN * T.body), 360); if (!c) break; u = c.toDataURL('image/jpeg', .8); if (skC.size > 240) skC.delete(skC.keys().next().value); skC.set(k, u); }
+    if (skW && skW.im === im) { im.src = u; if (skW.i === i) break; } else if (!skW) break; } } catch {} finally { skOn = false; }
+}
+document.addEventListener('pointermove', e => {
+  if (e.pointerType !== 'mouse' || playing || exporting) return; const im = e.target.closest && e.target.closest('img[data-po]'); if (skW && skW.im !== im) skOff(); if (!im) return;
+  const root = im.closest('#home,#strat,#grid'), a = root && root._po && root._po[im.dataset.po]; if (!a || a.parts.some(p => !rt.has(p.clip.srcId))) return;
+  const b = im.getBoundingClientRect(), f = clamp((e.clientX - b.left) / b.width, 0, .999); im.parentNode.style.setProperty('--sk', f); im.parentNode.classList.add('sk'); const i = Math.floor(f * SKN); if (!skW || skW.im !== im || skW.i !== i) { skW = { im, a, i }; skim(); }
+});
+const skOff = () => { if (!skW) return; const { im, a } = skW; skW = null; im.parentNode.classList.remove('sk'); if (im.isConnected) im.src = poSrc(a); };
+document.addEventListener('pointerleave', skOff);
+
 /* tira de película de la línea de tiempo */
 const filmC = new Map(); let filmN = 0;
 async function film() {

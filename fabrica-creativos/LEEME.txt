@@ -87,6 +87,10 @@ CHAT CLIENTES (pantalla Chat clientes)
 - Nunca incluye costos, márgenes, topes ni aprendizajes.
 
 INICIO Y BUSCADOR
+- Las etapas están arriba: Preparar, Crear, Entregar y Agencia. Cada una recuerda la última pantalla que usaste.
+- Pasá el mouse por un anuncio (Inicio, Estrategia o Exportar) y lo recorrés sin abrirlo.
+- En el Editor, la línea de tiempo muestra piezas, video, texto y tomas. Espacio reproduce, flechas a los costados
+  van cuadro por cuadro y flechas arriba y abajo cambian de anuncio.
 - Inicio: en qué etapa está el cliente, el próximo paso, pendientes, tope por venta y anuncios.
 - Buscador (Ctrl K, o Cmd K en Mac): salta a cualquier pantalla, cliente, tanda, anuncio o agente.
 
