@@ -1,40 +1,39 @@
 <!DOCTYPE html>
-<html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; object-src 'none'; base-uri 'none'">
-<title>Ramal: de una idea a tu primera campaña</title><meta name="description" content="Doce agentes de IA que eligen producto, hacen las cuentas, arman la marca, la página y los anuncios. En orden y con vos decidiendo en cada estación.">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&display=swap"><link rel="stylesheet" href="/app/app.css"><link rel="stylesheet" href="/sitio.css"></head>
+<html lang="es-AR" data-img="/app/"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; object-src 'none'; base-uri 'none'">
+<title>Ramal: de una idea a tu primera campaña</title><meta name="description" content="Doce agentes de IA que eligen producto, hacen las cuentas, arman la marca, la página y los anuncios. En orden y con vos decidiendo en cada paso.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap"><link rel="stylesheet" href="/app/app.css"><link rel="stylesheet" href="/sitio.css"></head>
 <body class="venta">
-<header id="cab"><div class="an1"><a class="logo" href="/"><svg viewBox="0 0 36 28" aria-hidden="true"><path d="M3 21h13c6 0 6-14 12-14h5" fill="none" stroke="currentColor" stroke-width="5"/><path d="M16 21h17" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="16" cy="21" r="6" class="pt"/></svg>Ramal</a><nav id="nav" aria-label="Secciones"><a href="#linea">La línea</a><a href="#cuentas">Tus números</a><a href="#planes">Precio</a><a href="/entrar">Entrar</a></nav></div></header>
-<main>
-<section class="tapa" id="linea"><div class="an1">
-<h1>Dejá de dar vueltas. <br>Lanzá la marca.</h1>
-<p class="gr">Doce agentes de IA hacen el trabajo en orden: producto, mercado, cuentas, oferta, marca, página y anuncios. Vos decidís en cada estación.</p>
-<p><a class="b se gr" data-ir href="/entrar#registro">Crear mi cuenta</a></p></div>
-<div class="ruta" role="tablist" aria-label="Las doce estaciones"><ol id="mapa"></ol></div>
-<div class="an1 anden" id="anden" role="tabpanel" aria-live="polite"></div></section>
+<div class="noche"><header class="cabv an1"><a class="logo" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 28V4M8 21C8 13 24 16 24 5" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/><circle cx="24" cy="6" r="5" class="pt"/></svg>Ramal</a><nav aria-label="Secciones"><a href="#recorrido">Cómo se ve</a><a href="#cuentas">Tus números</a><a href="#planes">Precio</a></nav><a class="ent1" href="/entrar">Entrar</a><a class="b se" data-ir href="/entrar#registro">Crear mi cuenta</a></header>
+<section class="tapa an1"><h1>Entrás con una idea.<br> Salís con la marca en la calle.</h1><div><p>Doce agentes de IA eligen el producto, hacen las cuentas y arman la marca, la página y los anuncios. Vos aprobás cada paso.</p><a class="b se gr" data-ir href="/entrar#registro">Crear mi cuenta</a></div></section>
+<section class="an1 reco" id="recorrido" aria-label="El producto por dentro"><div class="chips" id="chips" role="group" aria-label="Estaciones"></div>
+<div class="ven" id="ven"><div class="ven-i"><aside id="lado"><span class="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 28V4M8 21C8 13 24 16 24 5" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/><circle cx="24" cy="6" r="5" class="pt"/></svg>Ramal</span><div id="proy"></div><nav id="ruta" aria-label="Estaciones del ejemplo"></nav><div id="nav"></div><p id="nube"></p></aside><div id="centro"><header id="tope"></header><div id="hoja"></div></div><div id="mando"></div></div></div>
+<p class="pie2">Es el producto de verdad, con un proyecto de ejemplo. Tocá cualquier estación. La marca y los números son inventados.</p></section></div>
 
-<section class="an1 cue" id="cuentas"><div><h2>¿Cuánto podés pagar por una venta?</h2><p class="gr">La mayoría lo averigua cuando ya quemó la plata. Poné tres números y miralo ahora, gratis.</p>
-<form id="calc" class="g2"><label>Precio de venta<input name="precio" inputmode="decimal" value="40.000"></label><label>Costo del producto<input name="costo" inputmode="decimal" value="12.000"></label><label>Envío que pagás vos<input name="envio" inputmode="decimal" value="4.000"></label></form></div>
+<section class="an1 cue" id="cuentas"><div><h2>¿Cuánto podés pagar por una venta?</h2><p class="baj1">Casi todos lo averiguan cuando ya quemaron la plata. Averigualo ahora, gratis.</p>
+<form id="calc"><label>Precio de venta<span class="cam"><i>$</i><input name="precio" inputmode="decimal" value="40.000"></span></label><label>Costo del producto<span class="cam"><i>$</i><input name="costo" inputmode="decimal" value="12.000"></span></label><label>Envío que pagás vos<span class="cam"><i>$</i><input name="envio" inputmode="decimal" value="4.000"></span></label></form></div>
 <div class="res" id="res" aria-live="polite"></div></section>
 
-<section class="muestra"><div class="an1"><h2>Los anuncios salen con tu marca, no con una plantilla</h2><p class="gr">Seis ángulos por vuelta: guion, texto, título y placa en tres medidas.</p><div class="pla"><figure><canvas data-m="0"></canvas></figure><figure><canvas data-m="1"></canvas></figure><figure><canvas data-m="2"></canvas></figure></div><p class="g">Ejemplos hechos con el armador de placas, para marcas inventadas.</p></div></section>
+<section class="muro"><div class="an1"><h2>Un producto, tres marcas, seis anuncios de cada una</h2><p class="baj1">Elegís la marca y todo se viste solo. Probá.</p><div class="mrs" id="mrs" role="group" aria-label="Marca del ejemplo"></div></div><div class="tira" id="tira"></div></section>
 
-<section class="an1 ade"><h2>Y para no trabajar a ciegas</h2><dl>
-<div><dt>Radar</dt><dd>Lee la Biblioteca de anuncios de Meta y ordena por lo que más tiempo lleva prendido y más copias tiene. Lo que alguien sostiene tres meses, no lo sostiene por gusto.</dd></div>
-<div><dt>Embudos</dt><dd>Pasale la página de una marca. Te muestra cómo vende, dónde pierde gente y qué probar en la tuya.</dd></div>
-<div><dt>Cerebro</dt><dd>Un chat que conoce tu proyecto. Le cargás tus guiones y tus notas, y contesta con ese criterio.</dd></div>
-<div><dt>Resultados</dt><dd>Trae lo que gastó cada anuncio y te dice escalar, esperar o apagar. Con la cuenta a la vista, sin corazonadas.</dd></div></dl></section>
+<section class="an1 pagv"><div><h2>La página sale escrita, diseñada y lista para subir</h2><p class="baj1">La bajás como producto y sección de Shopify, como descripción para Tiendanube o como un archivo para cualquier lado.</p></div><div class="pant"><div class="pc"><iframe title="Página de ejemplo en computadora" sandbox="" tabindex="-1"></iframe></div><div class="ce"><iframe title="Página de ejemplo en celular" sandbox="" tabindex="-1"></iframe></div></div></section>
 
-<section class="no"><div class="an1"><h2>Lo que no hace</h2><ul><li>No te promete ventas. Si los números no dan, el tren frena y te lo dice antes de que pongas un peso.</li><li>No prende anuncios. Los deja armados y en pausa; la plata la manejás vos.</li><li>No copia a nadie. Mira qué funciona afuera y te propone versiones propias.</li></ul></div></section>
+<section class="an1 herv"><h2>Y para no laburar a ciegas</h2><div class="hv">
+<article class="hv-r"><div><h3>Radar</h3><p>Lee la Biblioteca de anuncios de Meta y pone primero lo que más tiempo lleva prendido. Nadie sostiene tres meses un anuncio que pierde por gusto.</p></div><ul id="mr"></ul></article>
+<article class="hv-d"><div><h3>Resultados</h3><p>Anuncio por anuncio: escalar, esperar o apagar. Con la cuenta a la vista.</p></div><ul id="md"></ul></article>
+<article class="hv-m"><div><h3>Mi método</h3><p>Le cargás tus guiones, tus clases y tus notas. Contesta con ese criterio, y los doce agentes también lo usan.</p></div><div class="mch"><p class="yo">¿Cuándo lo escalo?</p><p>Con tres ventas o más por debajo de lo que podés pagar. Subile un 20 % cada dos días.<small>Salió de Cómo escalo</small></p></div></article>
+<article class="hv-e"><div><h3>Embudos</h3><p>Pasale una marca que te guste. Te muestra cómo vende, dónde pierde gente y qué probar en la tuya.</p></div><ol><li>Anuncio</li><li>Página</li><li>Oferta</li><li>Pago</li></ol></article></div></section>
 
-<section class="an1 pre0" id="planes"><h2>Elegí cuánto trabajo querés sacarte de encima</h2><div id="pl" class="planes"></div><p class="g">Se paga por mes con Mercado Pago. Cancelás cuando quieras y entrás hasta el final de lo que pagaste. La publicidad en Meta se paga aparte.</p></section>
+<section class="nov"><div class="an1"><h2>Lo que no hace</h2><ul><li><b>No te promete ventas.</b> Si los números no dan, frena y te lo dice antes de que pongas un peso.</li><li><b>No prende anuncios.</b> Los deja armados y en pausa. La plata la manejás vos.</li><li><b>No copia a nadie.</b> Mira qué funciona afuera y te propone versiones propias.</li></ul></div></section>
 
-<section class="an1 pre1"><h2>Antes de subirte</h2>
-<details><summary>¿Necesito tener un producto?</summary><p>No. Contás cuánta plata tenés y qué te interesa, y la primera estación te propone opciones con costo y precio estimados. Si ya vendés, arrancás con lo tuyo.</p></details>
-<details><summary>¿Tengo que saber de publicidad?</summary><p>No para armarla. Cada estación explica qué mirar. Sí tenés que revisar y decidir: los agentes se pueden equivocar.</p></details>
+<section class="an1 prv" id="planes"><h2>Elegí cuánto laburo querés sacarte de encima</h2><div id="pl" class="planes"></div><p class="g">Se paga por mes con Mercado Pago. Cancelás cuando quieras y entrás hasta el final de lo que pagaste. La publicidad en Meta se paga aparte.</p></section>
+
+<section class="an1 fqv"><h2>Preguntas</h2><div>
+<details><summary>¿Necesito tener un producto?</summary><p>No. Contás cuánta plata tenés y qué te interesa, y el primer agente te propone opciones con costo y precio estimados. Si ya vendés, arrancás con lo tuyo.</p></details>
+<details><summary>¿Tengo que saber de publicidad?</summary><p>Para armarla, no. Cada pantalla explica qué mirar. Sí tenés que revisar y decidir: los agentes se pueden equivocar.</p></details>
 <details><summary>¿Me arma la tienda?</summary><p>Te da la página de producto completa: la descripción, la planilla para importar y la sección para Shopify, o un archivo para otra plataforma. La tienda y el dominio son tuyos.</p></details>
 <details><summary>¿Qué es el tope de los agentes?</summary><p>Cada plan trae una cantidad de trabajo de IA por mes. En tu cuenta ves cuánto usaste. Se renueva el día 1.</p></details>
-<details><summary>¿Qué pasa con mi trabajo si dejo de pagar?</summary><p>Queda guardado y lo podés bajar. No podés usar los agentes hasta que vuelvas.</p></details></section>
-<section class="fin0"><div class="an1"><h2>La idea ya la tenés. Falta que salga.</h2><a class="b se gr" data-ir href="/entrar#registro">Crear mi cuenta</a></div></section>
-</main>
-<footer class="an1 pie0"><a href="/privacidad">Privacidad</a><a href="/terminos">Términos</a><a href="/arrepentimiento">Botón de arrepentimiento</a><a href="/entrar">Entrar</a></footer>
-<script src="/app/js/base.js"></script><script src="/app/js/numeros.js"></script><script src="/app/js/buscar.js"></script><script src="/app/js/estaciones.js"></script><script src="/app/js/piezas.js"></script><script src="/venta.js"></script></body></html>
+<details><summary>¿Qué pasa con mi trabajo si dejo de pagar?</summary><p>Queda guardado y lo podés bajar. No podés usar los agentes hasta que vuelvas.</p></details></div></section>
+<section class="finv"><img src="/app/img/cena.jpg" alt="" loading="lazy" width="1200" height="1500"><div class="an1"><h2>La idea ya la tenés. Falta que salga.</h2><a class="b se gr" data-ir href="/entrar#registro">Crear mi cuenta</a></div></section>
+<div id="velo" hidden></div><div id="aviso" role="status" hidden></div>
+<footer class="an1 pie0"><span class="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 28V4M8 21C8 13 24 16 24 5" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/><circle cx="24" cy="6" r="5" class="pt"/></svg>Ramal</span><a href="/privacidad">Privacidad</a><a href="/terminos">Términos</a><a href="/arrepentimiento">Botón de arrepentimiento</a><a href="/entrar">Entrar</a></footer>
+<script src="/app/js/base.js"></script><script src="/app/js/iconos.js"></script><script src="/app/js/numeros.js"></script><script src="/app/js/buscar.js"></script><script src="/app/js/estaciones.js"></script><script src="/app/js/ejemplo.js"></script><script src="/app/js/piezas.js"></script><script src="/app/js/tienda.js"></script><script src="/app/js/radar.js"></script><script src="/app/js/pantallas.js"></script><script src="/app/js/vistas.js"></script><script src="/venta.js"></script></body></html>

@@ -64,7 +64,7 @@ async function nube(alCambiar) {
     if (viejo !== JSON.stringify(Object.values(n).map(x => x.rev).sort())) alCambiar(c);
   }, () => { N.st = 'mal'; pintarNube(); });
 }
-function pintarNube() { const e = $('#nube'); if (e) e.textContent = !N.db ? 'Guardado en este navegador' : N.st === 'mal' ? (N.err === 'sin_plan' ? 'Acceso vencido: los cambios no se guardan en tu cuenta' : 'Sin conexión, queda guardado acá') : sucio.size || N.st === 'lee' ? 'Guardando' : 'Guardado en tu cuenta'; }
+function pintarNube() { const e = $('#nube'); if (e) e.className = 'n-' + (N.st === 'mal' ? 'mal' : sucio.size || N.st === 'lee' ? 'va' : 'ok'), e.textContent = !N.db ? 'Guardado en este navegador' : N.st === 'mal' ? (N.err === 'sin_plan' ? 'Acceso vencido: los cambios no se guardan en tu cuenta' : 'Sin conexión, queda guardado acá') : sucio.size || N.st === 'lee' ? 'Guardando' : 'Guardado en tu cuenta'; }
 
 /* ---------- inteligencia ---------- */
 let mod; const cerebro = () => mod ||= (window.claude ? claude.use('sample') : Promise.resolve(null)).then(s => s || (mod = null), () => (mod = null));
@@ -74,11 +74,11 @@ const falla = m => Object.assign(new Error(m), { propio: 1 });
 async function pedir(p, o = {}) { const s = await cerebro(); if (!s) throw falla('La IA no está disponible acá. Abrí Ramal con tu cuenta.'); const r = await s(p, { modelTier: 'complex', cache: false, ...o }); return typeof r === 'string' ? { text: r, sources: [] } : r; }
 function sacarJson(t) { const a = t.indexOf('{'), b = t.lastIndexOf('}'); if (a < 0 || b < a) throw Object.assign(new Error('json'), { code: 'invalid_json' }); const x = t.slice(a, b + 1); for (const y of [x, x.replace(/,\s*([}\]])/g, '$1'), x.replace(/[\u0000-\u001f]+/g, ' ').replace(/,\s*([}\]])/g, '$1')]) { try { return JSON.parse(y); } catch {} } throw Object.assign(new Error('json'), { code: 'invalid_json' }); }
 let trabajo = null; // un solo trabajo a la vez
-async function trabajar(que, f) {
+async function trabajar(que, f, st) {
   if (trabajo) { aviso('Ya hay un agente trabajando. Esperá a que termine o frenalo.'); return; }
-  const ctl = new AbortController(), t0 = Date.now(); trabajo = { que, ctl, paso: '' };
+  const ctl = new AbortController(), t0 = Date.now(); trabajo = { que, ctl, paso: '', st, t0 };
   const e = $('#trabajo'), ver = () => { $('#trabajoT').textContent = trabajo.que; $('#trabajoP').textContent = (trabajo.paso ? trabajo.paso + ', ' : '') + Math.round((Date.now() - t0) / 1000) + ' s'; }; e.hidden = false; ver(); const iv = setInterval(ver, 1000);
-  try { return await f({ signal: ctl.signal, paso: t => { trabajo.paso = t; ver(); }, titulo: t => { trabajo.que = t; ver(); } }); } catch (x) { aviso(ctl.signal.aborted ? 'Frenado.' : queFue(x)); } finally { clearInterval(iv); e.hidden = true; trabajo = null; }
+  try { return await f({ signal: ctl.signal, paso: (t, tx) => { trabajo.paso = t; trabajo.tx = tx || ''; ver(); if (window.pintarObra) pintarObra(); }, titulo: (t, st) => { trabajo.que = t; trabajo.st = st; trabajo.tx = ''; ver(); } }); } catch (x) { aviso(ctl.signal.aborted ? 'Frenado.' : queFue(x)); } finally { clearInterval(iv); e.hidden = true; trabajo = null; if (window.finObra) finObra(); }
 }
 
 /* ---------- formas: describen lo que devuelve un agente, lo validan y lo muestran ---------- */
@@ -92,14 +92,14 @@ function limpiar(f, v) {
 }
 const enRuta = (o, r) => r.split('.').reduce((a, k) => a == null ? a : a[k], o);
 function ponerRuta(o, r, v) { const K = r.split('.'), u = K.pop(), d = K.reduce((a, k) => a[k], o); d[u] = v; }
-const edit = (r, v, f, tag = 'p') => `<${tag} class="ed" contenteditable="plaintext-only" spellcheck="true" data-r="${r}" data-k="${f.k}" aria-label="${esc(f.l || 'Texto')}">${esc(v ?? '')}</${tag}>`;
+const edit = (r, v, f, tag = 'p') => `<${tag} class="ed" contenteditable="plaintext-only" spellcheck="true" data-r="${r}" data-k="${f.k}" aria-label="${esc(f.l || 'Texto')}" data-vacio="${esc(f.l || 'Texto')}">${esc(v ?? '')}</${tag}>`;
 function ver(f, v, r) {
   if (f.k === 't') return edit(r, v, f); if (f.k === 'n') return edit(r, v == null ? '' : v.toLocaleString('es-AR'), f, 'span');
   if (f.k === 'e') return `<span class="est ${f.tono ? f.tono[v] || '' : ''}">${esc((f.t && f.t[v]) || v)}</span>`;
   if (f.k === 'u') return v ? `<a href="${esc(v)}" target="_blank" rel="noopener noreferrer">${esc(dominio(v))}</a>` : '';
-  if (f.k === 'l') { if (!v.length) return '<p class="g">Nada por ahora.</p>'; if (f.de.k !== 'o') return `<ul class="li">${v.map((x, i) => `<li>${ver(f.de, x, r + '.' + i)}<button class="x" data-quitar="${r}.${i}" aria-label="Quitar">×</button></li>`).join('')}</ul>`;
+  if (f.k === 'l') { if (!v.length) return '<p class="g">Nada por ahora.</p>'; if (f.de.k !== 'o') return `<ul class="li">${v.map((x, i) => `<li>${ver(f.de, x, r + '.' + i)}<button class="x" data-quitar="${r}.${i}" aria-label="Quitar">${ic('x', 'r', 14)}</button></li>`).join('')}</ul>`;
     return `<div class="${f.v2 || 'filas'}">${v.map((x, i) => fichaO(f.de, x, r + '.' + i, f)).join('')}</div>`; }
   return campos(f, v, r);
 }
 const campos = (f, v, r, sin) => Object.entries(f.c).filter(([k, x]) => k !== sin && !x.no && !(v[k] === '' || v[k] == null || (x.k === 'l' && !v[k].length))).map(([k, x]) => `<div class="ca ${x.ancho ? 'an' : ''}">${x.l ? `<b class="et">${esc(x.l)}</b>` : ''}${ver(x, v[k], (r ? r + '.' : '') + k)}</div>`).join('');
-function fichaO(f, v, r, l) { const [k0] = Object.keys(f.c); return `<article class="fi"><header>${edit(r + '.' + k0, v[k0], f.c[k0], 'h4')}${l.accion ? l.accion(v, Number(r.split('.').pop())) : ''}<button class="x" data-quitar="${r}" aria-label="Quitar">×</button></header><div class="cs">${campos(f, v, r, k0)}</div>${l.extra ? l.extra(v) : ''}</article>`; }
+function fichaO(f, v, r, l) { const [k0] = Object.keys(f.c); return `<article class="fi"><header>${edit(r + '.' + k0, v[k0], f.c[k0], 'h4')}${l.accion ? l.accion(v, Number(r.split('.').pop())) : ''}<button class="x" data-quitar="${r}" aria-label="Quitar">${ic('x', 'r', 14)}</button></header><div class="cs">${campos(f, v, r, k0)}</div>${l.extra ? l.extra(v) : ''}</article>`; }
