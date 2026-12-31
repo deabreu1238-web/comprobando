@@ -1,10 +1,11 @@
-// Arma la carpeta pública: copia Ramal tal cual, le suma el puente y las pantallas del sitio. También comparte con el servidor el buscador del método.
+// Arma la carpeta pública: copia Ramal tal cual, le suma el puente y las pantallas del sitio. También le pasa al servidor el motor de los agentes, que es el mismo archivo que usa la pantalla.
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 const aca = dirname(fileURLToPath(import.meta.url)), src = join(aca, '..'), pub = join(aca, 'public');
 if (!existsSync(join(src, 'js/buscar.js'))) { console.error('No encuentro Ramal en ' + src + '. El proyecto tiene que incluir la carpeta de arriba.'); process.exit(1); }
-writeFileSync(join(aca, 'lib/nucleo.js'), `// Generado por armar.js a partir de js/buscar.js. No editar a mano.\n${readFileSync(join(src, 'js/buscar.js'), 'utf8')}\nexport default buscarMetodo;\n`);
+const NUC = ['comun', 'numeros', 'buscar', 'estaciones', 'motor'], SALE = 'buscarMetodo, cuentas, decidir, prueba, pMenos, EST, ESTA, PILOTO, RITMO, plan, piloto, correrAgente, dirigir, aprender, controles, variedad, masDistintos, elegidos, estado, vieja, notaDe, limpiar, muestra, plata, numero, plano, resumido, uid';
+writeFileSync(join(aca, 'lib/nucleo.js'), `// Generado por armar.js a partir de js/${NUC.join('.js, js/')}.js. No editar a mano.\n${NUC.map(f => readFileSync(join(src, 'js', f + '.js'), 'utf8')).join('\n')}\nexport { ${SALE} };\nexport default buscarMetodo;\n`);
 if (process.argv.includes('--nucleo')) process.exit(0);
 rmSync(pub, { recursive: true, force: true }); mkdirSync(join(pub, 'app/js'), { recursive: true }); cpSync(join(src, 'app.css'), join(pub, 'app/app.css')); cpSync(join(src, 'js'), join(pub, 'app/js'), { recursive: true }); cpSync(join(src, 'img'), join(pub, 'app/img'), { recursive: true }); cpSync(join(aca, 'web'), pub, { recursive: true });
 const CSP = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' blob: data:; frame-src 'self' blob: data: https://www.youtube-nocookie.com https://player.vimeo.com; object-src 'none'; base-uri 'none'; form-action 'self'";
