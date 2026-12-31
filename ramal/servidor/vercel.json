@@ -1,0 +1,24 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "node armar.js",
+  "outputDirectory": "public",
+  "functions": { "api/index.js": { "maxDuration": 300 } },
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "/api?__p=/$1" },
+    { "source": "/privacidad", "destination": "/api?__p=/privacidad" },
+    { "source": "/terminos", "destination": "/api?__p=/terminos" },
+    { "source": "/arrepentimiento", "destination": "/api?__p=/arrepentimiento" },
+    { "source": "/entrar", "destination": "/entrar.html" },
+    { "source": "/panel", "destination": "/panel.html" }
+  ],
+  "crons": [{ "path": "/api/reloj", "schedule": "20 10 * * *" }],
+  "headers": [
+    { "source": "/(.*)", "headers": [
+      { "key": "X-Content-Type-Options", "value": "nosniff" },
+      { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+      { "key": "Strict-Transport-Security", "value": "max-age=31536000" },
+      { "key": "X-Frame-Options", "value": "DENY" }
+    ] }
+  ]
+}
