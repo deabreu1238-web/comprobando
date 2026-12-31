@@ -95,7 +95,7 @@ def build(i):
             tx=' '.join((r'{\c&H1FB0FF&}' if side!=E else r'{\c&HFFFFFF&}')+r['0'] if 0 else (('{\\c&H20B4FF&}'+z[0]+'{\\c&HFFFFFF&}') if m==j else z[0]) for m,z in enumerate(c)).replace(',','').replace('.}','}')
             tx=re.sub(r'(?<!\d)\.(?=\s|$|\{)|(?<=\D)\.(?=\{|$)','',tx)
             pop='{\\fscx86\\fscy86\\t(0,90,\\fscx100\\fscy100)}' if j==0 else ''
-            O.append(f'Dialogue: 2,{tc(st)},{tc(en)},Cap,,0,0,0,,{{\\pos(540,{1500 if ro else 1300})\\fs{fs}}}{pop}{tx}')
+            O.append(f'Dialogue: 2,{tc(st)},{tc(en)},Cap,,0,0,0,,{{\\pos(540,{1575 if ro else 1300})\\fs{fs}}}{pop}{tx}')
     # etiqueta de lado
     r=[]
     for k,tk,a,d,side,fr,s in V:
