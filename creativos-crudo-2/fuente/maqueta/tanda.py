@@ -9,7 +9,7 @@ X={
 '1-tu-local':('Tu local solo no alcanza',[(5,4.78,7.66,None,1.3,'Si tu negocio/depende/solamente/de tu local'),(5,7.66,10.84,'torta',0,'te estás/perdiendo/una torta/de guita'),
 (5,53.68,55.58,'llueve',0,'Llueve,/no vendés'),(5,55.8,58.56,'corte',0,'te cortan/la calle,/no vendés'),(5,58.8,61.2,'finde',0,'¿Es fin de mes?/Tampoco vendés'),
 (5,61.3,62.46,None,1.3,'¿Y vos qué/te quedás haciendo?'),(5,62.46,64.56,'puerta',0,'Esperando,/mirando/a la puerta/que alguien entre'),(5,64.88,65.6,None,1.6,'No funciona así'),
-(5,78.26,79.14,None,1.3,'Mientras tanto,'),(5,79.3,84.94,'sillon',0,'tu cliente está/tirado en el sillón/a 10 cuadras/de tu local,/mirando/el teléfono/y comprándole/a otro'),(5,93.9,95.4,'anuncio',0,'Porque le apareció/en una publicidad'),
+(5,78.26,84.94,'sillon',0,'Mientras tanto,/tu cliente está/tirado en el sillón/a 10 cuadras/de tu local,/mirando/el teléfono/y comprándole/a otro'),(5,93.9,95.4,'anuncio',0,'Porque le apareció/en una publicidad'),
 (5,98.94,100.68,None,1.3,'¿Es mejor que vos?/No'),(5,100.8,101.78,None,1.6,'¿Cuál es/la diferencia?'),(5,102.0,103.72,'vecino',0,'Que le apareció/desde su celular'),('5:102-117',114.1,116.86,'torta2',0,'Esa es/la torta de guita/que te estás/perdiendo'),
 (6,29.48,31.72,None,1.3,'No te estoy/diciendo que/cierres tu local'),(6,31.72,34.0,None,1.55,'Lo que te estoy/queriendo decir/con esto'),(6,34.0,37.56,'online',0,'es que más del 70%/de las ventas/hoy en día/son online'),
 (6,37.56,40.94,'fuga',0,'así que hacés/vos mismo la cuenta/de cuánta plata/estás perdiendo'),(6,40.94,43.56,None,1.3,'por no tener/un sitio web,/por no hacer/anuncios'),(6,59.0,61.72,None,1.5,'o por no hacer/contenido orgánico/en Instagram'),
@@ -84,7 +84,7 @@ def cara(s):
     o.stdin.close();o.wait();print(cn(s),'caras',len(P),'luz',round(L,2),'g',round(g,2),flush=True)
 def ts(q):q=max(0,q);return f'{int(q//3600)}:{int(q//60%60):02d}:{q%60:05.2f}'
 def ass(k):
-    V,T=prep(k);o=['[Script Info]','PlayResX: 1080','PlayResY: 1920','WrapStyle: 2','[V4+ Styles]','Format: Name,Fontname,Fontsize,PrimaryColour,OutlineColour,BackColour,Bold,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding','Style: C,Brico,90,&H00FFFFFF,&H00141414,&H80000000,0,1,7,2,5,40,40,0,1','Style: T,Brico,80,&H00141414,&H0020B4FF,&H00000000,0,3,20,0,5,40,40,0,1','Style: H,Brico,76,&H00141414,&H00FFFFFF,&H00000000,0,3,20,0,5,40,40,0,1','[Events]','Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text']
+    V,T=prep(k);o=['[Script Info]','PlayResX: 1080','PlayResY: 1920','WrapStyle: 2','[V4+ Styles]','Format: Name,Fontname,Fontsize,PrimaryColour,OutlineColour,BackColour,Bold,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding','Style: C,Brico,90,&H00FFFFFF,&H00141414,&H80000000,0,1,7,2,5,40,40,0,1','Style: T,Brico,92,&H00141414,&H0020B4FF,&H00000000,0,3,20,0,5,40,40,0,1','Style: H,Brico,90,&H00141414,&H00FFFFFF,&H00000000,0,3,20,0,5,40,40,0,1','[Events]','Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text']
     an='{\\pos(540,%d)\\fscx86\\fscy86\\t(0,130,\\fscx100\\fscy100)}';f=V[0];o.append(f"Dialogue: 1,{ts(0)},{ts(f['n']/F)},H,,0,0,0,,{an%235}{X[k][0]}");l=V[-1]
     o.append(f"Dialogue: 1,{ts(l['t']/F)},{ts(T/F)},T,,0,0,0,,{an%235}Escribinos ahora")
     fl=[(s,c) for s in V for c in s['ch']]
@@ -126,7 +126,7 @@ def fin(k):
     V,T=ass(k);audio(k,V,T);I=[];g=''
     for i,s in enumerate(V):I+=['-i',bn(s) if s['e'] else cn(s)];g+=f"[{i}:v]trim=end_frame={s['n']},setpts=N*1001/24000/TB,setsar=1,format=yuv420p[v{i}];"
     g+=''.join(f'[v{i}]' for i in range(len(V)))+f'concat=n={len(V)}:v=1:a=0,setpts=N*1001/24000/TB,ass=seg/{k}.ass:fontsdir=../dl2/fnt[o]'
-    subprocess.run(['ffmpeg','-v','error','-y',*I,'-f','f32le','-ar',str(SR),'-ac','1','-i',f'seg/{k}.m','-filter_complex',g,'-map','[o]','-map',f'{len(V)}:a','-r','24000/1001','-c:v','libx264','-preset','fast','-crf','19','-maxrate','2500k','-bufsize','6M','-profile:v','high','-c:a','aac','-b:a','160k','-ar','48000','-movflags','+faststart',f'fin/{k}.mp4'],check=True);print(k,T,round(T/F,1),flush=True)
+    subprocess.run(['ffmpeg','-v','error','-y',*I,'-f','f32le','-ar',str(SR),'-ac','1','-i',f'seg/{k}.m','-filter_complex',g,'-map','[o]','-map',f'{len(V)}:a','-r','24000/1001','-c:v','libx264','-preset','fast','-crf','19','-maxrate','2250k','-bufsize','6M','-profile:v','high','-c:a','aac','-b:a','160k','-ar','48000','-movflags','+faststart',f'fin/{k}.mp4'],check=True);print(k,T,round(T/F,1),flush=True)
 if __name__=='__main__':
     m=sys.argv[1];cv2.setNumThreads(1)
     if m=='plan':
