@@ -9,7 +9,7 @@ X={
 '1-tu-local':('Tu local solo no alcanza',[(5,4.78,7.66,None,1.3,'Si tu negocio/depende/solamente/de tu local'),(5,7.66,10.84,'torta',0,'te estás/perdiendo/una torta/de guita'),
 (5,53.68,55.58,'llueve',0,'Llueve,/no vendés'),(5,55.8,58.56,'corte',0,'te cortan/la calle,/no vendés'),(5,58.8,61.2,'finde',0,'¿Es fin de mes?/Tampoco vendés'),
 (5,61.3,62.46,None,1.3,'¿Y vos qué/te quedás haciendo?'),(5,62.46,64.56,'puerta',0,'Esperando,/mirando/a la puerta/que alguien entre'),(5,64.88,65.6,None,1.6,'No funciona así'),
-(5,78.26,84.94,'sillon',0,'Mientras tanto,/tu cliente está/tirado en el sillón/a 10 cuadras/de tu local,/mirando/el teléfono/y comprándole/a otro'),(5,93.9,95.4,'anuncio',0,'Porque le apareció/en una publicidad'),
+(5,78.26,84.94,'sillon',0,'Mientras tanto,/tu cliente está/tirado en el sillón/a 10 cuadras/de tu local,/mirando/el teléfono/y comprándole/a otro'),(5,85.1,86.38,None,1.3,'¿Por qué?/Porque'),(5,87.57,88.82,'anuncio',0,'le apareció/en una publicidad'),
 (5,98.94,100.68,None,1.3,'¿Es mejor que vos?/No'),(5,100.8,101.78,None,1.6,'¿Cuál es/la diferencia?'),(5,102.0,103.72,'vecino',0,'Que le apareció/desde su celular'),('5:102-117',114.1,116.86,'torta2',0,'Esa es/la torta de guita/que te estás/perdiendo'),
 (6,29.48,31.72,None,1.3,'No te estoy/diciendo que/cierres tu local'),(6,31.72,34.0,None,1.55,'Lo que te estoy/queriendo decir/con esto'),(6,34.0,37.56,'online',0,'es que más del 70%/de las ventas/hoy en día/son online'),
 (6,37.56,40.94,'fuga',0,'así que hacés/vos mismo la cuenta/de cuánta plata/estás perdiendo'),(6,40.94,43.56,None,1.3,'por no tener/un sitio web,/por no hacer/anuncios'),(6,59.0,61.72,None,1.5,'o por no hacer/contenido orgánico/en Instagram'),
