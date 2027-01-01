@@ -1,7 +1,9 @@
 import * as T from 'three';
 import largos from './escena2.js';
+import tanda from './escena3.js';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 const K = { crema: '#eadfc8', negro: '#191817', rojo: '#c23a28', ambar: '#f3a32c', verde: '#17696a', claro: '#f7f1e4', noche: '#141d33', gris: '#8d8a84', piel: '#e2b48c', luz: '#ffbf5a' };
+const K0 = { ...K };
 const C = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), P = (t, a, b) => C((t - a) / (b - a)), L = (a, b, k) => a + (b - a) * k;
 const eo = k => 1 - Math.pow(1 - k, 4), eio = k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2, rn = i => { const x = Math.sin(i * 91.7 + 2.3) * 43758.5; return x - Math.floor(x); };
 const bk = k => { const c = 1.9; return 1 + (c + 1) * Math.pow(k - 1, 3) + c * Math.pow(k - 1, 2); };
@@ -63,7 +65,8 @@ const E = {
 };
 const add = o => Object.assign(E, o); add.S = (...a) => S.add(...a);
 largos({ K, C, P, L, eo, eio, rn, bk, bou, M, mat, at, box, cyl, G, cartel, placa, tienda, peg, base, mira, add });
-window.ids = Object.keys(E); window.draw = (id, t, d) => { if (S) S.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) { if (o.material.map) o.material.map.dispose(); o.material.dispose(); } }); if (sun && sun.shadow.map) sun.shadow.map.dispose(); E[id](t, d); R.render(S, cam); }; window.ready = 1;
+Object.assign(K, K0); tanda({ K, C, P, L, eo, eio, rn, bk, bou, M, mat, at, box, cyl, G, cartel, placa, tienda, peg, base, mira, add });
+window.ids = Object.keys(E); window.draw = (id, t, d) => { Object.assign(K, K0); if (S) S.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) { if (o.material.map) o.material.map.dispose(); o.material.dispose(); } }); if (sun && sun.shadow.map) sun.shadow.map.dispose(); E[id](t, d); R.render(S, cam); }; window.ready = 1;
 
 const ac = document.createElement('canvas'); ac.width = 1080; ac.height = 1920; const ax = ac.getContext('2d');
 window.cuadro = (id, t, d, q) => { for (let i = 0; i < 3; i++) { draw(id, t + i * .0055, d); ax.globalAlpha = 1 / (i + 1); ax.drawImage(R.domElement, 0, 0); } return ac.toDataURL('image/jpeg', q); };
