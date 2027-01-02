@@ -81,7 +81,7 @@ def anim(k,w=940,h=640):
             i=i.astype(np.float32);i[...,:3]*=i[...,3:]/255;i=cv2.resize(i,None,fx=q,fy=q,interpolation=cv2.INTER_AREA if q<1 else cv2.INTER_LINEAR);O.append((i[...,:3],i[...,3]/255))
         hh,ww=O[0][1].shape;e=np.minimum(np.minimum(np.arange(ww),np.arange(ww)[::-1])[None]/26,np.minimum(np.arange(hh),np.arange(hh)[::-1])[:,None]/26).clip(0,1).astype(np.float32)
         if k in('likes','contrato'):O=[(a*e[...,None],b*e) for a,b in O]
-        AN[k]=O
+        AN.clear();AN[k]=[(np.clip(a,0,255).astype(np.uint8),(b*255).astype(np.uint8)) for a,b in O];del L,O
     return AN[k]
 def rect(w,h,r=26):m=np.zeros((h,w),np.uint8);cv2.rectangle(m,(r,0),(w-r,h),255,-1);cv2.rectangle(m,(0,r),(w,h-r),255,-1);[cv2.circle(m,c,r,255,-1,cv2.LINE_AA) for c in((r,r),(w-r-1,r),(r,h-r-1),(w-r-1,h-r-1))];return m.astype(np.float32)/255
 # ---------- armado de un video ----------
@@ -106,7 +106,8 @@ def grupos(s,k,ab=False):
     if ab:s['g']=[(e[0],e[1],'pecho',*e[3:]) if e[0]=='G' else e for e in s['g']]
     for e in s['g']:
         if e[0]=='G':
-            ch,_,gr=e[1].rpartition('|');i1=busca(w,gr);i0=busca(w,ch+' '+gr)[0] if ch else i1[0];a=w[i0][1];b=w[i1[0]][1];fi=w[i1[1]][1] if i1[1]<len(w) and e[2]=='pecho' else s['n']/F
+            ch,_,gr=e[1].rpartition('|');i1=busca(w,gr);i0=busca(w,ch+' '+gr)[0] if ch else i1[0];a=w[i0][1];b=w[i1[0]][1];b=max(.06,min(b,max(min(a,b-.4),s['n']/F-.85)));a=min(a,b);fi=w[i1[1]][1] if i1[1]<len(w) and e[2]=='pecho' else s['n']/F
+            if s['n']/F-fi<1.1:fi=s['n']/F
             for i in range(i0,i1[1]):lib[i]=False
             E.append(dict(t='G',a=a,b=b,f=max(fi,b+.45),ch=ch,gr=e[4] if len(e)>4 else gr,pos=e[2],col=AM if e[3]=='y' else (255,255,255)))
     C=[];c=[]
@@ -160,7 +161,7 @@ def video(k,sal=None,muestra=None):
         if A:SF.append((s['t']/F+max(0,ta),'aire'))
         if I:SF.append((s['t']/F,'aire'));IV=cv2.VideoCapture(S+I[1]);nI=int(IV.get(7));iI=-1;IF=None;IM=rect(648,1152);IL=texto(I[2],104,AM,True,980) if I[2] else None
         if L:[SF.append((s['t']/F+a,'pop')) for _,a in li if a>=0]
-        fo=t['w']*W/min(1440,t['w']*W/fw,1440 if t['ab'] else max(820,min(np.median(t['x']),1440-np.median(t['x']))/.40));kk=fo/t['w'];ym=float(np.median(t['y'][i0:i0+s['n']]));yo=(ym-np.clip(ym-H/kk*cy,0,2560-H/kk))*kk;ys=760 if t['ab'] else int(np.clip(yo+.70*fo+70,800,1075));yl=ys+(150 if A else 165)
+        fo=t['w']*W/min(1440,t['w']*W/fw,1440 if t['ab'] else max(820,min(np.median(t['x']),1440-np.median(t['x']))/.40));kk=fo/t['w'];ym=float(np.median(t['y'][i0:i0+s['n']]));yo=(ym-np.clip(ym-H/kk*cy,0,2560-H/kk))*kk;ys=900 if t['ab'] else int(np.clip(yo+.70*fo+70,800,1075));yl=ys+(150 if A else 165)
         av=s['n']-max(0,ta)*F
         R=Lector(t,i0);TB=None;head=None
         ct=CTA.get(k) if s['ult'] else None
@@ -194,7 +195,7 @@ def video(k,sal=None,muestra=None):
                     if e['ch'] and e['a']-.02<=x<e['f']:pegar(fr,e['im'][0],e['im'][1],540,1175,1,su((x-e['a']+.04)/.1))
                     if e['b']-.02<=x<e['f']:p=su((x-e['b']+.02)/.14);pegar(fr,e['im2'][0],e['im2'][1],540,1235+(e['im2'][5]-e['im2'][4])/2-(e['im2'][4]+e['im2'][5])/2+e['im2'][1].shape[0]/2,1.14-.14*p,p)
             if A and x>=ta:
-                Z=anim(A[1]);Z=anim(A[1],940,800) if A[1] in('visto','masivo','ia') else Z;zz=Z[min(len(Z)-1,int((n-ta*F)*max(1,len(Z)/max(1,av-5))))];p=su((x-ta)/.28);pegar(fr,zz[0],zz[1],540,yl-40+zz[1].shape[0]/2+60*(1-p),.9+.1*p,p)
+                Z=anim(A[1]);zz=Z[min(len(Z)-1,int((n-ta*F)*max(1,len(Z)/max(1,av-5))))];p=su((x-ta)/.28);zz=(zz[0].astype(np.float32),zz[1].astype(np.float32)/255);pegar(fr,zz[0],zz[1],540,yl-40+zz[1].shape[0]/2+60*(1-p),.9+.1*p,p)
             if L:
                 yb=yl
                 for (tx,a),im in zip(li,LI):
@@ -212,8 +213,11 @@ def video(k,sal=None,muestra=None):
                 c=cv2.resize(IF,(648,1152),interpolation=cv2.INTER_AREA).astype(np.float32);e=(.86+.14*p)*(1+.03*x/D);pegar(fr,c*IM[...,None],IM,540,930+(0),e,p)
                 if IL:pl=su((x-.1)/.16);pegar(fr,IL[0],IL[1],540,262,1.1-.1*pl,pl)
                 yc=1590
+            y9=yc
             for c,im in zip(C,CT):
                 if c['a']-.03<=x<c['f']-.031:
+                    yc=y9
+                    if any(e['pos']=='pecho' and e['b']-.02<=c['f'] and c['a']<e['f'] and c['a']>e['a'] for e in E):yc=1590
                     p=su((x-c['a']+.05)/.1);al=im[1]
                     if 0:# las palabras van apareciendo cuando las dice
                         al=al.copy();rg=im[0].copy()
