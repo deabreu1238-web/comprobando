@@ -31,6 +31,10 @@ PASO A PASO
    CRÍTICA: Claude mira el anuncio armado y marca en qué segundo afloja, con el arreglo
    para aplicar de un clic. Es una opinión, no una medición de retención.
    Atajos: Espacio = play, flechas = cuadro por cuadro, Ctrl+Z = deshacer.
+   ANIMACIONES: 639 piezas en movimiento, 125 elegidas para anuncios. Cambiás textos, números,
+   fotos y colores, y quedan como toma de apoyo (A1, A2) o las bajás en video. "Elegir con IA"
+   busca las frases que mejoran con una animación, escribe los textos con lo que se dijo y
+   las pone. Anda desde el link, no desde el archivo suelto. Las 3D tardan más.
 5. IMÁGENES. Placas en 4:5, 9:16 y 1:1 con las fotos y la marca del cliente.
 6. EXPORTAR. Elegí anuncios y formatos (9:16, 4:5, 1:1, 16:9). El .zip trae los videos
    por formato, los subtítulos .srt, la planilla para Meta, los copys y una

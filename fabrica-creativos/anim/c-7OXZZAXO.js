@@ -1,0 +1,1 @@
+import{d as m}from"./c-FJMVNIZQ.js";import{b as e,f as a}from"./c-G2Y6ELJH.js";import{c as o}from"./c-ED6AWZ7H.js";var r=o(e(),1),f=({s:n,ox:i=.5,oy:s=.5,dy:l=0,children:t})=>{let{portrait:u,h:p}=m();return u?(0,r.jsx)(a,{style:{transform:`translate(0px, ${l*p}px) scale(${n})`,transformOrigin:`${i*100}% ${s*100}%`},children:t}):(0,r.jsx)(r.Fragment,{children:t})};export{f as a};

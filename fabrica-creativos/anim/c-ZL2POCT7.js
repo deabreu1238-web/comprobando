@@ -1,0 +1,1 @@
+import{b as n}from"./c-ED6AWZ7H.js";var s={};n(s,{fontFamily:()=>o,getInfo:()=>e,loadFont:()=>t});var o="'Ma Shan Zheng'",t=()=>({fontFamily:o,fonts:{},unicodeRanges:{},waitUntilDone:()=>Promise.resolve()}),e=()=>({fontFamily:o});export{t as a,s as b};

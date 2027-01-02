@@ -1,0 +1,5 @@
+import React, { useLayoutEffect } from 'react'; import { Canvas, useThree, useFrame } from '@react-three/fiber'; import { Ctx, useCurrentFrame, useVideoConfig, delayRender, continueRender } from 'remotion';
+const Tic: React.FC = () => { const f = useCurrentFrame(), { fps } = useVideoConfig(), { advance, gl, scene, camera } = useThree(); useLayoutEffect(() => { advance(f / fps); }, [f]); return null; };
+const Fin: React.FC<{ h: number }> = ({ h }) => { useLayoutEffect(() => { continueRender(h); }, []); return null; };
+export const ThreeCanvas: React.FC<any> = ({ children, width, height, style, gl, onCreated, ...p }) => { const c = React.useContext(Ctx), [h] = React.useState(() => delayRender('3d')); return <div style={{ width, height, ...style }}><Canvas {...p} frameloop="never" dpr={1} resize={{ offsetSize: true, debounce: 0, scroll: false } as any} style={{ width, height }} gl={typeof gl === 'function' ? gl : { preserveDrawingBuffer: true, antialias: true, ...gl }} onCreated={onCreated}><Ctx.Provider value={c}>{children}<Tic /><Fin h={h} /></Ctx.Provider></Canvas></div>; };
+export const useVideoTexture = () => null, useOffthreadVideoTexture = () => null;

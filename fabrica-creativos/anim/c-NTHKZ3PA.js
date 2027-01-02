@@ -1,0 +1,1 @@
+import{b as t}from"./c-ED6AWZ7H.js";var s={};t(s,{fontFamily:()=>o,getInfo:()=>e,loadFont:()=>n});var o="'Archivo'",n=()=>({fontFamily:o,fonts:{},unicodeRanges:{},waitUntilDone:()=>Promise.resolve()}),e=()=>({fontFamily:o});export{n as a,s as b};

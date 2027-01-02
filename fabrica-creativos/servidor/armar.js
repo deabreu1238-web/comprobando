@@ -10,7 +10,7 @@ const nuc = `// Generado por armar.js a partir de js/escala.js. No editar a mano
 writeFileSync(join(aca, 'lib/nucleo.js'), nuc);
 if (process.argv.includes('--nucleo')) process.exit(0);
 rmSync(pub, { recursive: true, force: true }); mkdirSync(join(pub, 'app'), { recursive: true });
-for (const f of ['app.css', 'js', 'lib', 'modelo', 'ort']) cpSync(join(src, f), join(pub, 'app', f), { recursive: true });
+for (const f of ['app.css', 'js', 'lib', 'modelo', 'ort', 'anim']) cpSync(join(src, f), join(pub, 'app', f), { recursive: true });
 cpSync(join(aca, 'web'), pub, { recursive: true });
 const CSP = "default-src 'self'; script-src 'self' 'wasm-unsafe-eval' blob:; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob: data:; connect-src 'self' blob: data:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'self'";
 let h = readFileSync(join(src, 'index.html'), 'utf8'); const n = h.length; h = h.replace(/<meta name="claude:[^>]*>\s*/g, '').replace('<meta charset="utf-8">', `<meta charset="utf-8">\n<meta http-equiv="Content-Security-Policy" content="${CSP}">\n<meta name="robots" content="noindex">`).replace('<script src="lib/mediabunny.js">', '<script src="../puente.js"></script>\n<script src="lib/mediabunny.js">');

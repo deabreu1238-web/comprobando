@@ -14,3 +14,6 @@ videos/panelpro/pro/tmp-*/
 
 # creativos renderizados (se entregan aparte)
 creativos-crudo-2/*.mp4
+
+# bibliotecas de animación que baja herramientas/instalar.sh
+fabrica-creativos/herramientas/ext/

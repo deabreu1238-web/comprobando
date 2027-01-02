@@ -1,0 +1,1 @@
+var o="'Lilita One'",n=()=>({fontFamily:o,fonts:{},unicodeRanges:{},waitUntilDone:()=>Promise.resolve()});var t="'Rajdhani'",s=()=>({fontFamily:t,fonts:{},unicodeRanges:{},waitUntilDone:()=>Promise.resolve()});export{s as a,n as b};

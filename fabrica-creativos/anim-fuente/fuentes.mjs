@@ -1,0 +1,9 @@
+import fs from 'fs'; import { execSync } from 'child_process'; import path from 'path';
+const F = JSON.parse(fs.readFileSync('sal/fuentes.json')), slug = f => f.toLowerCase().replace(/ /g, '-'); const out = 'sal/f'; fs.rmSync(out, { recursive: true, force: true }); fs.mkdirSync(out, { recursive: true }); const M = {}; let tot = 0;
+const extra = ['Montserrat', 'Poppins', 'Anton', 'Bebas Neue', 'Syne', 'Playfair Display', 'Manrope', 'Geist']; const L = [...new Set([...F, ...extra])];
+const inst = l => { try { execSync('npm i --prefix fu --ignore-scripts --no-audit --no-fund ' + l.join(' '), { stdio: 'pipe' }); return true; } catch { return false; } };
+const have = async p => (await fetch('https://registry.npmjs.org/' + p.replace('/', '%2f'), { method: 'HEAD' }).catch(() => ({ ok: false }))).ok; 
+for (const f of L) { const v = `fu/node_modules/@fontsource-variable/${slug(f)}/files/${slug(f)}-latin-wght-normal.woff2`, d = `fu/node_modules/@fontsource/${slug(f)}/files/`; const put = (s, n, w) => { fs.copyFileSync(s, out + '/' + n); tot += fs.statSync(s).size; (M[f] ||= []).push([n, w]); };
+  if (fs.existsSync(v)) { const css = fs.readFileSync(`fu/node_modules/@fontsource-variable/${slug(f)}/index.css`, 'utf8'); const w = /font-weight:\s*(\d+ \d+)/.exec(css); put(v, slug(f) + '.woff2', w ? w[1] : '100 900'); continue; }
+  if (!fs.existsSync(d)) { console.log('falta', f); continue; } const W = fs.readdirSync(d).map(x => new RegExp(`^${slug(f)}-latin-(\\d+)-normal\\.woff2$`).exec(x)).filter(Boolean).map(m => +m[1]).sort((a, b) => a - b); const pick = [...new Set([W.find(w => w >= 400) ?? W[0], W.filter(w => w <= 700).pop() ?? W[W.length - 1]])]; for (const w of pick) put(d + `${slug(f)}-latin-${w}-normal.woff2`, `${slug(f)}-${w}.woff2`, String(w)); }
+fs.writeFileSync('sal/f.json', JSON.stringify(M)); console.log(Object.keys(M).length, 'familias', tot / 1024 | 0, 'KB');

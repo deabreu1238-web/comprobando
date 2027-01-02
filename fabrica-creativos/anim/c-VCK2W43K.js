@@ -1,0 +1,1 @@
+var o="'Josefin Sans'",e=()=>({fontFamily:o,fonts:{},unicodeRanges:{},waitUntilDone:()=>Promise.resolve()});var t="'Oswald'",i=()=>({fontFamily:t,fonts:{},unicodeRanges:{},waitUntilDone:()=>Promise.resolve()});var n="'Jost'",a=()=>({fontFamily:n,fonts:{},unicodeRanges:{},waitUntilDone:()=>Promise.resolve()});export{e as a,i as b,a as c};

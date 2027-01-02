@@ -1,0 +1,3 @@
+paper-strip-title h-shutter-slam h-number-wheel h-blur-in h-blur-out-up h-per-word-crossfade h-fade-through h-staggered-fade-up h-bottom-up-letters
+ h-bar-chart-race h-rgb-glitch-text h-success-check h-number-pop-in
+ grease-pencil-mark blur-redact-region click-ripple-markers hand-drawn-arrow-callout numbered-step-badges scribble-circle-highlight spotlight-dim-focus tooltip-pointer zoom-inset-box grid-multiply h-carousel-text-circle-1 h-carousel-text-circle-2 h-carousel-text-circle-3 h-carousel-text-circle-4 h-carousel-text-circle-5
