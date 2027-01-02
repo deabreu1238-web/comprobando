@@ -58,7 +58,7 @@ class Lector:
         return s.u
 def cuadro(t,i,im,m,fw,cy,z):
     j=min(i,len(t['x'])-1)
-    if t['ab']:fw=1e-3;t=dict(t,x=[720]*(j+1),y=[1280]*(j+1),w=1);cy=.5
+    if t['ab']:fw=1e-3;t=dict(t,x=[1440 if 'dl3-v16' in t['o'] else 720]*(j+1),y=[1280]*(j+1),w=1);cy=.5
     xm=np.median(t['x']);cw=min(1440,t['w']*W/fw,1440 if t['ab'] else max(820,min(xm,1440-xm)/.40))/z;ch=cw*16/9;x=np.clip(t['x'][j]-cw/2,0,1440-cw);y=np.clip(t['y'][j]-ch*cy,0,2560-ch);k=W/cw
     A=np.array([[k,0,-x*k],[0,k,-y*k]]);fr=cv2.warpAffine(im,A,(W,H),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE)
     B=np.array([[2*k,0,-x*k],[0,2*k,-y*k]]);mk=cv2.warpAffine(m,B,(W,H),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE)
@@ -215,7 +215,7 @@ def video(k,sal=None,muestra=None):
                 yc=1590
             y9=yc
             for c,im in zip(C,CT):
-                if c['a']-.03<=x<c['f']-.031:
+                if c['a']-.03<=x<c['f']-.031 and not(ct and I and x>D-1.25):
                     yc=y9
                     if any(e['pos']=='pecho' and e['b']-.02<=c['f'] and c['a']<e['f'] and c['a']>e['a'] for e in E):yc=1590
                     p=su((x-c['a']+.05)/.1);al=im[1]
@@ -226,7 +226,7 @@ def video(k,sal=None,muestra=None):
                             if o<1 and j<len(im[2]):al[:,xa:xb]*=o;rg[:,xa:xb]*=o
                         pegar(fr,rg,al,540,yc,1.06-.06*p,p)
                     else:pegar(fr,im[0],al,540,yc,1.06-.06*p,p)
-            if ct and x>D-1.25:p=su((x-D+1.25)/.18);pegar(fr,cta[0],cta[1],540,1560 if L else 1490,1.12-.12*p,p)
+            if ct and x>D-1.25:p=su((x-D+1.25)/.18);pegar(fr,cta[0],cta[1],540,1620 if I else 1560 if L else 1490,1.12-.12*p,p)
             if muestra:
               if (s['t']+n) in muestra:FO.append((s['t']+n,fr.copy()))
             else:pr.stdin.write(fr.tobytes())

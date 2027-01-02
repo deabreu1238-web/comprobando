@@ -20,7 +20,7 @@ G={
 ('v17',479):[('G','¿Sos|dueño',a,'w','dueño')],('v17',509):[('A','manual','')],('v16',281):[('G','nuestro|CRM',a,'y')],('v16',331):[('A','ia','')],('v16',429):[('A','masivo','para que')],('v16',552):[('A','lector','')],('v16',581):[('G','adaptado a|tu negocio',p,'y')],
 ('v18',50):[('G','perdiendo|tiempo',a,'w')],('v18',84):[('I',d3+'arena_52.mp4','y plata')],('v19',78):[('G','Tengo la|solución',a,'y')],('v19',94):[('I',d3+'persiana_29.mp4','')],
 ('v13',256):[('G','Dueño de|panel',a,'y')],('v13',306):[('A','caidas','')],('v15',236):[('G','perder|jugadores',p,'y')],('v15',268):[('I',d3+'servidor_43.mp4','infraestructura')],('v15',316):[('G','los mejores',a,'y')],
-('v12',196):[('G','Dueño de|panel',a,'y')],('v12',248):[('I',d3+'fuga_36.mp4','tu plata')],('v14',223):[('G','perder|jugadores',p,'y')],('v14',251):[('I',d3+'servidor_38.mp4','infraestructura')],('v14',292):[('G','los mejores',a,'y')],
+('v12',196):[('G','Dueño de|panel',p,'y')],('v12',248):[('I',d3+'fuga_36.mp4','tu plata')],('v14',223):[('G','perder|jugadores',p,'y')],('v14',251):[('I',d3+'servidor_38.mp4','infraestructura')],('v14',292):[('G','los mejores',a,'y')],
 ('v10',149):[('G','Dueño de|panel',a,'y')],('v10',215):[('I',d3+'roba_37.mp4','toda tu guita')],('v11',820):[('A','cayo','')],('v11',855):[('I',d3+'becario_61.mp4','improvisados')],('v11',915):[('G','escribinos',p,'y')],
 ('v9',103):[('G','Dueño de|panel',a,'y')],('v9',159):[('G','somos|pocos',a,'y')],
 'para':[('G','pará pará|pará',a,'y')],'a1a':[('G','de las|agencias',p,'w')],'a1b':[('I','dl2/br/placas.mp4','tres placas')],'a1c':[('G','500 mil',a,'y')],
